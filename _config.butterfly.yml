@@ -15,6 +15,23 @@ menu:
   关于我: /about/ || fas fa-user
   留言板: /comments/ || fas fa-comment
 
+# 导航栏 logo（小头像）
+nav:
+  logo: /img/avatar.jpg
+  display_title: true
+  fixed: true
+
+# 作者头像
+avatar:
+  img: /img/avatar.jpg
+  effect: true
+
+# 底部横幅背景图
+footer_img: /img/bg-footer.jpg
+
+# 站点整体背景（深墨蓝渐变，低饱和不压正文）
+background: /img/bg-page.jpg
+
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/cover-everest.jpg
 
@@ -53,7 +70,7 @@ subtitle:
 aside:
   card_author:
     enable: true
-    description: 前前端程序员，正在转白帽安全；周末进山，平时写码打靶。
+    description: 成仙了道 · 前前端程序员，正在转白帽安全；周末进山，平时写码打靶。
     button:
       enable: true
       icon: fab fa-github
