@@ -29,8 +29,13 @@ avatar:
 # 底部横幅背景图
 footer_img: /img/bg-footer.jpg
 
-# 站点整体背景（深墨蓝渐变，低饱和不压正文）
+# 站点整体背景（粉橙青绿青紫淡彩渐变）
 background: /img/bg-page.jpg
+
+# 注入自定义样式（头像慢转 12s 一圈 + 彩色氛围）
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
 
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/cover-everest.jpg
