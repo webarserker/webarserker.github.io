@@ -1,0 +1,101 @@
+# --------------------------------------
+# 站点信息
+# --------------------------------------
+title: 上山打靶，下班写码
+subtitle: 前前端程序员的白帽修行 · 马拉松 · 攀岩 · 皮划艇 · 骑行 · 游泳
+description: 网络安全学习笔记、靶场复现、前后端与 AI 全栈开发，以及登山、马拉松、攀岩、皮划艇、山地车等户外运动记录
+keywords: 网络安全, 渗透测试, 白帽黑客, 前端, 后端, AI, 全栈开发, 马拉松, 攀岩, 皮划艇, 山地车, 游泳, 登山, 作品集
+author: 卢鑫
+language: zh-CN
+timezone: Asia/Shanghai
+
+# --------------------------------------
+# URL
+# --------------------------------------
+# 主站仓库：https://webarserker.github.io/
+url: https://webarserker.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# --------------------------------------
+# 目录
+# --------------------------------------
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# --------------------------------------
+# 写作
+# --------------------------------------
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude:
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# --------------------------------------
+# 首页 / 归档
+# --------------------------------------
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+archive:
+  per_page: 10
+  yearly: true
+  monthly: true
+category:
+  per_page: 10
+  order_by: -date
+tag:
+  per_page: 10
+  order_by: -date
+
+# --------------------------------------
+# 主题
+# --------------------------------------
+theme: butterfly
+
+# --------------------------------------
+# 部署（稍后配 GitHub Pages 用）
+# --------------------------------------
+deploy:
+  type: git
+  repo:
+  branch: main
+
+# --------------------------------------
+# 其他
+# --------------------------------------
+search:
+  path: search.xml
+  field: post
+  format: html
+  limit: 10000

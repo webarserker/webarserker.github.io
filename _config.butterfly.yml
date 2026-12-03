@@ -1,0 +1,20 @@
+# --------------------------------------
+# Butterfly 主题覆盖配置（站点根目录 _config.butterfly.yml）
+# 只写需要改的项，其余沿用 node_modules 内主题默认配置
+# --------------------------------------
+
+# 禁用/启用横幅
+disable_top_img: false
+
+# 默认横幅（未单独设置横幅的页面共用）
+default_top_img: /img/cover-everest.jpg
+
+# 首页横幅
+index_img: /img/cover-everest.jpg
+
+# 归档页横幅
+archive_img: /img/cover-everest.jpg
+
+# 文章默认封面（列表页缩略图）
+cover:
+  default_cover: /img/cover-everest.jpg
