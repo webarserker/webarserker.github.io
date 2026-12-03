@@ -18,3 +18,17 @@ archive_img: /img/cover-everest.jpg
 # 文章默认封面（列表页缩略图）
 cover:
   default_cover: /img/cover-everest.jpg
+
+# 侧边栏卡片覆盖配置
+aside:
+  card_author:
+    enable: true
+    description: 前前端程序员，正在转白帽安全；周末进山，平时写码打靶。
+    button:
+      enable: true
+      icon: fab fa-github
+      text: GitHub
+      link: https://github.com/webarserker
+  card_announcement:
+    enable: true
+    content: 上山打靶，下班写码。记录网安学习、全栈开发与户外探险。
