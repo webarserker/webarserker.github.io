@@ -6,6 +6,15 @@
 # 禁用/启用横幅
 disable_top_img: false
 
+# 顶部导航菜单
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder
+  标签: /tags/ || fas fa-tags
+  关于我: /about/ || fas fa-user
+  留言板: /comments/ || fas fa-comment
+
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/cover-everest.jpg
 
@@ -18,6 +27,27 @@ archive_img: /img/cover-everest.jpg
 # 文章默认封面（列表页缩略图）
 cover:
   default_cover: /img/cover-everest.jpg
+
+# 首页头图打字机字幕（循环轮播）
+subtitle:
+  enable: true
+  effect: true
+  source: false
+  typed_option:
+    typeSpeed: 120
+    backSpeed: 60
+    startDelay: 300
+    backDelay: 1800
+    loop: true
+  sub:
+    - 上山打靶，下班写码，两头都不耽误。
+    - 别人健身撸铁，我健身撸漏洞。
+    - 上了珠峰大本营，还在加班改 Bug。
+    - 白帽守则：只打靶场，不碰别人系统。
+    - 八年前端老司机，转行安全新选手。
+    - 马拉松配速很慢，学习进度很快。
+    - 白天渗透练习，周末进山吹风。
+    - 代码可以重写，人生不能重来。
 
 # 侧边栏卡片覆盖配置
 aside:
