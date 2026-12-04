@@ -18,9 +18,13 @@ comments: false
     <span class="link-card-name">GitHub</span>
     <span class="link-card-desc">站点源码、靶场实验仓库与踩坑记录</span>
   </a>
-  <a class="link-card" href="https://blog.csdn.net/" target="_blank" rel="noopener">
+  <a class="link-card" href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener">
     <span class="link-card-name">CSDN</span>
     <span class="link-card-desc">教程类长文的同步发布地</span>
+  </a>
+  <a class="link-card" href="https://juejin.cn/post/7714906316322865195" target="_blank" rel="noopener">
+    <span class="link-card-name">稀土掘金</span>
+    <span class="link-card-desc">技术文章的掘金分发，前端与安全并重</span>
   </a>
   <a class="link-card" href="https://www.cnblogs.com/" target="_blank" rel="noopener">
     <span class="link-card-name">博客园</span>
@@ -35,6 +39,8 @@ comments: false
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
 | 2026-12-03 | Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案） | 本站 | [阅读](https://webarserker.github.io/2026/12/03/dvwa-setup-tutorial/) |
+| 2026-12-03 | Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/171817358) |
+| 2026-12-03 | Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案） | 掘金 | [阅读](https://juejin.cn/post/7714906316322865195) |
 
 ## 怎么维护
 
