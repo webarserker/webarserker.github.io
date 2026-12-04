@@ -247,36 +247,40 @@
     saveProg(typedChars);
   });
 
-  /* ---------- 圆点 ---------- */
-  var dots = document.createElement('div');
-  dots.className = 'banner-dots';
-  var dotEls = [];
+  /* ---------- 环形进度（替代一排圆点） ---------- */
+  var RING_R = 16;
+  var RING_CIRC = 2 * Math.PI * RING_R;
+  var ringWrap = null;
+  var ringArc = null;
+  var slideStart = Date.now();
+  var ringRaf = null;
+
+  function resetRing() {
+    slideStart = Date.now();
+  }
+
   if (!isPost) {
-    for (var d = 0; d < N; d++) {
-      (function (idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'banner-dot' + (idx === visible ? ' on' : '');
-        b.setAttribute('aria-label', '切换到第 ' + (idx + 1) + ' 张');
-        b.addEventListener('click', function (e) {
-          e.stopPropagation();
-          e.preventDefault();
-          changeTo(idx);
-        });
-        dots.appendChild(b);
-        dotEls.push(b);
-      })(d);
-    }
-    holder.appendChild(dots);
+    ringWrap = document.createElement('div');
+    ringWrap.className = 'banner-progress';
+    ringWrap.innerHTML =
+      '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+      '<circle class="bp-track" cx="20" cy="20" r="' + RING_R + '"></circle>' +
+      '<circle class="bp-arc" cx="20" cy="20" r="' + RING_R + '"></circle>' +
+      '</svg>';
+    header.appendChild(ringWrap);
+    ringArc = ringWrap.querySelector('.bp-arc');
+    ringArc.style.strokeDasharray = RING_CIRC;
+    ringArc.style.strokeDashoffset = RING_CIRC;
+
+    (function tick() {
+      var p = (Date.now() - slideStart) / AUTOPLAY;
+      if (p > 1) p = 1;
+      if (ringArc) ringArc.style.strokeDashoffset = RING_CIRC * (1 - p);
+      ringRaf = requestAnimationFrame(tick);
+    })();
   }
 
   /* ---------- 切换 ---------- */
-  function paintDots() {
-    for (var i = 0; i < dotEls.length; i++) {
-      dotEls[i].classList.toggle('on', i === visible);
-    }
-  }
-
   function showImage(n) {
     n = ((n % N) + N) % N;
     var slot = frontIsA ? 'b' : 'a';
@@ -287,7 +291,7 @@
     preload(n + 1);
     preload(n + 2);
     write(KEY_SLIDE, n);
-    paintDots();
+    resetRing();
   }
 
   function nextLine() {
@@ -375,6 +379,5 @@
   setTitle(LINES[lineIdx][0], false);
   setName(lineIdx, false);
   type(LINES[lineIdx], true);
-  paintDots();
   restart();
 })();
