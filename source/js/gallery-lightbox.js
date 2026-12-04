@@ -1,4 +1,4 @@
-/* 累了看风景：站内灯箱 + 入场特效 + 清晰字体 */
+/* 累了看风景：站内灯箱 + 入场特效 + 放大/全屏/下载 */
 (function () {
   'use strict';
   if (!/\/gallery\//.test(location.pathname)) return;
@@ -36,6 +36,12 @@
     '<button class="sl-btn sl-prev" aria-label="上一张">‹</button>' +
     '<div class="sl-stage"><img alt=""><p class="sl-cap"></p></div>' +
     '<button class="sl-btn sl-next" aria-label="下一张">›</button>' +
+    '<div class="sl-tools">' +
+    '  <button class="sl-tool" data-act="zoom-out" aria-label="缩小">－</button>' +
+    '  <button class="sl-tool" data-act="zoom-in" aria-label="放大">＋</button>' +
+    '  <button class="sl-tool" data-act="fullscreen" aria-label="全屏">⛶</button>' +
+    '  <button class="sl-tool" data-act="download" aria-label="下载图片">⬇</button>' +
+    '</div>' +
     '<div class="sl-count"></div>';
   document.body.appendChild(box);
 
@@ -43,6 +49,18 @@
   var cap = box.querySelector('.sl-cap');
   var cnt = box.querySelector('.sl-count');
   var cur = 0;
+
+  /* 缩放 / 平移状态 */
+  var scale = 1, tx = 0, ty = 0;
+
+  function applyTransform() {
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function resetZoom() {
+    scale = 1; tx = 0; ty = 0;
+    applyTransform();
+    img.classList.remove('sl-drag');
+  }
 
   function paint(i) {
     cur = (i + items.length) % items.length;
@@ -55,6 +73,7 @@
     img.alt = (a.querySelector('img') || {}).alt || '';
     cap.textContent = a.getAttribute('data-cap') || '';
     cnt.textContent = (cur + 1) + ' / ' + items.length;
+    resetZoom();
     /* 预取相邻 */
     [1, -1].forEach(function (d) {
       var n = new Image();
@@ -70,6 +89,7 @@
   function close() {
     box.classList.remove('open');
     document.documentElement.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   }
 
   items.forEach(function (a, i) {
@@ -85,6 +105,87 @@
   box.addEventListener('click', function (e) {
     if (e.target === box) close();
   });
+
+  /* ---------- 放大 / 缩小 ---------- */
+  function clampScale(s) { return Math.max(1, Math.min(3, s)); }
+  function zoomTo(s) {
+    scale = clampScale(s);
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyTransform();
+  }
+
+  box.querySelectorAll('.sl-tool').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var act = btn.getAttribute('data-act');
+      if (act === 'zoom-in') zoomTo(scale + 0.6);
+      else if (act === 'zoom-out') zoomTo(scale - 0.6);
+      else if (act === 'fullscreen') toggleFullscreen();
+      else if (act === 'download') downloadCurrent();
+    });
+  });
+
+  /* 点击图片：1 倍 ↔ 2 倍切换 */
+  img.addEventListener('click', function (e) {
+    e.stopPropagation();
+    zoomTo(scale > 1 ? 1 : 2);
+  });
+
+  /* 滚轮缩放（以画面中心为基准） */
+  box.addEventListener('wheel', function (e) {
+    if (!box.classList.contains('open')) return;
+    e.preventDefault();
+    zoomTo(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  /* 放大后拖拽平移 */
+  var panning = false, px = 0, py = 0;
+  img.addEventListener('pointerdown', function (e) {
+    if (scale <= 1) return;
+    panning = true;
+    px = e.clientX - tx; py = e.clientY - ty;
+    img.classList.add('sl-drag');
+    if (img.setPointerCapture) { try { img.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  img.addEventListener('pointermove', function (e) {
+    if (!panning) return;
+    tx = e.clientX - px; ty = e.clientY - py;
+    applyTransform();
+  });
+  function endPan() { panning = false; img.classList.remove('sl-drag'); }
+  img.addEventListener('pointerup', endPan);
+  img.addEventListener('pointercancel', endPan);
+
+  /* ---------- 全屏 ---------- */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      (box.requestFullscreen || box.webkitRequestFullscreen || function () {}).call(box);
+    } else {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  /* ---------- 下载 ---------- */
+  function downloadCurrent() {
+    var src = img.src;
+    var name = src.split('/').pop() || 'scenery.webp';
+    var doSave = function (href) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+    fetch(src).then(function (r) { return r.blob(); }).then(function (blob) {
+      doSave(URL.createObjectURL(blob));
+    }).catch(function () {
+      /* 取回流失败就直接在新标签打开，长按仍可保存 */
+      doSave(src);
+    });
+  }
+
+  /* ---------- 键盘 ---------- */
   document.addEventListener('keydown', function (e) {
     if (!box.classList.contains('open')) return;
     if (e.key === 'Escape') close();

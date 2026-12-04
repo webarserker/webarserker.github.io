@@ -14,7 +14,7 @@
   if (document.body.classList.contains('site-banner')) return;
   document.body.classList.add('site-banner');
 
-  /* 轮播图：八张中国风光，写实摄影 */
+  /* 轮播图：二十四张中国风光，写实摄影 */
   var IMGS = [
     '/img/china-everest.webp',
     '/img/china-yading.webp',
@@ -23,7 +23,23 @@
     '/img/china-huangshan.webp',
     '/img/china-chaka.webp',
     '/img/china-greatwall.webp',
-    '/img/china-grassland.webp'
+    '/img/china-grassland.webp',
+    '/img/china-kanas.webp',
+    '/img/china-jiuzhaigou.webp',
+    '/img/china-yulong.webp',
+    '/img/china-dunhuang.webp',
+    '/img/china-namtso.webp',
+    '/img/china-huangguoshu.webp',
+    '/img/china-xiapu.webp',
+    '/img/china-fenghuang.webp',
+    '/img/china-qinghaihu.webp',
+    '/img/china-huashan.webp',
+    '/img/china-tianchi.webp',
+    '/img/china-alxa.webp',
+    '/img/china-zhangye.webp',
+    '/img/china-wuyuan.webp',
+    '/img/china-sanya.webp',
+    '/img/china-yamzho.webp'
   ];
   var N = IMGS.length;
 

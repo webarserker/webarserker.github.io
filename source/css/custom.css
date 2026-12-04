@@ -614,6 +614,14 @@ body.gallery-page #article-container p {
   border-radius: 12px;
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.1);
   transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#scene-lightbox img.sl-drag {
+  cursor: grabbing;
+  transition: none;
 }
 
 #scene-lightbox img.anim {
@@ -684,6 +692,45 @@ body.gallery-page #article-container p {
   padding-bottom: 3px;
 }
 
+/* 灯箱底部工具条：放大 / 全屏 / 下载 */
+.sl-tools {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.sl-tool {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  cursor: pointer;
+  color: #eaf1fb;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sl-tool:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.08);
+}
+
+/* 全屏态去掉边距，图铺满 */
+#scene-lightbox:fullscreen {
+  background: rgba(3, 6, 10, 0.98);
+}
+
 .sl-btn:hover,
 .sl-close:hover {
   background: rgba(255, 255, 255, 0.22);
@@ -704,6 +751,8 @@ body.gallery-page #article-container p {
   .sl-prev { left: 10px; }
   .sl-next { right: 10px; }
   .sl-close { top: 14px; right: 14px; }
+  .sl-tool { width: 36px; height: 36px; font-size: 16px; }
+  .sl-tools { bottom: 56px; gap: 8px; }
   #scene-lightbox img { max-height: 70vh; }
 }
 
