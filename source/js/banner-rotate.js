@@ -74,6 +74,7 @@
   var AUTOPLAY = 7000;
   var KEY_LINE = 'banner_line_v1';
   var KEY_SLIDE = 'banner_slide_v1';
+  var KEY_PROG = 'banner_prog_v1';
 
   function readInt(key, max) {
     try {
@@ -117,10 +118,11 @@
     titleEl = null;
   }
 
-  function setTitle(text) {
+  function setTitle(text, animate) {
     if (!titleEl || titleEl.textContent.trim() === text) return;
     titleEl.classList.remove('title-swap');
     titleEl.textContent = text;
+    if (animate === false) return;
     void titleEl.offsetWidth;
     titleEl.classList.add('title-swap');
   }
@@ -145,7 +147,26 @@
   /* 文章页已有真标题和元信息，不再塞轮播副句，免得叠字 */
   if (!isPost) holder.appendChild(cap);
 
-  function type(line) {
+  var typedChars = 0;
+
+  /* 记录打字进度，切页面后接着打，而不是从头再来 */
+  function saveProg(p) {
+    try {
+      localStorage.setItem(KEY_PROG, JSON.stringify({ p: p, i: lineIdx, t: Date.now() }));
+    } catch (e) {}
+  }
+
+  function readProg() {
+    try {
+      var raw = localStorage.getItem(KEY_PROG);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.p === 'number' && o.i === lineIdx) return o;
+    } catch (e) {}
+    return null;
+  }
+
+  function type(line, resume) {
     if (isPost || !cap.parentNode) return;
     clearInterval(typeTimer);
     src.classList.remove('show');
@@ -158,16 +179,43 @@
     var speed = Math.max(40, Math.min(90, 1500 / Math.max(1, text.length)));
     var i = 0;
 
+    if (resume) {
+      var st = readProg();
+      if (st && st.p > 0) {
+        var elapsed = Math.max(0, Date.now() - st.t);
+        i = Math.min(text.length, Math.round(st.p + elapsed / speed));
+      }
+    }
+
+    /* 上次已经打完了：直接给出完整句子和出处，不再重放动画 */
+    if (i >= text.length) {
+      live.textContent = text;
+      typedChars = text.length;
+      src.textContent = '—— ' + line[2];
+      src.classList.add('show');
+      return;
+    }
+
+    live.textContent = text.slice(0, i);
+    typedChars = i;
+
     typeTimer = setInterval(function () {
       i++;
       live.textContent = text.slice(0, i);
+      typedChars = i;
+      if (i % 5 === 0) saveProg(i);
       if (i >= text.length) {
         clearInterval(typeTimer);
         src.textContent = '—— ' + line[2];
         src.classList.add('show');
+        saveProg(text.length);
       }
     }, speed);
   }
+
+  window.addEventListener('pagehide', function () {
+    saveProg(typedChars);
+  });
 
   /* ---------- 圆点 ---------- */
   var dots = document.createElement('div');
@@ -215,8 +263,9 @@
   function nextLine() {
     lineIdx = (lineIdx + 1) % LINES.length;
     write(KEY_LINE, lineIdx);
-    setTitle(LINES[lineIdx][0]);
-    type(LINES[lineIdx]);
+    saveProg(0);
+    setTitle(LINES[lineIdx][0], true);
+    type(LINES[lineIdx], false);
   }
 
   function changeTo(n) {
@@ -247,15 +296,12 @@
   }
 
   header.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button, #toggle-menu, .menus, #nav, input, textarea, select')) return;
     dragging = true;
     locked = false;
     startX = e.clientX;
     startY = e.clientY;
     header.classList.add('dragging');
-    if (header.setPointerCapture) {
-      try { header.setPointerCapture(e.pointerId); } catch (err) {}
-    }
   });
 
   header.addEventListener('pointermove', function (e) {
@@ -270,6 +316,10 @@
         return;
       }
       locked = true;
+      /* 只有确认在横拖时才接管指针，免得把菜单、按钮的点击吃掉 */
+      if (header.setPointerCapture) {
+        try { header.setPointerCapture(e.pointerId); } catch (err) {}
+      }
     }
     var shift = Math.max(-80, Math.min(80, dx * 0.4));
     document.body.style.setProperty('--drag', shift + 'px');
@@ -291,8 +341,8 @@
     if (dragging) endDrag(e);
   });
 
-  setTitle(LINES[lineIdx][0]);
-  type(LINES[lineIdx]);
+  setTitle(LINES[lineIdx][0], false);
+  type(LINES[lineIdx], true);
   paintDots();
   restart();
 })();
