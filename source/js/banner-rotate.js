@@ -6,12 +6,11 @@
   // 只在文章地图页启用
   if (window.location.pathname.indexOf('/links') !== 0) return;
 
-  var images = ['/img/cover-everest-clean.jpg', '/img/cover-kilimanjaro.jpg'];
+  var images = ['/img/cover-everest-clean.webp', '/img/cover-kilimanjaro.webp'];
   var caps = ['上山打靶，下班写码。', '热爱自然，敬畏每一座雪山。'];
 
-  // 关掉主题自带背景图，改用图层铺满，避免露出底色
-  header.style.backgroundImage = 'none';
-  header.style.backgroundColor = '#161821';
+  // 关掉主题自带背景图，改用渐变兜底 + 图层铺满
+  header.style.backgroundImage = 'linear-gradient(160deg, #1b2433, #2b2b3a 60%, #3a2b33)';
 
   var layers = images.map(function (src, i) {
     var img = document.createElement('img');
