@@ -6,7 +6,7 @@
   // 只在文章地图页启用
   if (window.location.pathname.indexOf('/links') !== 0) return;
 
-  var images = ['/img/cover-everest.jpg', '/img/cover-kilimanjaro.jpg'];
+  var images = ['/img/cover-everest-clean.jpg', '/img/cover-kilimanjaro.jpg'];
   var caps = ['上山打靶，下班写码。', '热爱自然，敬畏每一座雪山。'];
 
   // 关掉主题自带背景图，改用图层自己铺满，避免露出底色
