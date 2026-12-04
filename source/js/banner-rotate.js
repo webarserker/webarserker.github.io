@@ -9,17 +9,18 @@
   var images = ['/img/cover-everest-clean.jpg', '/img/cover-kilimanjaro.jpg'];
   var caps = ['上山打靶，下班写码。', '热爱自然，敬畏每一座雪山。'];
 
-  // 关掉主题自带背景图，改用图层自己铺满，避免露出底色
+  // 关掉主题自带背景图，改用图层铺满，避免露出底色
   header.style.backgroundImage = 'none';
   header.style.backgroundColor = '#161821';
 
   var layers = images.map(function (src, i) {
-    var d = document.createElement('div');
-    d.className = 'banner-layer' + (i === 0 ? ' on' : '');
-    d.style.backgroundImage =
-      "linear-gradient(rgba(12, 14, 22, 0.28), rgba(12, 14, 22, 0.28)), url('" + src + "')";
-    header.insertBefore(d, header.firstChild);
-    return d;
+    var img = document.createElement('img');
+    img.className = 'banner-layer' + (i === 0 ? ' on' : '');
+    img.src = src;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    header.insertBefore(img, header.firstChild);
+    return img;
   });
 
   var info = document.getElementById('page-site-info');
