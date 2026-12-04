@@ -6,7 +6,7 @@
   // 只在文章地图页启用
   if (window.location.pathname.indexOf('/links') !== 0) return;
 
-  var images = ['/img/cover-everest-clean.webp', '/img/cover-kilimanjaro.webp'];
+  var images = ['/img/banner-everest.webp', '/img/banner-kili.webp'];
   var caps = ['上山打靶，下班写码。', '热爱自然，敬畏每一座雪山。'];
 
   // 关掉主题自带背景图，改用渐变兜底 + 图层铺满
