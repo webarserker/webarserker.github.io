@@ -39,6 +39,7 @@ inject:
     - <link rel="stylesheet" href="/css/custom.css">
   bottom:
     - <script src="/js/stage-card.js"></script>
+    - <script src="/js/banner-rotate.js"></script>
 
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/cover-everest.jpg
