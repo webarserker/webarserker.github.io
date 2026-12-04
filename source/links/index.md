@@ -22,7 +22,7 @@ comments: false
     <span class="link-card-name">CSDN</span>
     <span class="link-card-desc">教程类长文的同步发布地</span>
   </a>
-  <a class="link-card" href="https://juejin.cn/post/7714906316322865195" target="_blank" rel="noopener">
+  <a class="link-card" href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener">
     <span class="link-card-name">稀土掘金</span>
     <span class="link-card-desc">技术文章的掘金分发，前端与安全并重</span>
   </a>
