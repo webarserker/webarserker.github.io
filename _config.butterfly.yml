@@ -36,7 +36,7 @@ background: /img/bg-page.jpg
 # 注入自定义样式（头像慢转 12s 一圈 + 彩色氛围）
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261204">
   bottom:
     - <script src="/js/stage-card.js"></script>
     - <script src="/js/banner-rotate.js"></script>
