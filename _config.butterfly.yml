@@ -37,11 +37,11 @@ background: /img/bg-page.jpg
 # 注入自定义样式（头像慢转 12s 一圈 + 彩色氛围）
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261204s">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261204t">
     - '<link rel="stylesheet" href="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&display=swap" media="print" onload="this.media=&#39;all&#39;">'
   bottom:
     - <script src="/js/stage-card.js?v=20261204"></script>
-    - <script src="/js/banner-rotate.js?v=20261204s"></script>
+    - <script src="/js/banner-rotate.js?v=20261204t"></script>
     - <script src="/js/taxonomy-intro.js?v=20261204a"></script>
     - <script src="/js/gallery-lightbox.js?v=20261204a" defer></script>
 

@@ -881,12 +881,12 @@ textarea {
   transform: translateX(4px);
 }
 
-/* 每一项一个颜色，图标跟着文字一起变色 */
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+1) .site-page { color: #F26522 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+2) .site-page { color: #E0464F !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+3) .site-page { color: #A64CC4 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+4) .site-page { color: #2F6BE0 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+5) .site-page { color: #00928F !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+6) .site-page { color: #2E9147 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+7) .site-page { color: #C08600 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n)   .site-page { color: #D9487F !important; }
+/* 每一项一个颜色（低饱和柔和版），图标跟着文字一起变色 */
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+1) .site-page { color: #E0906B !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+2) .site-page { color: #DC8A90 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+3) .site-page { color: #B48CCB !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+4) .site-page { color: #82A3DC !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+5) .site-page { color: #6BB8B1 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+6) .site-page { color: #7FB98D !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+7) .site-page { color: #CFAE66 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n)   .site-page { color: #DC95AE !important; }
