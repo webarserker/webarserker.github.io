@@ -33,7 +33,8 @@
   pointer-events: none;
 }
 
-#page-header.banner-alt .banner-layer {
+#page-header.banner-alt .banner-layer.on,
+.banner-layer.on {
   opacity: 1;
 }
 
