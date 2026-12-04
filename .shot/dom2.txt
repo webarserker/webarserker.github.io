@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head></head><body>
+<iframe id="f" src="/gallery/?cb=lb1" style="width:1200px;height:900px;border:0"></iframe>
+<pre id="out">{
+ "open": "open",
+ "img": "/img/china-everest.webp",
+ "cap": "珠穆朗玛 · 日照金山，8848 米上的一道暖光",
+ "count": "1 / 8",
+ "inClass": 0
+}</pre>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument;
+  var a = d.querySelector('.scene-item');
+  if (!a) { document.getElementById('out').textContent = 'no item'; return; }
+  a.click();
+  setTimeout(function () {
+    var box = d.getElementById('scene-lightbox');
+    var img = box && box.querySelector('img');
+    document.getElementById('out').textContent = JSON.stringify({
+      open: box ? box.className : 'none',
+      img: img ? img.getAttribute('src') : 'none',
+      cap: box ? box.querySelector('.sl-cap').textContent : '',
+      count: box ? box.querySelector('.sl-count').textContent : '',
+      inClass: d.querySelectorAll('.scene-item.in').length
+    }, null, 1);
+  }, 900);
+};
+</script>
+</body></html>

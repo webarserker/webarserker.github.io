@@ -498,12 +498,13 @@ body.site-banner #site-subtitle {
   overflow: hidden;
   background: rgba(255, 255, 255, 0.04);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .scene-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
 }
 
 .scene-item img {
@@ -511,11 +512,12 @@ body.site-banner #site-subtitle {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.7s ease;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
 }
 
 .scene-item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.07);
+  filter: saturate(1.08) contrast(1.03);
 }
 
 .scene-cap {
@@ -523,13 +525,164 @@ body.site-banner #site-subtitle {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 34px 14px 12px;
-  font-size: 12.5px;
+  padding: 36px 14px 13px;
+  font-size: 13px;
   line-height: 1.5;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
   color: #fff;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
   pointer-events: none;
+}
+
+/* 入场浮现（JS 加上 .gallery-page 后才启用，脚本失效不影响阅读） */
+body.gallery-page .scene-item {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.45s ease;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+body.gallery-page .scene-item.in {
+  opacity: 1;
+  transform: none;
+}
+
+body.gallery-page .scene-item.in:hover {
+  transform: translateY(-4px);
+}
+
+/* 风景页用更清楚的字形，别让细楷在暗底上发虚 */
+body.gallery-page #article-container,
+body.gallery-page #article-container p,
+body.gallery-page #article-container span,
+body.gallery-page .scene-cap {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif !important;
+}
+
+body.gallery-page #article-container p {
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.3px;
+  color: var(--font-color, #4c4948);
+}
+
+/* 站内灯箱 */
+#scene-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 9, 16, 0.94);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+#scene-lightbox.open {
+  display: flex;
+  animation: slFade 0.32s ease both;
+}
+
+@keyframes slFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sl-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 94vw;
+  position: relative;
+  z-index: 1;
+}
+
+#scene-lightbox img {
+  max-width: 86vw;
+  max-height: 78vh;
+  border-radius: 12px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform-origin: center;
+}
+
+#scene-lightbox img.anim {
+  animation: slZoom 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes slZoom {
+  from { transform: scale(0.93); opacity: 0.35; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.sl-cap {
+  margin: 16px 12px 0;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  letter-spacing: 1.2px;
+  color: #dce6f5;
+  text-align: center;
+}
+
+.sl-count {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.42);
+  font-family: Consolas, monospace;
+}
+
+.sl-btn,
+.sl-close {
+  position: absolute;
+  z-index: 3;
+  border: 0;
+  cursor: pointer;
+  color: #eaf1fb;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sl-btn {
+  top: 50%;
+  margin-top: -26px;
+  width: 52px;
+  height: 52px;
+  font-size: 30px;
+  padding-bottom: 5px;
+}
+
+.sl-prev { left: 16px; }
+.sl-next { right: 16px; }
+
+.sl-close {
+  top: 22px;
+  right: 26px;
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+  padding-bottom: 3px;
+}
+
+.sl-btn:hover,
+.sl-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.06);
 }
 
 @media screen and (max-width: 768px) {
@@ -537,29 +690,52 @@ body.site-banner #site-subtitle {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .sl-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+    margin-top: -21px;
+  }
+  .sl-prev { left: 10px; }
+  .sl-next { right: 10px; }
+  .sl-close { top: 14px; right: 14px; }
+  #scene-lightbox img { max-height: 70vh; }
 }
 
 /* ===== 全站艺术字体 ===== */
-body {
-  font-family: "LXGW WenKai", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif;
-}
-
+body,
+#body-wrap,
 #content-inner,
+#main-content,
+#rightside,
 #article-container,
 #article-container p,
 #article-container li,
 #article-container span,
+#article-container a,
 .post-content,
 .card-widget,
+.card-info,
+.recent-post-info,
+.recent-post-info .article-title,
+.recent-post-info .content,
 #archive,
 #page,
+.post-title,
 .category-lists,
 .tag-cloud-list,
 #footer,
+#footer-wrap,
 .menus_item .site-page,
 #nav .site-name,
+.site-data,
+.item-headline,
+#recent-posts,
+#recent-posts .article-meta-wrap,
+#recent-posts .article-meta-wrap a,
+#recent-posts time,
 blockquote {
-  font-family: inherit;
+  font-family: "LXGW WenKai", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif !important;
 }
 
 /* 标题换成装饰字体 */
@@ -567,6 +743,9 @@ blockquote {
 #page-site-info h1,
 #post-info .post-title,
 .post-title,
+a.article-title,
+#recent-posts a.article-title,
+.recent-post-info .article-title,
 #article-container h1,
 #article-container h2,
 #article-container h3,
