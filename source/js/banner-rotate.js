@@ -149,6 +149,20 @@
 
   var typedChars = 0;
 
+  /* 导航栏站名：直接取当前大标题的前半句，天然同步 */
+  var nameEl = document.querySelector('#nav .site-name, #blog-info .site-name');
+
+  function setName(i, animate) {
+    if (!nameEl) return;
+    var t = isPost ? '上山打靶' : (LINES[i % LINES.length][0].split(/[，,]/)[0] || '上山打靶');
+    if (nameEl.textContent.trim() === t) return;
+    nameEl.classList.remove('name-swap');
+    nameEl.textContent = t;
+    if (animate === false) return;
+    void nameEl.offsetWidth;
+    nameEl.classList.add('name-swap');
+  }
+
   /* 记录打字进度，切页面后接着打，而不是从头再来 */
   function saveProg(p) {
     try {
@@ -265,6 +279,7 @@
     write(KEY_LINE, lineIdx);
     saveProg(0);
     setTitle(LINES[lineIdx][0], true);
+    setName(lineIdx, true);
     type(LINES[lineIdx], false);
   }
 
@@ -342,6 +357,7 @@
   });
 
   setTitle(LINES[lineIdx][0], false);
+  setName(lineIdx, false);
   type(LINES[lineIdx], true);
   paintDots();
   restart();

@@ -840,3 +840,34 @@ textarea {
     letter-spacing: normal;
   }
 }
+
+/* ===== 导航站名跟着轮播换 ===== */
+#nav .site-name.name-swap {
+  animation: nameSwap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes nameSwap {
+  from {
+    opacity: 0.15;
+    transform: translateY(-6px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ===== 手机端抽屉菜单：换个俏皮点的字形 ===== */
+#sidebar-menus .menus_items .site-page,
+#sidebar-menus .menus_items .site-page span {
+  font-family: "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
+  font-size: 16.5px;
+  letter-spacing: 1.2px;
+}
+
+#sidebar-menus .menus_items .menus_item > a.site-page {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
