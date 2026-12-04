@@ -859,15 +859,34 @@ textarea {
   }
 }
 
-/* ===== 手机端抽屉菜单：换个俏皮点的字形 ===== */
+/* ===== 手机端抽屉菜单：彩色黄油体 ===== */
 #sidebar-menus .menus_items .site-page,
 #sidebar-menus .menus_items .site-page span {
-  font-family: "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
-  font-size: 16.5px;
-  letter-spacing: 1.2px;
+  font-family: "ZCOOL QingKe HuangYou", "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: 600;
 }
 
 #sidebar-menus .menus_items .menus_item > a.site-page {
-  padding-top: 4px;
-  padding-bottom: 4px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  transition: transform .2s ease, background .2s ease;
 }
+
+#sidebar-menus .menus_items .menus_item > a.site-page:hover,
+#sidebar-menus .menus_items .menus_item > a.site-page:active {
+  background: rgba(0, 0, 0, .045);
+  border-radius: 12px;
+  transform: translateX(4px);
+}
+
+/* 每一项一个颜色，图标跟着文字一起变色 */
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+1) .site-page { color: #F26522 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+2) .site-page { color: #E0464F !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+3) .site-page { color: #A64CC4 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+4) .site-page { color: #2F6BE0 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+5) .site-page { color: #00928F !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+6) .site-page { color: #2E9147 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n+7) .site-page { color: #C08600 !important; }
+#sidebar-menus .menus_items > .menus_item:nth-child(8n)   .site-page { color: #D9487F !important; }
