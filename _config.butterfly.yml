@@ -12,6 +12,7 @@ menu:
   归档: /archives/ || fas fa-archive
   分类: /categories/ || fas fa-folder
   标签: /tags/ || fas fa-tags
+  文章地图: /links/ || fas fa-link
   关于我: /about/ || fas fa-user
   留言板: /comments/ || fas fa-comment
 
