@@ -12,14 +12,16 @@
   if (document.body.classList.contains('site-banner')) return;
   document.body.classList.add('site-banner');
 
-  /* 轮播图：珠峰 → 乞力马扎罗 → 水墨 → 印象派 → 银河 → 秋色 */
+  /* 轮播图：八张中国风光，写实摄影 */
   var IMGS = [
-    '/img/banner-everest.webp',
-    '/img/banner-kili.webp',
-    '/img/banner-water.webp',
-    '/img/banner-impression.webp',
-    '/img/banner-galaxy.webp',
-    '/img/banner-autumn.webp'
+    '/img/china-everest.webp',
+    '/img/china-yading.webp',
+    '/img/china-zhangjiajie.webp',
+    '/img/china-lijiang.webp',
+    '/img/china-huangshan.webp',
+    '/img/china-chaka.webp',
+    '/img/china-greatwall.webp',
+    '/img/china-grassland.webp'
   ];
   var N = IMGS.length;
 

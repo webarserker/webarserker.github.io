@@ -61,12 +61,12 @@ body.site-banner #page-header.dragging::after {
 }
 
 body.site-banner #page-header::before {
-  background-image: linear-gradient(180deg, rgba(6, 10, 18, 0.26), rgba(6, 10, 18, 0.46)), var(--img-a, url("/img/banner-everest.webp"));
+  background-image: linear-gradient(180deg, rgba(6, 10, 18, 0.26), rgba(6, 10, 18, 0.46)), var(--img-a, url("/img/china-everest.webp"));
   opacity: 1;
 }
 
 body.site-banner #page-header::after {
-  background-image: linear-gradient(180deg, rgba(6, 10, 18, 0.26), rgba(6, 10, 18, 0.46)), var(--img-b, url("/img/banner-kili.webp"));
+  background-image: linear-gradient(180deg, rgba(6, 10, 18, 0.26), rgba(6, 10, 18, 0.46)), var(--img-b, url("/img/china-yading.webp"));
   opacity: 0;
 }
 
@@ -537,4 +537,102 @@ body.site-banner #site-subtitle {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+}
+
+/* ===== 全站艺术字体 ===== */
+body {
+  font-family: "LXGW WenKai", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif;
+}
+
+#content-inner,
+#article-container,
+#article-container p,
+#article-container li,
+#article-container span,
+.post-content,
+.card-widget,
+#archive,
+#page,
+.category-lists,
+.tag-cloud-list,
+#footer,
+.menus_item .site-page,
+#nav .site-name,
+blockquote {
+  font-family: inherit;
+}
+
+/* 标题换成装饰字体 */
+#page-header #site-title,
+#page-site-info h1,
+#post-info .post-title,
+.post-title,
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+.card-widget .item-headline span,
+#footer .copyright,
+#sidebar .site-data .headline {
+  font-family: "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
+  letter-spacing: 1px;
+}
+
+/* 代码保持等宽，别被艺术字带跑 */
+#article-container code,
+#article-container pre,
+#article-container kbd,
+.highlight,
+.highlight *,
+code,
+pre,
+kbd,
+samp,
+table code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, Monaco, "Courier New", monospace !important;
+}
+
+/* ===== 头像改成正圆 ===== */
+#blog-info img.site-icon,
+#nav img.site-icon,
+.nav-site-title img {
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+
+#aside-content .card-info .avatar-img img,
+.avatar-img img,
+#sidebar .avatar-img img {
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+
+/* ===== 户外风格鼠标 ===== */
+html,
+body {
+  cursor: url("/img/cursor-peak.png") 3 2, auto;
+}
+
+a,
+button,
+.site-page,
+.stage-head,
+.stage-foot a,
+.banner-dot,
+.scene-item,
+.pagination a,
+.page-number,
+.extend,
+#rightside button,
+#toggle-menu,
+.scroll-down-effects,
+#card-info-btn,
+.social-icon,
+.social-icons a {
+  cursor: url("/img/cursor-peak-hover.png") 3 2, pointer !important;
+}
+
+input,
+textarea {
+  cursor: text;
 }

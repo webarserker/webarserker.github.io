@@ -1,7 +1,7 @@
 ---
 title: 文章地图
 type: page
-top_img: /img/cover-everest.jpg
+top_img: /img/china-huangshan.webp
 comments: false
 ---
 
