@@ -9,6 +9,8 @@
   var holder = document.querySelector('#page-site-info, #site-info, #post-info');
   if (!holder) return;
 
+  var isPost = (holder.id === 'post-info');
+
   if (document.body.classList.contains('site-banner')) return;
   document.body.classList.add('site-banner');
 
@@ -140,9 +142,11 @@
 
   cap.appendChild(main);
   cap.appendChild(src);
-  holder.appendChild(cap);
+  /* 文章页已有真标题和元信息，不再塞轮播副句，免得叠字 */
+  if (!isPost) holder.appendChild(cap);
 
   function type(line) {
+    if (isPost || !cap.parentNode) return;
     clearInterval(typeTimer);
     src.classList.remove('show');
     src.textContent = '';
@@ -169,22 +173,24 @@
   var dots = document.createElement('div');
   dots.className = 'banner-dots';
   var dotEls = [];
-  for (var d = 0; d < N; d++) {
-    (function (idx) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'banner-dot' + (idx === visible ? ' on' : '');
-      b.setAttribute('aria-label', '切换到第 ' + (idx + 1) + ' 张');
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        e.preventDefault();
-        changeTo(idx);
-      });
-      dots.appendChild(b);
-      dotEls.push(b);
-    })(d);
+  if (!isPost) {
+    for (var d = 0; d < N; d++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'banner-dot' + (idx === visible ? ' on' : '');
+        b.setAttribute('aria-label', '切换到第 ' + (idx + 1) + ' 张');
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          changeTo(idx);
+        });
+        dots.appendChild(b);
+        dotEls.push(b);
+      })(d);
+    }
+    holder.appendChild(dots);
   }
-  holder.appendChild(dots);
 
   /* ---------- 切换 ---------- */
   function paintDots() {

@@ -79,10 +79,15 @@ body.site-banner.slide-b #page-header::after {
 }
 
 body.site-banner #page-header #page-site-info,
-body.site-banner #page-header #site-info,
-body.site-banner #page-header #post-info {
+body.site-banner #page-header #site-info {
   position: relative;
   z-index: 2;
+}
+
+/* 文章页保持主题自带的绝对定位，只抬层级，别把内容顶出画面 */
+body.site-banner #page-header #post-info {
+  z-index: 2;
+  padding-bottom: 26px;
 }
 
 /* 首页原副标题交给新的轮播文案接管，避免两套打字机打架 */
@@ -735,7 +740,7 @@ body,
 #recent-posts .article-meta-wrap a,
 #recent-posts time,
 blockquote {
-  font-family: "LXGW WenKai", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif !important;
+  font-family: "ZCOOL XiaoWei", "LXGW WenKai", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif !important;
 }
 
 /* 标题换成装饰字体 */
