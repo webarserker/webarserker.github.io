@@ -20,12 +20,12 @@
               0 0 64px rgba(178, 158, 255, 0.45);
 }
 
-/* ===== 文章地图页：头图轮播（CSS 背景 + JS 控制，支持拖拽与圆点） ===== */
-body.links-banner {
+/* ===== 全站头图轮播（CSS 背景 + JS 控制，支持拖拽与圆点） ===== */
+body.site-banner {
   --drag: 0px;
 }
 
-body.links-banner #page-header {
+body.site-banner #page-header {
   background-image: linear-gradient(160deg, #1b2433, #2b2b3a 60%, #3a2b33) !important;
   background-color: #1b2433 !important;
   position: relative;
@@ -36,12 +36,12 @@ body.links-banner #page-header {
   cursor: grab;
 }
 
-body.links-banner #page-header.dragging {
+body.site-banner #page-header.dragging {
   cursor: grabbing;
 }
 
-body.links-banner #page-header::before,
-body.links-banner #page-header::after {
+body.site-banner #page-header::before,
+body.site-banner #page-header::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -55,49 +55,62 @@ body.links-banner #page-header::after {
   will-change: opacity, transform;
 }
 
-body.links-banner #page-header.dragging::before,
-body.links-banner #page-header.dragging::after {
+body.site-banner #page-header.dragging::before,
+body.site-banner #page-header.dragging::after {
   transition: opacity 1.1s ease-in-out;
 }
 
-body.links-banner #page-header::before {
+body.site-banner #page-header::before {
   background-image: url("/img/banner-everest.webp");
   opacity: 1;
 }
 
-body.links-banner #page-header::after {
+body.site-banner #page-header::after {
   background-image: url("/img/banner-kili.webp");
   opacity: 0;
 }
 
-body.links-banner.slide-b #page-header::before {
+body.site-banner.slide-b #page-header::before {
   opacity: 0;
 }
 
-body.links-banner.slide-b #page-header::after {
+body.site-banner.slide-b #page-header::after {
   opacity: 1;
 }
 
-body.links-banner #page-header #page-site-info {
+body.site-banner #page-header #page-site-info,
+body.site-banner #page-header #site-info,
+body.site-banner #page-header #post-info {
   position: relative;
   z-index: 2;
-  pointer-events: none;
 }
 
-/* 文案：打字机 + 闪烁光标，ghost 撑住宽度避免居中文字左右跳动 */
+/* 首页原副标题交给新的轮播文案接管，避免两套打字机打架 */
+body.site-banner #site-subtitle {
+  display: none !important;
+}
+
+/* 文案：主句打字机 + 出处淡入 */
 .banner-caption {
-  position: relative;
-  width: -moz-fit-content;
-  width: fit-content;
-  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  max-width: 92%;
   margin: 16px auto 0;
   font-size: 15px;
   letter-spacing: 3px;
   font-weight: 300;
   line-height: 1.6;
   color: #fff;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
   pointer-events: none;
+}
+
+.banner-caption .cap-main {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
 }
 
 .banner-caption .cap-ghost {
@@ -128,6 +141,37 @@ body.links-banner #page-header #page-site-info {
   50% { opacity: 0; }
 }
 
+.banner-caption .cap-src {
+  max-width: 100%;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.banner-caption .cap-src.show {
+  opacity: 1;
+  transform: none;
+}
+
+@media screen and (max-width: 768px) {
+  .banner-caption {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    max-width: 94%;
+    margin-top: 12px;
+  }
+  .banner-caption .cap-src {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
 /* 轮播圆点 */
 .banner-dots {
   display: flex;
