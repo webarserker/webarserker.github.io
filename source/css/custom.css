@@ -815,3 +815,23 @@ input,
 textarea {
   cursor: text;
 }
+
+/* ===== 头图大标题跟着文案换 ===== */
+#page-header h1.title-swap {
+  animation: bannerTitleIn 0.62s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes bannerTitleIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(-12px);
+    filter: blur(5px);
+    letter-spacing: 7px;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    letter-spacing: normal;
+  }
+}
