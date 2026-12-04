@@ -859,34 +859,46 @@ textarea {
   }
 }
 
-/* ===== 手机端抽屉菜单：彩色黄油体 ===== */
+/* ===== 手机端抽屉菜单：墨色玻璃 + 白色手写毛笔 ===== */
+#sidebar-menus {
+  background: linear-gradient(160deg, rgba(12, 18, 24, .72), rgba(12, 18, 24, .52)) !important;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+#sidebar-menus .site-data .headline,
+#sidebar-menus .site-data .length-num {
+  color: rgba(255, 255, 255, .86) !important;
+}
+
+#sidebar-menus .menus_items {
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+  padding: 6px 4px;
+}
+
 #sidebar-menus .menus_items .site-page,
 #sidebar-menus .menus_items .site-page span {
-  font-family: "ZCOOL QingKe HuangYou", "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
-  font-size: 19px;
-  letter-spacing: 2px;
-  font-weight: 600;
+  font-family: "Ma Shan Zheng", "STXingkai", "华文行楷", "KaiTi", "楷体", serif !important;
+  font-size: 23px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, .95) !important;
+}
+
+#sidebar-menus .menus_items .site-page i {
+  color: rgba(255, 255, 255, .78) !important;
 }
 
 #sidebar-menus .menus_items .menus_item > a.site-page {
-  padding-top: 7px;
-  padding-bottom: 7px;
+  padding-top: 8px;
+  padding-bottom: 8px;
   transition: transform .2s ease, background .2s ease;
 }
 
 #sidebar-menus .menus_items .menus_item > a.site-page:hover,
 #sidebar-menus .menus_items .menus_item > a.site-page:active {
-  background: rgba(0, 0, 0, .045);
+  background: rgba(255, 255, 255, .1);
   border-radius: 12px;
   transform: translateX(4px);
 }
-
-/* 每一项一个颜色（低饱和柔和版），图标跟着文字一起变色 */
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+1) .site-page { color: #E0906B !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+2) .site-page { color: #DC8A90 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+3) .site-page { color: #B48CCB !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+4) .site-page { color: #82A3DC !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+5) .site-page { color: #6BB8B1 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+6) .site-page { color: #7FB98D !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n+7) .site-page { color: #CFAE66 !important; }
-#sidebar-menus .menus_items > .menus_item:nth-child(8n)   .site-page { color: #DC95AE !important; }
