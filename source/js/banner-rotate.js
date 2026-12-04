@@ -1,5 +1,6 @@
-/* 全站头图轮播：珠峰 ⇄ 乞力马扎罗
- * 支持：自动轮播 / 圆点点击跳转 / 左右拖拽切换 / 押韵文案打字机 + 出处淡入
+/* 全站头图轮播：多张艺术风光双缓冲切换
+ * 支持：自动轮播 / 圆点跳转 / 左右拖拽 / 押韵文案打字机 + 出处淡入
+ * 文案与图片进度写入 localStorage，切页面接着来，不从头开始
  */
 (function () {
   var header = document.getElementById('page-header');
@@ -8,7 +9,19 @@
   var holder = document.querySelector('#page-site-info, #site-info, #post-info');
   if (!holder) return;
 
+  if (document.body.classList.contains('site-banner')) return;
   document.body.classList.add('site-banner');
+
+  /* 轮播图：珠峰 → 乞力马扎罗 → 水墨 → 印象派 → 银河 → 秋色 */
+  var IMGS = [
+    '/img/banner-everest.webp',
+    '/img/banner-kili.webp',
+    '/img/banner-water.webp',
+    '/img/banner-impression.webp',
+    '/img/banner-galaxy.webp',
+    '/img/banner-autumn.webp'
+  ];
+  var N = IMGS.length;
 
   /* 文案池：押韵 + 出处（出处一律不权威，图个乐） */
   var LINES = [
@@ -45,12 +58,45 @@
   ];
 
   var AUTOPLAY = 7000;
-  var cur = 0;
-  var lineIdx = 0;
+  var KEY_LINE = 'banner_line_v1';
+  var KEY_SLIDE = 'banner_slide_v1';
+
+  function readInt(key, max) {
+    try {
+      var v = parseInt(localStorage.getItem(key), 10);
+      if (!isNaN(v) && v >= 0 && v < max) return v;
+    } catch (e) {}
+    return 0;
+  }
+
+  function write(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch (e) {}
+  }
+
+  var lineIdx = readInt(KEY_LINE, LINES.length);
+  var visible = readInt(KEY_SLIDE, N);
+  var frontIsA = true;
   var timer = null;
   var typeTimer = null;
 
-  /* ---------- 文案结构 ---------- */
+  /* 首帧：当前可视层用上次的图，另一层预置下一张 */
+  document.body.style.setProperty('--img-a', 'url("' + IMGS[visible] + '")');
+  document.body.style.setProperty('--img-b', 'url("' + IMGS[(visible + 1) % N] + '")');
+
+  /* 预加载 */
+  var loaded = {};
+  function preload(i) {
+    var src = IMGS[((i % N) + N) % N];
+    if (loaded[src]) return;
+    loaded[src] = true;
+    var im = new Image();
+    im.src = src;
+  }
+  preload(visible);
+  preload(visible + 1);
+  preload(visible + 2);
+
+  /* ---------- 文案 ---------- */
   var cap = document.createElement('p');
   cap.className = 'banner-caption';
 
@@ -79,7 +125,7 @@
     ghost.textContent = text;
     live.textContent = '';
 
-    var speed = Math.max(42, Math.min(95, 1600 / Math.max(1, text.length)));
+    var speed = Math.max(40, Math.min(90, 1500 / Math.max(1, text.length)));
     var i = 0;
 
     typeTimer = setInterval(function () {
@@ -96,41 +142,64 @@
   /* ---------- 圆点 ---------- */
   var dots = document.createElement('div');
   dots.className = 'banner-dots';
-  var dotEls = [0, 1].map(function (i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'banner-dot' + (i === 0 ? ' on' : '');
-    b.setAttribute('aria-label', '切换到第 ' + (i + 1) + ' 张');
-    b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      e.preventDefault();
-      go(i);
-    });
-    dots.appendChild(b);
-    return b;
-  });
+  var dotEls = [];
+  for (var d = 0; d < N; d++) {
+    (function (idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'banner-dot' + (idx === visible ? ' on' : '');
+      b.setAttribute('aria-label', '切换到第 ' + (idx + 1) + ' 张');
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        e.preventDefault();
+        changeTo(idx);
+      });
+      dots.appendChild(b);
+      dotEls.push(b);
+    })(d);
+  }
   holder.appendChild(dots);
 
-  /* ---------- 切图 ---------- */
-  function apply(advanceLine) {
-    document.body.classList.toggle('slide-b', cur === 1);
-    dotEls.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
-
-    if (advanceLine) {
-      lineIdx = (lineIdx + 1) % LINES.length;
+  /* ---------- 切换 ---------- */
+  function paintDots() {
+    for (var i = 0; i < dotEls.length; i++) {
+      dotEls[i].classList.toggle('on', i === visible);
     }
+  }
+
+  function showImage(n) {
+    n = ((n % N) + N) % N;
+    var slot = frontIsA ? 'b' : 'a';
+    document.body.style.setProperty('--img-' + slot, 'url("' + IMGS[n] + '")');
+    visible = n;
+    frontIsA = !frontIsA;
+    document.body.classList.toggle('slide-b', !frontIsA);
+    preload(n + 1);
+    preload(n + 2);
+    write(KEY_SLIDE, n);
+    paintDots();
+  }
+
+  function nextLine() {
+    lineIdx = (lineIdx + 1) % LINES.length;
+    write(KEY_LINE, lineIdx);
     type(LINES[lineIdx]);
+  }
+
+  function changeTo(n) {
+    n = ((n % N) + N) % N;
+    if (n === visible) n = (n + 1) % N;
+    showImage(n);
+    nextLine();
+    restart();
   }
 
   function restart() {
     clearInterval(timer);
-    timer = setInterval(function () { go(cur + 1); }, AUTOPLAY);
-  }
-
-  function go(n) {
-    cur = (n + 2) % 2;
-    apply(true);
-    restart();
+    timer = setInterval(function () {
+      showImage(visible + 1);
+      nextLine();
+    }, AUTOPLAY);
   }
 
   /* ---------- 拖拽 ---------- */
@@ -179,8 +248,7 @@
     var dx = (e.clientX || startX) - startX;
     resetDrag();
     if (Math.abs(dx) > 55) {
-      if (dx < 0) go(cur + 1);
-      else go(cur - 1);
+      changeTo(dx < 0 ? visible + 1 : visible - 1);
     }
   }
 
@@ -190,6 +258,7 @@
     if (dragging) endDrag(e);
   });
 
-  apply(false);
+  type(LINES[lineIdx]);
+  paintDots();
   restart();
 })();
