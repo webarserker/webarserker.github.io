@@ -84,6 +84,8 @@ It is held by process 4564 (unattended-upgr)
 ps -p 4564        # 只剩表头，说明进程已结束
 ```
 
+![apt install 被 unattended-upgr 占锁，反复 Waiting for cache lock](/images/deploy/apt-lock.png)
+
 ### 坑 2：Node 版本引发的 ESM 报错
 
 Ubuntu 24.04 自带的 `nodejs` 是 v18.19.1。用它跑 `npx hexo generate`，直接炸：
@@ -104,6 +106,8 @@ node -v   # v22.23.5
 ```
 
 换成 Node 22 之后 `npm install` + `hexo g` 一次通过，生成了 143 个文件。
+
+![npx hexo generate 报 ERR_REQUIRE_ESM：strip-ansi 是纯 ESM 包](/images/deploy/err-esm.png)
 
 > **注意**：NodeSource 装的 nodejs 覆盖了 apt 自带的版本，包名后缀变成 `-1nodesource1`。这意味着它**不再接受 Ubuntu 的安全更新**，以后要手动关注 NodeSource 的发版。这是个长期隐患，记一笔。
 
@@ -146,6 +150,8 @@ chmod 755 /home/admin
 ```
 
 改完立刻能访问。这是 Linux 权限链路里最经典的坑：**目录的 x 权限才是"能不能穿过"的开关**，只给目标文件读权限是不够的。
+
+![namei -l 显示 /home/admin 是 drwxr-x---，www-data 进不去](/images/deploy/namei.png)
 
 ### Nginx 站点配置
 
@@ -202,6 +208,8 @@ Server: nginx/1.24.0 (Ubuntu)
 ```
 Server: nginx
 ```
+
+![同屏对比：8080 裸奔暴露 nginx/1.24.0 (Ubuntu)，80 加固后只剩 Server: nginx，且多出四个安全头](/images/deploy/headers-compare.png)
 
 差别看起来只是少了个版本号，但攻击者的做法是：**先用扫描器找出所有暴露版本号的主机，再拿版本号去查对应 CVE，最后批量打。** 版本号一暴露，你就从"未知目标"变成了"已知漏洞的可打目标"。
 
@@ -304,11 +312,15 @@ location = /.well-known/security.txt {
 
 注意**只对这一个 location 关，不要全局关**。ETag 配合 `If-None-Match` 能让回头客走 304 省流量，全局关掉反而损失性能。只有这种"内容几乎不变、也不在乎缓存"的单文件才值得关。
 
+![服务器上实际的 location 配置：alias + default_type + charset + etag off](/images/deploy/nginx-loc.png)
+
 #### Hexo 的坑：忽略点开头目录
 
 **Hexo 默认忽略以 `.` 和 `_` 开头的目录**，所以把 `security.txt` 放在 `source/.well-known/` 里，构建完 `public/.well-known/` 根本不存在。
 
 解法是绕开构建流程：文件放 `~/blog/static/.well-known/security.txt`，由 Nginx 用精确匹配的 `location` 直接 alias 出去。
+
+![hexo clean && hexo g 生成 143 files，但 public/.well-known/ 目录根本不存在](/images/deploy/hexo-wellknown.png)
 
 #### 最终验证
 
@@ -329,6 +341,8 @@ Preferred-Languages: zh, en
 Canonical: http://121.196.209.106/.well-known/security.txt
 ```
 
+![最终 curl -i 结果：200 + text/plain; charset=utf-8 + 四个安全头，ETag 已消失](/images/deploy/sec-txt-noetag.png)
+
 八项检查里过了七项：位置 ✅、Content-Type ✅、Contact 必填且排序 ✅、Expires 必填且一年内 ✅、Canonical 一致 ✅、无 ETag 泄露 ✅、版本号隐藏 ✅。**唯一剩的 HTTPS 是 MUST，得等证书。**
 
 `robots.txt` 反而没 Hexo 这个问题，直接放 `source/robots.txt` 就能正常生成。
@@ -346,7 +360,11 @@ curl -I http://127.0.0.1/../../etc/passwd
 
 全部返回 `404`，而且**响应头里四个安全头一个不少**，说明 `always` 生效了。
 
+![请求 /_config.yml、/node_modules/、/source/ 三个路径全部 404，且响应头仍带安全头](/images/deploy/404-test.png)
+
 其中 `/../../etc/passwd` 这条最有意思：Nginx 在解析 URI 时会做规范化（`merge_slashes`、`ignore_invalid_headers`），把 `../` 直接吃掉，所以路径穿越到不了 `/etc/passwd`。这一层是 Nginx 自带的防护，不用额外配置。
+
+![/../etc/passwd 返回 404，路径穿越被 Nginx 规范化拦截](/images/deploy/traversal.png)
 
 ## 六、SSH 加固
 
@@ -363,6 +381,8 @@ ssh-keygen -t ed25519 -C "你的邮箱"
 这里我犯了个低级错误：**两把公钥粘在了同一行**，导致 SSH 认不出来。`authorized_keys` 是**一行一把钥匙**，一行里有多个公钥会整行失效。
 
 排查时用 `cat -A` 看不可见字符，能明显看出行尾没有 `$`，说明两把粘一起了。
+
+![cat -A authorized_keys：两行公钥，第二把是 ecdsa-nistp521，注释 swas-imported-key](/images/deploy/authkeys.png)
 
 ### 6.2 那把"陌生公钥"要不要删
 
@@ -464,6 +484,8 @@ grep "linux-image" /var/log/dpkg.log
 
 结论很清楚：**这台机器的内核出厂就是最新的 `6.8.0-63.66`，从来没升级过，也不需要升级。**
 
+![apt policy 显示 Installed 与 Candidate 完全一致：6.8.0-63.66](/images/deploy/verify-policy.png)
+
 我一直在拿 `uname -r` 判断，但 `uname -r` 只显示 ABI 版本号（`6.8.0-63-generic`），**补丁版本 `.66` 它根本不显示**。所以内核从 `.60` 补到 `.66`，`uname -r` 的输出一模一样。这就是误判的根源。
 
 > **教训：`uname -r` 不能用来判断内核补丁是否到位，必须查包版本。**
@@ -512,6 +534,8 @@ Upgrade: tcpdump:amd64 (4.99.4-3ubuntu4.24.04.1, 4.99.4-3ubuntu4.24.04.4)
 
 **左边是旧版本，右边是新版本，版本号右移了就是补丁打上了。**
 
+![apt history 中的 Upgrade 记录：openssh-client、systemd、tcpdump、wget、rsync 等版本号右移](/images/deploy/apt-upgrade.png)
+
 这里要注意区分 `Install:` 和 `Upgrade:` 两个关键字：
 
 - `Install:` 是**新装的包**（比如装 nodejs 时带进来一堆 `node-*` 依赖）
@@ -542,6 +566,12 @@ repository until 2029.
 - 1 个第三方 = NodeSource 的 nodejs，不归 Ubuntu 管
 - 8 个"不再可下载" = 历史遗留，已被新版本取代，无害
 - Universe 里还有 **4 个待更新**，需要启用 `esm-apps`（Ubuntu Pro）才能补
+
+![pro security-status：819 个 Main/Restricted 包支持到 2029，未订阅 Ubuntu Pro](/images/deploy/pro-status.png)
+
+**五条命令一起跑完的完整证据链**：
+
+![五条交叉验证一次性执行：内核追平、仅剩 cloud-init、无需重启、有 Upgrade 记录、Main 安全支持至 2029](/images/deploy/verify-all.png)
 
 ### 7.4 关于 Ubuntu Pro
 
