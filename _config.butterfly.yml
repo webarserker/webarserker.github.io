@@ -37,7 +37,7 @@ background: /img/bg-page.jpg
 # 注入自定义样式（头像慢转 12s 一圈 + 彩色氛围）
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261205b">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261205c">
     - <link rel="stylesheet" href="/libs/fonts/msz/msz.css?v=1">
     - '<link rel="stylesheet" href="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&display=swap" media="print" onload="this.media=&#39;all&#39;">'
   bottom:
