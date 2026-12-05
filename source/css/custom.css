@@ -739,8 +739,27 @@ body.gallery-page #article-container p {
   transform: scale(1.08);
 }
 
+/* 全屏态：舞台与图片撑满整个屏幕，横版图尽量铺满（object-fit: contain 保持比例） */
+#scene-lightbox:fullscreen .sl-stage,
+#scene-lightbox:-webkit-full-screen .sl-stage {
+  width: 100%;
+  height: 100%;
+}
+
+#scene-lightbox:fullscreen img,
+#scene-lightbox:-webkit-full-screen img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 /* 全屏态去掉边距，图铺满 */
-#scene-lightbox:fullscreen {
+#scene-lightbox:fullscreen,
+#scene-lightbox:-webkit-full-screen {
   background: rgba(3, 6, 10, 0.98);
 }
 

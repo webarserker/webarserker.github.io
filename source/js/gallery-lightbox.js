@@ -50,6 +50,11 @@
   var cnt = box.querySelector('.sl-count');
   var cur = 0;
 
+  /* 入场动画结束后摘掉 anim 类，避免 fill 帧一直霸占 transform，影响后续缩放 */
+  img.addEventListener('animationend', function () {
+    img.classList.remove('anim');
+  });
+
   /* 缩放 / 平移状态 */
   var scale = 1, tx = 0, ty = 0;
 
@@ -157,13 +162,39 @@
   img.addEventListener('pointercancel', endPan);
 
   /* ---------- 全屏 ---------- */
+  function lockLandscape() {
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function () {});
+      }
+    } catch (err) {}
+  }
+  function unlockOrientation() {
+    try {
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (err) {}
+  }
+
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
-      (box.requestFullscreen || box.webkitRequestFullscreen || function () {}).call(box);
+      var req = box.requestFullscreen || box.webkitRequestFullscreen;
+      if (req) {
+        req.call(box);
+        lockLandscape();
+      }
     } else {
       document.exitFullscreen().catch(function () {});
+      unlockOrientation();
     }
   }
+
+  /* 进入/退出全屏时复位缩放，避免平移残留 */
+  function onFsChange() {
+    resetZoom();
+    if (!document.fullscreenElement) unlockOrientation();
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
 
   /* ---------- 下载 ---------- */
   function downloadCurrent() {
@@ -207,10 +238,14 @@
     }
   }, { passive: true });
 
-  /* 竖向滑动关闭 */
-  var oy = 0;
-  box.addEventListener('touchstart', function (e) { oy = e.touches[0].clientY; }, { passive: true });
+  /* 竖向滑动关闭：仅当垂直位移主导且超过阈值才关闭，避免横滑切图后误关 */
+  var oy = 0, ox = 0;
+  box.addEventListener('touchstart', function (e) {
+    oy = e.touches[0].clientY; ox = e.touches[0].clientX;
+  }, { passive: true });
   box.addEventListener('touchend', function (e) {
-    if (e.changedTouches[0].clientY - oy > 90) close();
+    var dy = e.changedTouches[0].clientY - oy;
+    var dx = e.changedTouches[0].clientX - ox;
+    if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
   }, { passive: true });
 })();
