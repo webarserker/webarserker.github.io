@@ -193,6 +193,16 @@ body.site-banner #site-subtitle {
   pointer-events: none;
 }
 
+/* 由 JS 对齐到汉堡图标中心时，取消右上角默认定位，改用内联 left/top */
+.banner-progress--aligned {
+  top: auto;
+  right: auto;
+}
+
+#toggle-menu {
+  position: relative;
+}
+
 .banner-progress svg {
   width: 100%;
   height: 100%;
@@ -222,6 +232,10 @@ body.site-banner #site-subtitle {
     right: 14px;
     width: 32px;
     height: 32px;
+  }
+  .banner-progress--aligned {
+    top: auto;
+    right: auto;
   }
 }
 

@@ -260,6 +260,9 @@
   }
 
   if (!isPost) {
+    var menuBtn = document.getElementById('toggle-menu');
+    var menuIcon = menuBtn ? menuBtn.querySelector('i') : null;
+
     ringWrap = document.createElement('div');
     ringWrap.className = 'banner-progress';
     ringWrap.innerHTML =
@@ -271,6 +274,21 @@
     ringArc = ringWrap.querySelector('.bp-arc');
     ringArc.style.strokeDasharray = RING_CIRC;
     ringArc.style.strokeDashoffset = RING_CIRC;
+
+    /* 圆环中心对齐到汉堡菜单图标中心；菜单隐藏（桌面端）时回退右上角默认位 */
+    function placeRing() {
+      if (!menuBtn || !menuIcon) return;
+      if (getComputedStyle(menuBtn).display === 'none') return;
+      var ir = menuIcon.getBoundingClientRect();
+      if (ir.width === 0 || ir.height === 0) return;
+      var hr = header.getBoundingClientRect();
+      var size = ringWrap.offsetWidth || 32;
+      ringWrap.classList.add('banner-progress--aligned');
+      ringWrap.style.left = (ir.left - hr.left + ir.width / 2 - size / 2) + 'px';
+      ringWrap.style.top = (ir.top - hr.top + ir.height / 2 - size / 2) + 'px';
+    }
+    placeRing();
+    window.addEventListener('resize', placeRing);
 
     (function tick() {
       var p = (Date.now() - slideStart) / AUTOPLAY;
