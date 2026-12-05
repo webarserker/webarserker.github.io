@@ -248,7 +248,7 @@
   });
 
   /* ---------- 环形进度（替代一排圆点） ---------- */
-  var RING_R = 16;
+  var RING_R = 18;
   var RING_CIRC = 2 * Math.PI * RING_R;
   var ringWrap = null;
   var ringArc = null;
@@ -261,31 +261,30 @@
 
   if (!isPost) {
     var menuBtn = document.getElementById('toggle-menu');
-    var menuIcon = menuBtn ? menuBtn.querySelector('i') : null;
 
     ringWrap = document.createElement('div');
     ringWrap.className = 'banner-progress';
     ringWrap.innerHTML =
-      '<svg viewBox="0 0 40 40" aria-hidden="true">' +
-      '<circle class="bp-track" cx="20" cy="20" r="' + RING_R + '"></circle>' +
-      '<circle class="bp-arc" cx="20" cy="20" r="' + RING_R + '"></circle>' +
+      '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+      '<circle class="bp-track" cx="24" cy="24" r="' + RING_R + '"></circle>' +
+      '<circle class="bp-arc" cx="24" cy="24" r="' + RING_R + '"></circle>' +
       '</svg>';
     header.appendChild(ringWrap);
     ringArc = ringWrap.querySelector('.bp-arc');
     ringArc.style.strokeDasharray = RING_CIRC;
     ringArc.style.strokeDashoffset = RING_CIRC;
 
-    /* 圆环中心对齐到汉堡菜单图标中心；菜单隐藏（桌面端）时回退右上角默认位 */
+    /* 圆环中心对齐到菜单按钮中心；菜单隐藏（桌面端）时回退右上角默认位 */
     function placeRing() {
-      if (!menuBtn || !menuIcon) return;
+      if (!menuBtn) return;
       if (getComputedStyle(menuBtn).display === 'none') return;
-      var ir = menuIcon.getBoundingClientRect();
-      if (ir.width === 0 || ir.height === 0) return;
+      var base = menuBtn.getBoundingClientRect();
+      if (base.width === 0 || base.height === 0) return;
       var hr = header.getBoundingClientRect();
-      var size = ringWrap.offsetWidth || 32;
+      var size = ringWrap.offsetWidth || 46;
       ringWrap.classList.add('banner-progress--aligned');
-      ringWrap.style.left = (ir.left - hr.left + ir.width / 2 - size / 2) + 'px';
-      ringWrap.style.top = (ir.top - hr.top + ir.height / 2 - size / 2) + 'px';
+      ringWrap.style.left = (base.left - hr.left + base.width / 2 - size / 2) + 'px';
+      ringWrap.style.top = (base.top - hr.top + base.height / 2 - size / 2) + 'px';
     }
     placeRing();
     window.addEventListener('resize', placeRing);

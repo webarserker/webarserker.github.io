@@ -133,6 +133,7 @@
   /* 点击图片：1 倍 ↔ 2 倍切换 */
   img.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (suppressClick) { suppressClick = false; return; }
     zoomTo(scale > 1 ? 1 : 2);
   });
 
@@ -160,6 +161,47 @@
   function endPan() { panning = false; img.classList.remove('sl-drag'); }
   img.addEventListener('pointerup', endPan);
   img.addEventListener('pointercancel', endPan);
+
+  /* ---------- 桌面鼠标左右拖拽切图（未放大时） ---------- */
+  var drag = { on: false, moved: false, startX: 0, startY: 0, dx: 0 };
+  var suppressClick = false;
+
+  function isControlTarget(t) {
+    return t.closest && t.closest('.sl-tool, .sl-btn, .sl-close, .sl-tools');
+  }
+
+  box.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;      /* 触屏走下面的 touch 逻辑 */
+    if (scale > 1 || isControlTarget(e.target)) return;
+    drag.on = true; drag.moved = false; drag.dx = 0;
+    drag.startX = e.clientX; drag.startY = e.clientY;
+  });
+
+  box.addEventListener('pointermove', function (e) {
+    if (!drag.on || scale > 1) return;
+    var dx = e.clientX - drag.startX;
+    var dy = e.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) drag.moved = true;
+    if (drag.moved) {
+      drag.dx = dx;
+      img.style.transform = 'translate(' + dx + 'px, 0) scale(1)';
+    }
+  });
+
+  function endDrag(e) {
+    if (!drag.on) return;
+    drag.on = false;
+    if (drag.moved) {
+      suppressClick = true;   /* 拖拽过后吞掉随之触发的图片单击，避免误放大 */
+      if (drag.dx < -50) paint(cur + 1);
+      else if (drag.dx > 50) paint(cur - 1);
+      else resetZoom();
+    }
+    drag.moved = false; drag.dx = 0;
+  }
+  box.addEventListener('pointerup', endDrag);
+  box.addEventListener('pointercancel', endDrag);
+  box.addEventListener('pointerleave', endDrag);
 
   /* ---------- 全屏 ---------- */
   function lockLandscape() {
