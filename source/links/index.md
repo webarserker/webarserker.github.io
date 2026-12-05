@@ -50,10 +50,11 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">1 篇</span>
+      <span class="stage-meta">2 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://www.cnblogs.com/webarserker/p/23876630" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23879289" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23876630" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
     </ul>
     <div class="stage-foot"><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -69,6 +70,7 @@ comments: false
 | 2026-12-03 | Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案） | 本站 | [阅读](https://webarserker.github.io/2026/12/03/dvwa-setup-tutorial/) |
 | 2026-12-03 | Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/171817358) |
 | 2026-12-03 | Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案） | 掘金 | [阅读](https://juejin.cn/post/7714906316322865195) |
+| 2026-12-03 | Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案） | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23879289) |
 | 2026-12-04 | Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程 | 本站 | [阅读](https://webarserker.github.io/2026/12/04/burp-intruder-dvwa-brute-force/) |
 | 2026-12-04 | Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/171871778) |
 | 2026-12-04 | Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程 | 掘金 | [阅读](https://juejin.cn/post/7715334115398778906) |
