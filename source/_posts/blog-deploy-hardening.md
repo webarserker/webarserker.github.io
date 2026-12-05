@@ -12,6 +12,7 @@ tags:
   - 安全加固
   - SSH
   - 运维实战
+  - 自动化部署
 abbrlink: blog-deploy-hardening
 cover: /images/deploy/deploy-cover.jpg
 top_img: /images/deploy/deploy-cover.jpg
@@ -585,7 +586,142 @@ sudo apt update && sudo apt upgrade
 
 不过说实话，**Universe 里多是工具类软件，不是系统内核和服务核心**。基础加固到 Main/Restricted 全绿，已经足够说"安全基线达标"了。
 
-## 八、遗留项
+## 八、自动部署：让服务器自己跟上
+
+站搭好了、加固完了，但有个新问题冒出来：
+
+**我 push 到 GitHub 之后，GitHub Pages 一秒就更新，阿里云那边的 `~/blog` 纹丝不动。**
+
+原因很简单——GitHub Pages 能自动，是因为 GitHub 自己就是源，Actions 在它内部跑。而我的服务器是**一台外部机器**，GitHub 不会主动把代码推过来，除非专门配一条通道。
+
+```
+GitHub 仓库（唯一源）
+   ├── GitHub Actions → Pages 自动更新 ✅
+   └── 阿里云 ~/blog  → 只是个克隆，没人通知它 ⚠️
+```
+
+### 三条路，选了最笨但最稳的
+
+| 方案 | 难度 | 延迟 | 安全性 |
+|---|---|---|---|
+| **cron 定时拉取** | 低 | 5-10 分钟 | 高（服务器主动出站） |
+| Actions 远程 SSH 部署 | 中 | 秒级 | 中（需暴露 22 端口给 GitHub） |
+| 手动 `git pull` | 零 | 看心情 | 高 |
+
+**我选 cron。** 理由很简单：它是唯一不用给服务器开放任何入站端口的方案。服务器自己定时出去看一眼有没有新东西，有就拉下来，没有就什么都不做——**攻击面完全没有增加**。
+
+Actions 部署那套虽然秒级，但要把 22 端口对 GitHub 的 IP 段开放，还要把服务器私钥存进仓库 Secrets。对一个两核两 G 的个人博客来说，这个代价换几秒的时效性不值。
+
+### 写进 crontab
+
+**第一步，先确认 npx 的绝对路径。**
+
+```bash
+which npx
+# /usr/bin/npx
+```
+
+这一步不能跳。cron 执行时的 `PATH` 和登录 shell 完全不一样（通常只有 `/usr/bin:/bin`），直接写 `npx` 会报 command not found。
+
+**第二步，编辑定时任务。**
+
+```bash
+crontab -e
+```
+
+第一次执行会让你选编辑器，选 nano（对应序号 1）。在文件末尾加一行：
+
+```
+*/10 * * * * cd /home/admin/blog && git pull --quiet >> /tmp/blog-deploy.log 2>&1 && /usr/bin/npx hexo generate >> /tmp/blog-deploy.log 2>&1
+```
+
+**第三步，确认写入正确。**
+
+```bash
+crontab -l | grep -v '^#' | grep -v '^$'
+```
+
+只过滤出真正生效的任务行。**如果输出两行，说明长命令被误插入了换行**，cron 会把第二行当成一条独立任务，直接报 `bad minute`。
+
+用 `cat -A` 更能看清楚行尾在哪里：
+
+```bash
+crontab -l | tail -3 | cat -A
+```
+
+![crontab -l 内容：任务行末尾只有一个 $，说明是一整行](/images/deploy/crontab-list.png)
+
+### 这行命令拆开看
+
+| 片段 | 含义 |
+|---|---|
+| `*/10 * * * *` | 五个字段：分、时、日、月、周。`*/10` = 每 10 分钟 |
+| `cd /home/admin/blog` | 进仓库目录 |
+| `git pull --quiet` | 拉最新代码 |
+| `&&` | 前一条成功才执行后一条 |
+| `/usr/bin/npx hexo generate` | 重新生成静态文件 |
+| `>> /tmp/blog-deploy.log 2>&1` | 输出追加进日志，出问题能查 |
+
+**注意没有 `hexo clean`。** `generate` 是增量的，只重建变化的文件；`clean` 会把 `public/` 整个删掉重来，构建那几秒站点会短暂 404，而且完全没必要。
+
+### 验证：三步定位法
+
+改完别干等，按这个顺序查，能精准定位问题出在哪一层。
+
+**① 调度层——cron 到底执行了没有**
+
+```bash
+sudo grep CRON /var/log/syslog | tail -5
+```
+
+看到这种行就说明**定时器确实触发了**：
+
+```
+2026-12-05T15:10:01.889710+08:00 ... CRON[6736]: (admin) CMD
+(cd /home/admin/blog && git pull --quiet >> /tmp/blog-deploy.log 2>&1 &&
+/usr/bin/npx hexo generate >> /tmp/blog-deploy.log 2>&1)
+```
+
+![syslog 里的 CRON 记录：15:10:01 准时触发，命令完整](/images/deploy/cron-log.png)
+
+**② 命令层——命令本身跑不跑得通**
+
+```bash
+cd ~/blog && git pull --quiet && /usr/bin/npx hexo generate
+```
+
+手动跑一遍最直接。**cron 失败 90% 不是命令写错，而是环境变量不对**，所以先把“命令本身没问题”这个变量排除掉。
+
+**③ 结果层——日志里有没有东西**
+
+```bash
+cat /tmp/blog-deploy.log
+```
+
+有 `INFO Generated: ...` 就是成了。
+
+### 为什么用 HTTPS 而不是 SSH
+
+```bash
+git remote -v
+# origin  https://github.com/webarserker/webarserker.github.io.git
+```
+
+因为**公开仓库用 HTTPS 拉取不需要任何凭据**。如果克隆时用的是 SSH 地址（`git@github.com:...`），cron 执行时找不到对应的密钥环境，`git pull` 会直接失败——那时候要么给服务器配 deploy key，要么改成 HTTPS。
+
+**HTTPS 这一步省掉了密钥管理，也省掉了一次凌晨三点的排查。**
+
+### 最终效果
+
+```
+本地写完 → git push
+        ├── GitHub Actions → Pages（1-2 分钟）
+        └── 阿里云 cron    → 每 10 分钟自动 pull + 构建
+```
+
+**推一次，两边都更新。** 而且服务器只读不写，永远不会产生本地修改，所以 `git pull` 不可能冲突——这种“单向同步”的架构是最省心的。
+
+## 九、遗留项
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -594,8 +730,9 @@ sudo apt update && sudo apt upgrade
 | Ubuntu Pro | 未订阅 | 可选，用于补 Universe 的 4 个包 |
 | NodeSource 的 nodejs | 需关注 | 不受 Ubuntu 补丁体系覆盖 |
 | 安全组 | 待收紧 | 建议把 22 端口限制到常用 IP |
+| 自动部署 | ✅ 已完成 | cron 每 10 分钟 `git pull` + 构建，见第八节 |
 
-## 九、这套流程的价值
+## 十、这套流程的价值
 
 回头看，这次最值钱的不是"搭起来一个站"，而是**把每一步的判断依据讲清楚了**：
 
