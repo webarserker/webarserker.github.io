@@ -247,8 +247,8 @@
     saveProg(typedChars);
   });
 
-  /* ---------- 环形进度（替代一排圆点） ---------- */
-  var RING_R = 18;
+  /* ---------- 环形进度（套在头像外圈） ---------- */
+  var RING_R = 20;
   var RING_CIRC = 2 * Math.PI * RING_R;
   var ringWrap = null;
   var ringArc = null;
@@ -260,34 +260,33 @@
   }
 
   if (!isPost) {
-    var menuBtn = document.getElementById('toggle-menu');
+    var avatar = document.querySelector('#blog-info img.site-icon, .nav-site-title img');
 
-    ringWrap = document.createElement('div');
-    ringWrap.className = 'banner-progress';
+    ringWrap = document.createElement('span');
+    ringWrap.className = 'avatar-ring';
     ringWrap.innerHTML =
       '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+      '<defs><linearGradient id="avatarRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#8fd8f0"></stop>' +
+      '<stop offset="55%" stop-color="#c3b8f5"></stop>' +
+      '<stop offset="100%" stop-color="#f6b8d6"></stop>' +
+      '</linearGradient></defs>' +
       '<circle class="bp-track" cx="24" cy="24" r="' + RING_R + '"></circle>' +
       '<circle class="bp-arc" cx="24" cy="24" r="' + RING_R + '"></circle>' +
       '</svg>';
-    header.appendChild(ringWrap);
+
+    if (avatar) {
+      var holder = document.createElement('span');
+      holder.className = 'avatar-ring-wrap';
+      avatar.parentNode.insertBefore(holder, avatar);
+      holder.appendChild(avatar);
+      holder.appendChild(ringWrap);
+    } else {
+      header.appendChild(ringWrap);
+    }
     ringArc = ringWrap.querySelector('.bp-arc');
     ringArc.style.strokeDasharray = RING_CIRC;
     ringArc.style.strokeDashoffset = RING_CIRC;
-
-    /* 圆环中心对齐到菜单按钮中心；菜单隐藏（桌面端）时回退右上角默认位 */
-    function placeRing() {
-      if (!menuBtn) return;
-      if (getComputedStyle(menuBtn).display === 'none') return;
-      var base = menuBtn.getBoundingClientRect();
-      if (base.width === 0 || base.height === 0) return;
-      var hr = header.getBoundingClientRect();
-      var size = ringWrap.offsetWidth || 46;
-      ringWrap.classList.add('banner-progress--aligned');
-      ringWrap.style.left = (base.left - hr.left + base.width / 2 - size / 2) + 'px';
-      ringWrap.style.top = (base.top - hr.top + base.height / 2 - size / 2) + 'px';
-    }
-    placeRing();
-    window.addEventListener('resize', placeRing);
 
     (function tick() {
       var p = (Date.now() - slideStart) / AUTOPLAY;
