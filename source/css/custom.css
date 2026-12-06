@@ -1085,3 +1085,57 @@ textarea {
     height: 42px;
   }
 }
+
+/* ===== 关于我页：社交账号药丸图标栏 ===== */
+.about-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.about-social .social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, .08);
+  border: 1px solid rgba(127, 127, 127, .16);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.about-social .social-chip:hover {
+  background: rgba(127, 127, 127, .14);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+}
+
+.about-social .soc-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  flex: none;
+}
+
+.about-social .soc-icon.gh { background: #24292e; }
+.about-social .soc-icon.csdn { background: #fc5531; }
+.about-social .soc-icon.juejin { background: #1e80ff; }
+.about-social .soc-icon.cnblogs { background: #21759b; }
+
+.about-social .soc-name {
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+@media screen and (max-width: 768px) {
+  .about-social { gap: 8px; }
+  .about-social .social-chip { padding: 6px 12px; }
+}
