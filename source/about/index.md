@@ -7,19 +7,19 @@ comments: false
 ## 成仙了道
 
 <div class="about-social">
-  <a class="social-chip" href="https://github.com/webarserker" target="_blank" rel="noopener nofollow" aria-label="GitHub">
+  <a class="social-chip gh" href="https://github.com/webarserker" target="_blank" rel="noopener nofollow" aria-label="GitHub">
     <span class="soc-icon gh"><i class="fab fa-github"></i></span>
     <span class="soc-name">GitHub</span>
   </a>
-  <a class="social-chip" href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener nofollow" aria-label="CSDN">
+  <a class="social-chip csdn" href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener nofollow" aria-label="CSDN">
     <span class="soc-icon csdn"><i class="fas fa-code"></i></span>
     <span class="soc-name">CSDN</span>
   </a>
-  <a class="social-chip" href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener nofollow" aria-label="掘金">
+  <a class="social-chip juejin" href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener nofollow" aria-label="掘金">
     <span class="soc-icon juejin"><i class="fas fa-compass"></i></span>
     <span class="soc-name">掘金</span>
   </a>
-  <a class="social-chip" href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener nofollow" aria-label="博客园">
+  <a class="social-chip cnblogs" href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener nofollow" aria-label="博客园">
     <span class="soc-icon cnblogs"><i class="fas fa-blog"></i></span>
     <span class="soc-name">博客园</span>
   </a>

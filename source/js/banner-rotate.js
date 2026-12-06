@@ -303,10 +303,9 @@
     hint.setAttribute('role', 'button');
     hint.setAttribute('aria-label', '向下滚动');
     hint.innerHTML =
-      '<svg viewBox="0 0 48 48">' +
-      '<path class="sh-line l1" d="M13 18 Q24 14.5 35 18"></path>' +
-      '<path class="sh-line l2" d="M16.5 25 Q24 21.5 31.5 25"></path>' +
-      '<path class="sh-line l3" d="M20 32 Q24 29.5 28 32"></path>' +
+      '<svg viewBox="0 0 48 64">' +
+      '<line class="sh-line sh-stem" x1="24" y1="6" x2="24" y2="38"></line>' +
+      '<path class="sh-line sh-head" d="M15 37 L24 48 L33 37"></path>' +
       '</svg>';
     document.body.appendChild(hint);
 
