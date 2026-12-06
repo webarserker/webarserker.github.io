@@ -163,6 +163,24 @@
   /* 文章页已有真标题和元信息，不再塞轮播副句，免得叠字 */
   if (!isPost) holder.appendChild(cap);
 
+  /* ---------- 首页头图：常驻社交图标行（宽屏首屏也能看到，不依赖侧边栏布局） ---------- */
+  if (!isPost) {
+    var SOCIAL = [
+      { cls: 'gh', icon: 'fab fa-github', href: 'https://github.com/webarserker', name: 'GitHub' },
+      { cls: 'csdn', icon: 'fas fa-code', href: 'https://blog.csdn.net/webimmortal', name: 'CSDN' },
+      { cls: 'juejin', icon: 'fas fa-compass', href: 'https://juejin.cn/user/3937768156177163', name: '掘金' },
+      { cls: 'cnblogs', icon: 'fas fa-blog', href: 'https://www.cnblogs.com/webarserker', name: '博客园' }
+    ];
+    var socBar = document.createElement('div');
+    socBar.className = 'banner-social';
+    socBar.innerHTML = SOCIAL.map(function (s) {
+      return '<a class="bs-chip ' + s.cls + '" href="' + s.href + '" target="_blank" rel="noopener" title="' + s.name + '">' +
+        '<span class="bs-icon"><i class="' + s.icon + '"></i></span>' +
+        '<span class="bs-name">' + s.name + '</span></a>';
+    }).join('');
+    holder.appendChild(socBar);
+  }
+
   var typedChars = 0;
 
   /* 导航栏站名：直接取当前大标题的前半句，天然同步 */
@@ -303,9 +321,10 @@
     hint.setAttribute('role', 'button');
     hint.setAttribute('aria-label', '向下滚动');
     hint.innerHTML =
-      '<svg viewBox="0 0 48 64">' +
-      '<line class="sh-line sh-stem" x1="24" y1="6" x2="24" y2="38"></line>' +
-      '<path class="sh-line sh-head" d="M15 37 L24 48 L33 37"></path>' +
+      '<svg viewBox="0 0 48 96">' +
+      '<line class="sh-line sh-stem" x1="24" y1="4" x2="24" y2="52"></line>' +
+      '<path class="sh-line sh-head" d="M15 50 L24 62 L33 50"></path>' +
+      '<circle class="sh-dot" cx="24" cy="80" r="4"></circle>' +
       '</svg>';
     document.body.appendChild(hint);
 
