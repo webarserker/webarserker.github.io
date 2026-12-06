@@ -1057,8 +1057,12 @@ textarea {
   stroke-linejoin: round;
 }
 
-.scroll-hint .sh-stem { stroke-width: 3; opacity: .55; }
-.scroll-hint .sh-head { stroke-width: 3.2; opacity: .95; }
+.scroll-hint .sh-stem {
+  stroke-width: 3.8;
+  opacity: .6;
+  stroke-dasharray: 4 6;
+}
+.scroll-hint .sh-head { stroke-width: 3.8; opacity: .95; }
 
 .scroll-hint.hide {
   opacity: 0 !important;
@@ -1127,12 +1131,26 @@ textarea {
   font-size: 14px;
   color: #fff;
   flex: none;
+  background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 56%), var(--soc-color, #555);
+  box-shadow: 0 2px 10px var(--soc-glow, rgba(0, 0, 0, .25)), inset 0 1px 0 rgba(255, 255, 255, .28);
+  animation: soc-glow 2.4s ease-in-out infinite;
 }
 
-.about-social .soc-icon.gh { background: #24292e; }
-.about-social .soc-icon.csdn { background: #fc5531; }
-.about-social .soc-icon.juejin { background: #1e80ff; }
-.about-social .soc-icon.cnblogs { background: #21759b; }
+.about-social .soc-icon.gh { --soc-color: #24292e; --soc-glow: rgba(36, 41, 46, .35); }
+.about-social .soc-icon.csdn { --soc-color: #fc5531; --soc-glow: rgba(252, 85, 49, .4); }
+.about-social .soc-icon.juejin { --soc-color: #1e80ff; --soc-glow: rgba(30, 128, 255, .4); }
+.about-social .soc-icon.cnblogs { --soc-color: #21759b; --soc-glow: rgba(33, 117, 155, .4); }
+
+@keyframes soc-glow {
+  0%, 100% {
+    filter: brightness(.92);
+    box-shadow: 0 2px 8px var(--soc-glow, rgba(0, 0, 0, .25)), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  50% {
+    filter: brightness(1.12);
+    box-shadow: 0 2px 14px var(--soc-glow, rgba(0, 0, 0, .3)), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+}
 
 .about-social .soc-name {
   font-size: 14px;
