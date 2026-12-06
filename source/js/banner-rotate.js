@@ -296,6 +296,25 @@
     })();
   }
 
+  /* ---------- 首页底部下滑呼吸指引（仅首页，文章页不出） ---------- */
+  if (!isPost) {
+    var hint = document.createElement('div');
+    hint.className = 'scroll-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML =
+      '<svg viewBox="0 0 48 48">' +
+      '<circle class="sh-circle" cx="24" cy="24" r="20"></circle>' +
+      '<path class="sh-arrow" d="M16 20 L24 28 L32 20"></path>' +
+      '</svg>';
+    document.body.appendChild(hint);
+
+    function hideHint() {
+      if (window.scrollY > 80) hint.classList.add('hide');
+    }
+    window.addEventListener('scroll', hideHint, { passive: true });
+    hideHint();
+  }
+
   /* ---------- 切换 ---------- */
   function showImage(n) {
     n = ((n % N) + N) % N;
