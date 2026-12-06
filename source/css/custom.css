@@ -1014,23 +1014,33 @@ textarea {
   transform: translateX(4px);
 }
 
-/* ===== 手机端抽屉收窄：右侧留出可点遮罩空白，点遮罩即关闭，不必手势返回 ===== */
+/* ===== 手机端抽屉：占屏 60%，保证菜单文字完整；右侧留出可点遮罩空白，点遮罩即关闭 ===== */
 @media screen and (max-width: 768px) {
   #sidebar-menus {
-    width: min(300px, 66vw) !important;
-    right: min(-300px, -66vw) !important;
+    width: 60vw !important;
+    right: -60vw !important;
+  }
+  #sidebar-menus .menus_items .site-page,
+  #sidebar-menus .menus_items .site-page span {
+    font-size: 21px;
+    letter-spacing: 1px;
+    white-space: nowrap;
   }
 }
 
-/* ===== 首页底部下滑呼吸指引：半透明圆圈 + 向下箭头，忽闪 + 上下浮动 ===== */
+/* ===== 首页底部下滑呼吸指引：三段渐隐弧线，忽闪 + 上下浮动，可点击下滑 ===== */
 .scroll-hint {
   position: fixed;
   left: 50%;
   bottom: 26px;
-  z-index: 60;
-  width: 44px;
-  height: 44px;
-  pointer-events: none;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   animation: sh-breathe 2.2s ease-in-out infinite, sh-float 2.2s ease-in-out infinite;
 }
 
@@ -1040,24 +1050,22 @@ textarea {
   display: block;
 }
 
-.scroll-hint .sh-circle {
-  fill: rgba(255, 255, 255, .12);
-  stroke: rgba(255, 255, 255, .55);
-  stroke-width: 1.6;
-}
-
-.scroll-hint .sh-arrow {
+.scroll-hint .sh-line {
   fill: none;
   stroke: #fff;
-  stroke-width: 2.2;
+  stroke-width: 2.4;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
+
+.scroll-hint .sh-line.l1 { opacity: .92; }
+.scroll-hint .sh-line.l2 { opacity: .6; }
+.scroll-hint .sh-line.l3 { opacity: .32; }
 
 .scroll-hint.hide {
   opacity: 0 !important;
   animation: none;
   transition: opacity .4s ease;
+  pointer-events: none;
 }
 
 @keyframes sh-breathe {
@@ -1073,7 +1081,7 @@ textarea {
 @media screen and (max-width: 768px) {
   .scroll-hint {
     bottom: 20px;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
   }
 }

@@ -300,19 +300,38 @@
   if (!isPost) {
     var hint = document.createElement('div');
     hint.className = 'scroll-hint';
-    hint.setAttribute('aria-hidden', 'true');
+    hint.setAttribute('role', 'button');
+    hint.setAttribute('aria-label', '向下滚动');
     hint.innerHTML =
       '<svg viewBox="0 0 48 48">' +
-      '<circle class="sh-circle" cx="24" cy="24" r="20"></circle>' +
-      '<path class="sh-arrow" d="M16 20 L24 28 L32 20"></path>' +
+      '<path class="sh-line l1" d="M13 18 Q24 14.5 35 18"></path>' +
+      '<path class="sh-line l2" d="M16.5 25 Q24 21.5 31.5 25"></path>' +
+      '<path class="sh-line l3" d="M20 32 Q24 29.5 28 32"></path>' +
       '</svg>';
     document.body.appendChild(hint);
 
-    function hideHint() {
-      if (window.scrollY > 80) hint.classList.add('hide');
+    var reTimer = null;
+    function onScroll() {
+      if (window.scrollY > 80) {
+        hint.classList.add('hide');
+        if (reTimer) { clearTimeout(reTimer); reTimer = null; }
+      } else {
+        if (reTimer) clearTimeout(reTimer);
+        /* 翻回顶部后，停留 10 秒再重新浮现指引 */
+        reTimer = setTimeout(function () {
+          hint.classList.remove('hide');
+          reTimer = null;
+        }, 10000);
+      }
     }
-    window.addEventListener('scroll', hideHint, { passive: true });
-    hideHint();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* 点一下指引：平滑往下走一段，并收起提示 */
+    hint.addEventListener('click', function () {
+      window.scrollBy({ top: window.innerHeight * 0.6, behavior: 'smooth' });
+      hint.classList.add('hide');
+    });
   }
 
   /* ---------- 切换 ---------- */
