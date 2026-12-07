@@ -27,6 +27,9 @@ avatar:
   img: /img/avatar.jpg
   effect: true
 
+# 浏览器标签小图标（favicon）
+favicon: /img/favicon.png
+
 # 社交账号（显示在作者卡片头像下方）
 social:
   fab fa-github: https://github.com/webarserker || GitHub || '#24292e'
