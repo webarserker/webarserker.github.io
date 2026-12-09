@@ -1328,16 +1328,28 @@ body.site-banner #page-header #post-info .post-title::after {
     border-radius: 12px 12px 0 0;
   }
 
-  /* 时间线：左侧一条金色细竖线，从标题顶端拉到元信息底部 */
+  /* 时间线：左侧金色竖线 + 顶部节点圆点，从标题拉到元信息底部 */
   body.site-banner #page-header #post-info::before {
     content: "";
     position: absolute;
-    left: 10px;
-    top: 20px;
-    bottom: 16px;
+    left: 11px;
+    top: 26px;
+    bottom: 14px;
     width: 2px;
     border-radius: 1px;
-    background: linear-gradient(180deg, #ffc466 0%, rgba(255, 196, 102, 0.45) 60%, rgba(255, 196, 102, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 196, 102, 0.95) 0%, rgba(255, 196, 102, 0.35) 70%, rgba(255, 196, 102, 0) 100%);
+  }
+
+  body.site-banner #page-header #post-info::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 17px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffc466;
+    box-shadow: 0 0 0 3px rgba(255, 196, 102, 0.22);
   }
 
   body.site-banner #page-header #post-info .post-title {
