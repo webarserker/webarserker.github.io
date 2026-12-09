@@ -38,7 +38,7 @@ comments: false
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172062488" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172063171" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
     </ul>
-    <div class="stage-foot">专栏：<a href="https://blog.csdn.net/webimmortal/category_13230584.html" target="_blank" rel="noopener">环境搭建</a> · <a href="https://blog.csdn.net/webimmortal/category_13230583.html" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://blog.csdn.net/webimmortal/category_13229380.html" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener">进入主页 →</a></div>
+    <div class="stage-foot">专栏：<a href="https://blog.csdn.net/webimmortal/category_13230584.html" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://blog.csdn.net/webimmortal/category_13230583.html" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://blog.csdn.net/webimmortal/category_13229380.html" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
 
   <div class="stage-card">
@@ -53,7 +53,7 @@ comments: false
       <li><a href="https://juejin.cn/post/7716830688976601126" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://juejin.cn/post/7716821680819159040" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
     </ul>
-    <div class="stage-foot">专栏：<a href="https://juejin.cn/column/7716778077447864354" target="_blank" rel="noopener">环境搭建</a> · <a href="https://juejin.cn/column/7716830688976633894" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://juejin.cn/column/7714901499407876139" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener">进入主页 →</a></div>
+    <div class="stage-foot">专栏：<a href="https://juejin.cn/column/7716778077447864354" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://juejin.cn/column/7716830688976633894" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://juejin.cn/column/7714901499407876139" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
 
   <div class="stage-card">
@@ -68,7 +68,7 @@ comments: false
       <li><a href="https://www.cnblogs.com/webarserker/p/23911164/iptables-dnat-port-mapping" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
     </ul>
-    <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">环境搭建</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
+    <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
 
 </div>
