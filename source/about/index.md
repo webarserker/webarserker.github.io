@@ -11,6 +11,10 @@ comments: false
     <span class="soc-icon gh"><i class="fab fa-github"></i></span>
     <span class="soc-name">GitHub</span>
   </a>
+  <a class="social-chip xhs" href="https://www.xiaohongshu.com/user/profile/5e9b94520000000001006c81" target="_blank" rel="noopener nofollow" aria-label="小红书">
+    <span class="soc-icon xhs"><i class="xhs-glyph"></i></span>
+    <span class="soc-name">小红书</span>
+  </a>
   <a class="social-chip csdn" href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener nofollow" aria-label="CSDN">
     <span class="soc-icon csdn"><i class="fas fa-code"></i></span>
     <span class="soc-name">CSDN</span>
@@ -22,10 +26,6 @@ comments: false
   <a class="social-chip cnblogs" href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener nofollow" aria-label="博客园">
     <span class="soc-icon cnblogs"><i class="fas fa-blog"></i></span>
     <span class="soc-name">博客园</span>
-  </a>
-  <a class="social-chip xhs" href="https://www.xiaohongshu.com/user/profile/5e9b94520000000001006c81" target="_blank" rel="noopener nofollow" aria-label="小红书">
-    <span class="soc-icon xhs"><i class="xhs-glyph"></i></span>
-    <span class="soc-name">小红书</span>
   </a>
 </div>
 

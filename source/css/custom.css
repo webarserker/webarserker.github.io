@@ -1152,7 +1152,10 @@ textarea {
 .about-social .soc-icon.cnblogs { --soc-color: #21759b; --soc-glow: rgba(33, 117, 155, .4); }
 
 /* ===== 小红书图标（自制 mask，跟随前景色，用于各处社交图标） ===== */
-.social-icons .social-button i.xhs-glyph,
+.social-icon i.xhs-glyph,
+.social-icons i.xhs-glyph,
+#site_social_icons i.xhs-glyph,
+.card-info-social-icons i.xhs-glyph,
 .about-social .soc-icon i.xhs-glyph {
   display: inline-block;
   width: 1em;
