@@ -1272,3 +1272,65 @@ textarea {
   z-index: 60;
 }
 [data-theme="dark"] .beian-fixed { background: rgba(0, 0, 0, .6); color: #ccc; }
+
+/* ===== 文章页：封面与正文之间的“引导标题带” ===== */
+/* 原来标题压在图上是深灰色，和山景撞在一起看不清，翻下来直接是一张白卡，切口很硬。
+   这里给封面底部加一条渐变托底，标题、元信息统一转白并加阴影，让「图 → 标题 → 正文」过渡自然。 */
+body.site-banner #page-header #post-info {
+  left: 0;
+  right: 0;
+  padding: 34px 24px 30px;
+  background: linear-gradient(180deg,
+    rgba(8, 12, 20, 0) 0%,
+    rgba(8, 12, 20, 0.28) 38%,
+    rgba(8, 12, 20, 0.66) 72%,
+    rgba(8, 12, 20, 0.82) 100%);
+  border-radius: 18px 18px 0 0;
+  pointer-events: none;
+}
+
+body.site-banner #page-header #post-info * {
+  pointer-events: auto;
+}
+
+body.site-banner #page-header #post-info .post-title,
+body.site-banner #page-header #post-info .post-meta,
+body.site-banner #page-header #post-info .post-meta a,
+body.site-banner #page-header #post-info .post-meta span {
+  color: #fff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* 标题下加一小段引导文案，告诉读者往下就是正文 */
+body.site-banner #page-header #post-info .post-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffc466, rgba(255, 196, 102, 0));
+}
+
+/* 白色正文卡上沿收一点圆弧，接住上面的渐变带 */
+#content-inner #post {
+  border-radius: 18px 18px 0 0;
+  margin-top: -18px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 -10px 30px rgba(6, 10, 18, 0.12);
+}
+
+@media (max-width: 768px) {
+  body.site-banner #page-header #post-info {
+    padding: 24px 18px 22px;
+  }
+  body.site-banner #page-header #post-info .post-title {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+  #content-inner #post {
+    margin-top: -12px;
+    border-radius: 14px 14px 0 0;
+  }
+}
