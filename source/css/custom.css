@@ -324,13 +324,62 @@ body.site-banner #site-subtitle {
   border-radius: 14px;
   background: rgba(26, 28, 38, 0.96);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
-  max-height: 340px;
+  max-height: min(340px, 52vh);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 196, 102, 0.55) transparent;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
   transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s;
   z-index: 40;
+}
+
+/* 列表滚动条：细一点，别抢戏 */
+.stage-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stage-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 196, 102, 0.5);
+  border-radius: 3px;
+}
+
+.stage-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 展开时铺满视口的透明遮罩：点到这里只关闭列表，不会穿透去点底下的链接 */
+.stage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.stage-open .stage-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 触摸设备别让 :hover 黏住，只认 .open */
+@media (hover: none) {
+  .stage-card:hover .stage-list {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+  }
+  .stage-card.open .stage-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 /* 桥接区：卡片与列表之间的空隙，保证鼠标移过去不会收起 */
