@@ -71,6 +71,18 @@ comments: false
     <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
 
+  <div class="stage-card">
+    <div class="stage-head">
+      <span class="stage-name">小红书 · 蜗牛学苑打卡</span>
+      <span class="stage-meta">Day 2 / 211</span>
+    </div>
+    <ul class="stage-list">
+      <li><a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Day1 新发现：DNAT 端口映射通关</span></a></li>
+      <li><a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Day2/211｜SNAT 共享上网实战</span></a></li>
+    </ul>
+    <div class="stage-foot">合集：<a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener">我在蜗牛学苑的学习生活</a><br>连续打卡 21 天 · 每篇 300 字 + 3 图 + 8 标签 · 单篇链接带时效 token，统一从合集进入 →</div>
+  </div>
+
 </div>
 
 ## 完整索引
