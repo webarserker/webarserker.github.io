@@ -23,6 +23,10 @@ comments: false
     <span class="soc-icon cnblogs"><i class="fas fa-blog"></i></span>
     <span class="soc-name">博客园</span>
   </a>
+  <a class="social-chip xhs" href="https://www.xiaohongshu.com/user/profile/5e9b94520000000001006c81" target="_blank" rel="noopener nofollow" aria-label="小红书">
+    <span class="soc-icon xhs"><i class="xhs-glyph"></i></span>
+    <span class="soc-name">小红书</span>
+  </a>
 </div>
 
 前前端程序员，正在转型网络安全（白帽方向）。

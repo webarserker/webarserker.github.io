@@ -36,6 +36,7 @@ social:
   fas fa-code: https://blog.csdn.net/webimmortal || CSDN || '#fc5531'
   fas fa-compass: https://juejin.cn/user/3937768156177163 || 掘金 || '#1e80ff'
   fas fa-blog: https://www.cnblogs.com/webarserker || 博客园 || '#21759b'
+  xhs-glyph: https://www.xiaohongshu.com/user/profile/5e9b94520000000001006c81 || 小红书 || '#ff2442'
 
 # 底部横幅背景图
 footer_img: /img/bg-footer.jpg
@@ -46,7 +47,7 @@ background: /img/bg-page.jpg
 # 注入自定义样式（头像慢转 12s 一圈 + 彩色氛围）
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=20261206h">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261209x">
     - <link rel="stylesheet" href="/libs/fonts/msz/msz.css?v=1">
     - '<link rel="stylesheet" href="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&display=swap" media="print" onload="this.media=&#39;all&#39;">'
   bottom:

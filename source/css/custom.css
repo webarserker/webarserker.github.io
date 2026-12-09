@@ -1151,6 +1151,22 @@ textarea {
 .about-social .soc-icon.juejin { --soc-color: #1e80ff; --soc-glow: rgba(30, 128, 255, .4); }
 .about-social .soc-icon.cnblogs { --soc-color: #21759b; --soc-glow: rgba(33, 117, 155, .4); }
 
+/* ===== 小红书图标（自制 mask，跟随前景色，用于各处社交图标） ===== */
+.social-icons .social-button i.xhs-glyph,
+.about-social .soc-icon i.xhs-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-style: normal;
+  background: none;
+  background-color: currentColor;
+  -webkit-mask: url('/img/social/xiaohongshu.svg') center center / contain no-repeat;
+  mask: url('/img/social/xiaohongshu.svg') center center / contain no-repeat;
+}
+
+.about-social .social-chip.xhs { background: linear-gradient(135deg, rgba(255, 36, 66, .20), rgba(255, 36, 66, .04)); }
+.about-social .soc-icon.xhs { --soc-color: #ff2442; --soc-glow: rgba(255, 36, 66, .4); }
+
 @keyframes soc-glow {
   0%, 100% {
     filter: brightness(.92);
