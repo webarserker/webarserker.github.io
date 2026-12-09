@@ -13,7 +13,7 @@ timezone: Asia/Shanghai
 # URL
 # --------------------------------------
 # 主站仓库：https://webarserker.github.io/
-url: https://webarserker.github.io
+url: https://www.webarserker.com
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
