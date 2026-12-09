@@ -55,7 +55,7 @@ inject:
     - <script src="/js/banner-rotate.js?v=20261206g"></script>
     - <script src="/js/taxonomy-intro.js?v=20261204a"></script>
     - <script src="/js/gallery-lightbox.js?v=20261205a" defer></script>
-    - <script src="/js/beian.js?v=20261209a" defer></script>
+    - '<div class="beian-info"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">鄂ICP备2026073943号</a></div>'
 
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/china-everest.webp
