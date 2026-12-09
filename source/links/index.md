@@ -77,10 +77,10 @@ comments: false
       <span class="stage-meta">Day 2 / 211</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Day1 新发现：DNAT 端口映射通关</span></a></li>
-      <li><a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Day2/211｜SNAT 共享上网实战</span></a></li>
+      <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Day1 新发现：DNAT 端口映射通关</span></a></li>
+      <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Day2/211｜SNAT 共享上网实战</span></a></li>
     </ul>
-    <div class="stage-foot">合集：<a href="https://www.xiaohongshu.com/board/6b181cd70b95000000000001" target="_blank" rel="noopener">我在蜗牛学苑的学习生活</a><br>连续打卡 21 天 · 每篇 300 字 + 3 图 + 8 标签 · 单篇链接带时效 token，统一从合集进入 →</div>
+    <div class="stage-foot">合集：<a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener">我在蜗牛学苑的学习生活</a><br>连续打卡 21 天 · 每篇 300 字 + 3 图 + 8 标签 · 单篇链接带时效 token，统一从合集进入 →</div>
   </div>
 
 </div>
