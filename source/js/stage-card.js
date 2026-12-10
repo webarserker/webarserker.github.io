@@ -38,6 +38,7 @@
     var sheetTitle = modal.querySelector('.stage-sheet-title');
     var sheetList = modal.querySelector('.stage-sheet-list');
     var sheetFoot = modal.querySelector('.stage-sheet-foot');
+    var openedAt = 0;   // 打开时间：拦住“开抽屉的那一下点击又落到遮罩上”导致秒关
 
     function offscreen() {
       return Math.max(window.innerHeight, sheet.offsetHeight + 80);
@@ -72,12 +73,16 @@
       sheet.style.setProperty('--drag', '0px');
       sheet.style.setProperty('--stretch', '1');
       mask.style.opacity = '';
+      openedAt = Date.now();
       modal.classList.add('is-open');
       document.body.classList.add('stage-modal-open');
       sheetList.scrollTop = 0;
     }
 
-    mask.addEventListener('click', closeModal);
+    mask.addEventListener('click', function () {
+      if (Date.now() - openedAt < 420) return;
+      closeModal();
+    });
     modal.querySelector('.stage-sheet-close').addEventListener('click', closeModal);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeModal();
