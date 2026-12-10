@@ -1832,6 +1832,8 @@ body.stage-modal-open {
   background: rgba(20, 22, 31, 0.98);
   color: #e9ebf3;
   box-shadow: 0 -18px 44px rgba(0, 0, 0, 0.45);
+  /* 底部补一段同色底，滑入滑出时不会漏出页脚 */
+  background-image: linear-gradient(rgba(20, 22, 31, 0.98), rgba(20, 22, 31, 0.98));
   --drag: 0px;
   --stretch: 1;
   transform-origin: bottom center;
@@ -1841,6 +1843,17 @@ body.stage-modal-open {
 
 .stage-modal.is-open .stage-sheet {
   transform: translateY(var(--drag)) scaleY(var(--stretch));
+}
+
+/* 抽屉下方补一块同色，防止橡皮筋/滑入时露底 */
+.stage-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 140px;
+  background: rgba(20, 22, 31, 0.98);
 }
 
 /* 拖拽中：跟手，不要动画 */

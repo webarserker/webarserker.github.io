@@ -110,8 +110,9 @@
       } else {
         // 上滑：拉长，最多抻 16%
         var up = Math.min(-dy, 160);
-        sheet.style.setProperty('--drag', (-up * 0.18) + 'px');
-        sheet.style.setProperty('--stretch', (1 + (up / h) * 0.16).toFixed(3));
+        // 只做纵向拉伸，底边不动，免得把页面页脚露出来
+        sheet.style.setProperty('--drag', '0px');
+        sheet.style.setProperty('--stretch', (1 + (up / h) * 0.18).toFixed(3));
       }
     }
 
@@ -218,7 +219,7 @@
     var toastText = toast.querySelector('.stage-hold-text');
     var toastBar = toast.querySelector('.stage-hold-bar > span');
 
-    function showToast(text, mode) {
+    function showToast(text, mode, fillMs) {
       toastText.textContent = text;
       toast.classList.add('show');
       toast.classList.toggle('is-full', mode === 'armed');
@@ -226,7 +227,7 @@
       toastBar.style.animation = 'none';
       void toastBar.offsetWidth; // 重排一次，动画才从头播
       if (mode === 'fill') {
-        toastBar.style.animation = 'stageHoldFill ' + HOLD_MS + 'ms linear forwards';
+        toastBar.style.animation = 'stageHoldFill ' + (fillMs || HOLD_MS) + 'ms linear forwards';
       } else {
         toastBar.style.width = '100%';
       }
@@ -261,8 +262,11 @@
       var startX = 0;
       var startY = 0;
 
+      var pendingToastTimer = null;
+
       function resetCard() {
         if (timer) { clearTimeout(timer); timer = null; }
+        if (pendingToastTimer) { clearTimeout(pendingToastTimer); pendingToastTimer = null; }
         card.classList.remove('is-holding', 'is-hold-ready');
         hideToast();
       }
@@ -282,7 +286,14 @@
         startY = e.clientY;
 
         card.classList.add('is-holding');
-        showToast('按住不放，进入 ' + nameOf(card), 'fill');
+
+        // 提示条晚 220ms 才出现：正在滚页面的人不会看到它一闪一闪
+        var toastDelay = 220;
+        var toastTimer = setTimeout(function () {
+          if (cancelled || armed) return;
+          showToast('按住不放，进入 ' + nameOf(card), 'fill', HOLD_MS - toastDelay);
+        }, toastDelay);
+        pendingToastTimer = toastTimer;
 
         timer = setTimeout(function () {
           armed = true;
@@ -339,6 +350,7 @@
           cancelledShown = false;
           card.classList.remove('is-holding');
           if (timer) { clearTimeout(timer); timer = null; }
+          if (pendingToastTimer) { clearTimeout(pendingToastTimer); pendingToastTimer = null; }
           setTimeout(hideToast, 420);
           return;
         }
