@@ -54,7 +54,7 @@ inject:
     - <script src="/js/stage-card.js?v=20261209"></script>
     - <script src="/js/banner-rotate.js?v=20261206g"></script>
     - <script src="/js/taxonomy-intro.js?v=20261204a"></script>
-    - <script src="/js/home-article-head.js?v=20261210a"></script>
+    - <script src="/js/home-article-head.js?v=20261210b"></script>
     - <script src="/js/gallery-lightbox.js?v=20261205a" defer></script>
     - '<div class="beian-info"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">鄂ICP备2026073943号</a></div>'
 

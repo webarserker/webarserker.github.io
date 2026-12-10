@@ -50,5 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
   wrap.appendChild(head);
   wrap.appendChild(hint);
 
-  list.parentNode.insertBefore(wrap, list);
+  // 必须放进 #recent-posts 里面：它的父容器是 flex 布局，
+  // 插成同级会被当成一列，把文章列表挤到右边去。
+  list.insertBefore(wrap, list.firstChild);
 });
