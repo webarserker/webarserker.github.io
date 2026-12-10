@@ -109,10 +109,10 @@
         mask.style.opacity = String(Math.max(0.1, 1 - dy / (h * 1.6)));
       } else {
         // 上滑：拉长，最多抻 16%
-        var up = Math.min(-dy, 160);
+        var up = Math.min(-dy, 200);
         // 只做纵向拉伸，底边不动，免得把页面页脚露出来
         sheet.style.setProperty('--drag', '0px');
-        sheet.style.setProperty('--stretch', (1 + (up / h) * 0.18).toFixed(3));
+        sheet.style.setProperty('--stretch', (1 + Math.min(up / 180, 1) * 0.26).toFixed(3));
       }
     }
 
@@ -255,45 +255,40 @@
 
     cards.forEach(function (card) {
       var timer = null;
+      var pendingToastTimer = null;
       var armed = false;
       var confirmed = false;
       var cancelled = false;
-      var cancelledShown = false;
+      var cancelHintShown = false;
       var startX = 0;
       var startY = 0;
 
-      var pendingToastTimer = null;
-
-      function resetCard() {
+      function clearTimers() {
         if (timer) { clearTimeout(timer); timer = null; }
         if (pendingToastTimer) { clearTimeout(pendingToastTimer); pendingToastTimer = null; }
+      }
+
+      function resetCard() {
+        clearTimers();
         card.classList.remove('is-holding', 'is-hold-ready');
         hideToast();
       }
 
-      card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-
-      card.addEventListener('pointerdown', function (e) {
-        if (e.button && e.button !== 0) return;
-        // 卡片里的链接自己处理，不拦
-        if (e.target.closest && e.target.closest('a')) return;
-
+      function beginHold(x, y) {
         armed = false;
         confirmed = false;
         cancelled = false;
-        cancelledShown = false;
-        startX = e.clientX;
-        startY = e.clientY;
-
+        cancelHintShown = false;
+        startX = x;
+        startY = y;
         card.classList.add('is-holding');
 
-        // 提示条晚 220ms 才出现：正在滚页面的人不会看到它一闪一闪
+        // 提示条晚 220ms 出现：正在滚页面的人不会看到它一闪一闪
         var toastDelay = 220;
-        var toastTimer = setTimeout(function () {
+        pendingToastTimer = setTimeout(function () {
           if (cancelled || armed) return;
           showToast('按住不放，进入 ' + nameOf(card), 'fill', HOLD_MS - toastDelay);
         }, toastDelay);
-        pendingToastTimer = toastTimer;
 
         timer = setTimeout(function () {
           armed = true;
@@ -301,67 +296,123 @@
           vibrate(14);
           showToast('上滑进入 ' + nameOf(card) + ' 主页 · 下滑取消', 'armed');
         }, HOLD_MS);
+      }
 
-        try { card.setPointerCapture(e.pointerId); } catch (err) {}
-      });
-
-      card.addEventListener('pointermove', function (e) {
+      /* 返回 wait / move / commit / cancel / abort */
+      function trackMove(x, y) {
         if (!armed) {
-          if (!timer) return;
-          // 还没解锁就滑走，算放弃
-          if (Math.abs(e.clientX - startX) > 14 || Math.abs(e.clientY - startY) > 14) {
+          if (cancelled) return 'abort';
+          if (Math.abs(x - startX) > 14 || Math.abs(y - startY) > 14) {
             cancelled = true;
             resetCard();
+            return 'abort';
           }
-          return;
+          return 'wait';
         }
-        if (confirmed || cancelled) return;
+        if (confirmed) return 'commit';
+        if (cancelled) return 'cancel';
 
-        var up = startY - e.clientY;         // 向上为正
+        var up = startY - y;                 // 向上为正
         toast.classList.toggle('is-up', up > 14);
         toast.classList.toggle('is-down', up < -14);
 
         if (up >= SWIPE_COMMIT) {
           confirmed = true;
-          card.classList.remove('is-hold-ready');
-          var url = homeUrlOf(card);
-          if (url) window.open(url, '_blank', 'noopener');
-          vibrate(10);
-          hideToast();
-          return;
+          card.classList.add('is-hold-ready');
+          vibrate(8);
+          showToast('松开，进入 ' + nameOf(card) + ' 主页', 'armed');
+          return 'commit';
         }
         if (up <= -SWIPE_COMMIT) {
           cancelled = true;
-          cancelledShown = true;
+          cancelHintShown = true;
           card.classList.remove('is-hold-ready');
           showToast('已取消', 'fill');
           toastBar.style.width = '0';
           setTimeout(hideToast, 420);
+          return 'cancel';
         }
-      });
+        return 'move';
+      }
 
-      card.addEventListener('pointerup', function () {
+      function endHold() {
         var wasArmed = armed;
-        var keepCancelHint = cancelledShown;
+        var wasConfirmed = confirmed;
+        var showCancel = cancelHintShown;
+        var wasCancelled = cancelled;
         card.classList.remove('is-hold-ready');
-        var settled = confirmed || cancelled;
-        if (keepCancelHint) {
-          // “已取消”多停一会儿，别一闪就没了
-          cancelledShown = false;
-          card.classList.remove('is-holding');
-          if (timer) { clearTimeout(timer); timer = null; }
-          if (pendingToastTimer) { clearTimeout(pendingToastTimer); pendingToastTimer = null; }
+
+        if (wasConfirmed) {
+          var url = homeUrlOf(card);
+          resetCard();
+          if (url) window.open(url, '_blank', 'noopener');
+          return;
+        }
+
+        clearTimers();
+        cancelHintShown = false;
+        card.classList.remove('is-holding');
+
+        if (showCancel) {
+          // “已取消”多停一会儿，别一闪就没
           setTimeout(hideToast, 420);
           return;
         }
-        resetCard();
-        if (settled) return;
-        // 解锁后只是松手＝取消：不跳主页，也不开抽屉
+        if (wasCancelled) {
+          hideToast();
+          return;
+        }
+        hideToast();
+        // 解锁后原样松手＝取消，不跳主页也不开抽屉
         if (wasArmed) return;
         openModal(card);
+      }
+
+      card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+      /* 鼠标 / 触控笔 */
+      card.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (e.button && e.button !== 0) return;
+        if (e.target.closest && e.target.closest('a')) return;
+        beginHold(e.clientX, e.clientY);
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (!timer && !armed) return;
+        trackMove(e.clientX, e.clientY);
+      });
+
+      card.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'touch') return;
+        endHold();
       });
 
       card.addEventListener('pointercancel', function () {
+        cancelled = true;
+        resetCard();
+      });
+
+      /* 触屏：解锁之后自己接管手势，否则浏览器一滚动就把事件收走 */
+      card.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        if (e.target.closest && e.target.closest('a')) return;
+        beginHold(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      card.addEventListener('touchmove', function (e) {
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0];
+        var state = trackMove(t.clientX, t.clientY);
+        if (armed && state !== 'abort') {
+          e.preventDefault();   // 长按解锁后手势归我们，页面不要滚
+        }
+      }, { passive: false });
+
+      card.addEventListener('touchend', endHold);
+      card.addEventListener('touchcancel', function () {
         cancelled = true;
         resetCard();
       });
