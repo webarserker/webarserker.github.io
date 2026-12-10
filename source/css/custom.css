@@ -1377,22 +1377,45 @@ body.site-banner #page-header #post-info .post-title::after {
   }
 }
 
-/* ===== 首页：文章列表标头 ===== */
+/* ===== 首页：文章区引导标头 =====
+ * 不再是「文章列表」这种目录页措辞，改成一条引导：kicker + 标题 + 一句提示，
+ * 滚过去之后整块淡出，不长期占位。
+ */
 .home-sec {
-  margin: 4px 0 18px;
+  margin: 2px 0 16px;
   padding: 0 4px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.home-sec-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.home-sec.is-past {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.home-sec-kicker {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  padding-bottom: 6px;
+  position: relative;
+}
+
+.home-sec-kicker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 158, 190, 0.85), rgba(255, 196, 102, 0.45), rgba(120, 210, 224, 0));
 }
 
 .home-sec-title {
-  margin: 0;
-  flex: 0 0 auto;
-  font-size: 19px;
+  margin: 8px 0 0;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: 2px;
   line-height: 1.3;
@@ -1402,45 +1425,45 @@ body.site-banner #page-header #post-info .post-title::after {
   -webkit-text-fill-color: transparent;
 }
 
-.home-sec-line {
-  flex: 1 1 auto;
-  height: 1px;
-  min-width: 24px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, rgba(255, 158, 190, 0.55), rgba(255, 196, 102, 0.35), rgba(120, 210, 224, 0));
-}
-
 .home-sec-hint {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  letter-spacing: 0.3px;
-  opacity: 0.62;
+  margin: 7px 0 0;
   display: flex;
   align-items: center;
   gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+  opacity: 0.58;
 }
 
 .home-sec-hint i {
-  font-size: 11px;
-  opacity: 0.8;
-  animation: homeSecNudge 1.8s ease-in-out infinite;
+  font-size: 10px;
+  opacity: 0.9;
+  animation: homeSecNudge 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @keyframes homeSecNudge {
-  0%, 100% { transform: translateY(-1px); }
-  50% { transform: translateY(2px); }
+  0%, 100% { transform: translateY(-2px); opacity: 0.45; }
+  50% { transform: translateY(3px); opacity: 1; }
 }
 
-/* 手机端：标头收紧，别把首屏挤走 */
+@media (prefers-reduced-motion: reduce) {
+  .home-sec-hint i { animation: none; }
+  .home-sec { transition: none; }
+}
+
+/* ===== 首页：手机端文章条目（紧凑列表） =====
+ * 反馈：一屏装不下两篇，太满；要更小、更精致。
+ * 做法：改成横向条目——92px 缩略图 + 两行标题 + 一行元信息，摘要收起。
+ */
 @media screen and (max-width: 768px) {
   .home-sec {
-    margin: 2px 0 14px;
+    margin: 2px 0 12px;
     padding: 0 2px;
   }
 
   .home-sec-title {
-    font-size: 17px;
+    font-size: 19px;
     letter-spacing: 1.5px;
   }
 
@@ -1448,92 +1471,100 @@ body.site-banner #page-header #post-info .post-title::after {
     margin-top: 6px;
     font-size: 12px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .home-sec-hint i { animation: none; }
-}
-
-/* ===== 首页：手机端文章卡片压缩 + 左侧标题光轨 =====
- * 反馈：手机端一张卡太满、太高，一屏看不到第二篇；标题左侧加一点精致装饰。
- * 只在 <=768px 生效，桌面端横向卡片不动。
- */
-@media screen and (max-width: 768px) {
   #recent-posts .recent-post-item {
-    margin-bottom: 14px !important;
-    border-radius: 12px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    height: auto !important;
+    margin-bottom: 10px !important;
+    padding: 9px !important;
+    gap: 12px;
+    border-radius: 14px !important;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
   }
 
-  /* 封面压到 128px，只当“配色条”看，不再占半个屏幕 */
+  #recent-posts .recent-post-item:active {
+    transform: scale(0.985);
+  }
+
+  /* 缩略图：小方图 + 一圈极淡渐变描边 */
   #recent-posts .recent-post-item .post_cover {
-    height: 128px !important;
+    position: relative;
+    flex: 0 0 92px;
+    width: 92px !important;
+    height: 92px !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 158, 190, 0.28), 0 6px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  #recent-posts .recent-post-item .post_cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  #recent-posts .recent-post-item:hover .post_cover img,
+  #recent-posts .recent-post-item:active .post_cover img {
+    transform: scale(1.07);
   }
 
   #recent-posts .recent-post-item > .recent-post-info {
-    padding: 13px 15px 14px 16px !important;
+    width: auto !important;
+    flex: 1 1 auto;
+    padding: 0 16px 0 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
   }
 
-  /* 标题：两行截断 + 左侧竖光轨 + 顶端光点 */
   #recent-posts .recent-post-item > .recent-post-info > .article-title {
     display: -webkit-box !important;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    position: relative;
-    padding-left: 12px !important;
-    font-size: 16px !important;
-    line-height: 1.45 !important;
-    letter-spacing: 0.5px !important;
+    padding-left: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.42 !important;
+    letter-spacing: 0.3px !important;
   }
 
-  #recent-posts .recent-post-item > .recent-post-info > .article-title::before {
+  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
+    margin: 6px 0 0 !important;
+    padding-left: 0;
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+    opacity: 0.72;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 摘要收起来，密度优先 */
+  #recent-posts .recent-post-item > .recent-post-info > .content {
+    display: none !important;
+  }
+
+  /* 右侧一个很轻的箭头，暗示“点得进去” */
+  #recent-posts .recent-post-item::after {
     content: "";
     position: absolute;
-    left: 0;
-    top: 2px;
-    bottom: 2px;
-    width: 3px;
-    border-radius: 2px;
-    /* 顶端亮起 → 粉 → 琥珀 → 青，光带缓慢上下流动 */
-    background: linear-gradient(180deg, #ffd79a, #ff8aaa 32%, #ffc466 62%, #78d2e0);
-    background-size: 100% 220%;
-    box-shadow: 0 0 8px rgba(255, 158, 190, 0.55), 0 0 2px rgba(255, 196, 102, 0.9);
-    animation: homeRailFlow 5s ease-in-out infinite;
+    right: 10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-top: 1.4px solid currentColor;
+    border-right: 1.4px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.22;
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  /* 元信息与摘要整体收小、左移对齐到标题文字 */
-  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
-    margin: 5px 0 6px !important;
-    padding-left: 12px;
-    font-size: 11px !important;
-    line-height: 1.6 !important;
-  }
-
-  #recent-posts .recent-post-item > .recent-post-info > .content {
-    padding-left: 12px;
-    font-size: 12.5px !important;
-    line-height: 1.75 !important;
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35));
-    mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35));
-  }
-
-  /* 标头也跟着收一点，别把第一篇顶下去 */
-  .home-sec {
-    margin-bottom: 12px !important;
-  }
-}
-
-@keyframes homeRailFlow {
-  0%, 100% { background-position: 0 0; opacity: 0.9; }
-  50% { background-position: 0 100%; opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #recent-posts .recent-post-item > .recent-post-info > .article-title::before {
-    animation: none;
+  #recent-posts .recent-post-item:active::after {
+    opacity: 0.6;
+    transform: translateX(2px) rotate(45deg);
   }
 }

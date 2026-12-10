@@ -1,16 +1,14 @@
-/* 首页：文章列表上方加一条区块标头
- * 问题：从横幅往下滑，文章直接开始，没有任何提示“下面是可点的文章”。
- * 做法：在 #recent-posts 前面插一个标头：标题「文章列表」+ 篇数 + 「点标题看全文」。
- * 只在首页/分页首页生效（archive 用 #archive，文章页无 #recent-posts）。
+/* 首页：文章区引导标头
+ * 2026-12-10 改：原来的「文章列表」太像目录页，土。
+ * 现在改成一条引导：小字 kicker + 主标题 + 一句“往下翻挑一篇”，
+ * 箭头缓慢下探；滚动过标头后整块淡出，不占视口。
  */
 document.addEventListener('DOMContentLoaded', function () {
   var list = document.getElementById('recent-posts');
-  if (!list) return;
-  if (document.getElementById('home-sec')) return;
+  if (!list || document.getElementById('home-sec')) return;
 
   var items = list.querySelectorAll('.recent-post-item');
   var total = items.length;
-  // 分页时也给出“第 N 页”的信息
   var m = window.location.pathname.match(/^\/page\/(\d+)\//);
   var pageNo = m ? parseInt(m[1], 10) : 1;
   var pageTotal = 0;
@@ -25,32 +23,30 @@ document.addEventListener('DOMContentLoaded', function () {
   var wrap = document.createElement('div');
   wrap.className = 'home-sec';
   wrap.id = 'home-sec';
+  wrap.innerHTML =
+    '<span class="home-sec-kicker">LOGS · 学习日记</span>' +
+    '<h2 class="home-sec-title">最近的几篇</h2>' +
+    '<p class="home-sec-hint"><i class="fas fa-chevron-down"></i><span class="home-sec-hint-text"></span></p>';
 
-  var head = document.createElement('div');
-  head.className = 'home-sec-head';
-
-  var title = document.createElement('h2');
-  title.className = 'home-sec-title';
-  title.textContent = '文章列表';
-
-  var line = document.createElement('span');
-  line.className = 'home-sec-line';
-
-  head.appendChild(title);
-  head.appendChild(line);
-
-  var hint = document.createElement('p');
-  hint.className = 'home-sec-hint';
   var bits = [];
   if (total) bits.push('本页 ' + total + ' 篇');
   if (pageNo > 1 && pageTotal) bits.push('第 ' + pageNo + ' / ' + pageTotal + ' 页');
-  bits.push('点标题看全文');
-  hint.innerHTML = '<i class="fas fa-angle-double-down"></i> ' + bits.join(' · ');
+  bits.push('往下翻挑一篇 · 点标题进正文');
+  wrap.querySelector('.home-sec-hint-text').textContent = bits.join(' · ');
 
-  wrap.appendChild(head);
-  wrap.appendChild(hint);
-
-  // 必须放进 #recent-posts 里面：它的父容器是 flex 布局，
-  // 插成同级会被当成一列，把文章列表挤到右边去。
+  // 必须放进 #recent-posts 内部：父容器是 flex，插成同级会被挤成一列
   list.insertBefore(wrap, list.firstChild);
+
+  // 滚过标头就淡出，别一直杵在那儿
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var r = wrap.getBoundingClientRect();
+      wrap.classList.toggle('is-past', r.bottom < 0);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 });
