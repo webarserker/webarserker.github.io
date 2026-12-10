@@ -188,6 +188,7 @@
       var armed = false;
       var confirmed = false;
       var cancelled = false;
+      var cancelledShown = false;
       var startX = 0;
       var startY = 0;
 
@@ -207,6 +208,7 @@
         armed = false;
         confirmed = false;
         cancelled = false;
+        cancelledShown = false;
         startX = e.clientX;
         startY = e.clientY;
 
@@ -250,17 +252,27 @@
         }
         if (up <= -SWIPE_COMMIT) {
           cancelled = true;
+          cancelledShown = true;
           card.classList.remove('is-hold-ready');
           showToast('已取消', 'fill');
           toastBar.style.width = '0';
-          setTimeout(hideToast, 520);
+          setTimeout(hideToast, 420);
         }
       });
 
       card.addEventListener('pointerup', function () {
         var wasArmed = armed;
+        var keepCancelHint = cancelledShown;
         card.classList.remove('is-hold-ready');
         var settled = confirmed || cancelled;
+        if (keepCancelHint) {
+          // “已取消”多停一会儿，别一闪就没了
+          cancelledShown = false;
+          card.classList.remove('is-holding');
+          if (timer) { clearTimeout(timer); timer = null; }
+          setTimeout(hideToast, 420);
+          return;
+        }
         resetCard();
         if (settled) return;
         // 解锁后只是松手＝取消：不跳主页，也不开抽屉
