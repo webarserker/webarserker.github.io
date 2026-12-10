@@ -176,37 +176,57 @@
     return w;
   }
 
-  /* ---------- 首页实况横幅 ---------- */
-  function injectLiveHero() {
+  /* ---------- 顶部轮播图上的实况胶囊（时钟 + 全平台阅读） ---------- */
+  function injectBannerLive() {
     if (!isHome()) return;
-    if (document.querySelector('.live-hero')) return;
+    var ph = document.getElementById('page-header');
+    if (!ph || ph.querySelector('.banner-live')) return;
 
-    var wrap = homeWrap();
-    if (!wrap) return;
-
-    var a = document.createElement('a');
-    a.className = 'live-hero';
-    a.href = '/stats/';
-    a.innerHTML =
-      '<img class="lh-img" src="/img/live-hero.jpg" alt="山顶一站" decoding="async">' +
-      '<span class="lh-shade"></span>' +
-      '<span class="lh-inner">' +
-        '<span class="lh-left">' +
-          '<span class="lh-tag">实时 · 山顶一站</span>' +
-          '<span class="lh-title">上山打靶，下班写码</span>' +
-          '<span class="lh-sub">前前端程序员的白帽修行 · 马拉松 · 攀岩 · 皮划艇</span>' +
-        '</span>' +
-        '<span class="lh-right">' +
-          '<span class="lh-clock" data-lh="clock">--:--:--</span>' +
-          '<span class="lh-live"><i class="lh-dot"></i>全平台 <b data-lh="read">—</b> 阅读</span>' +
-        '</span>' +
-      '</span>';
-    wrap.appendChild(a);
+    var box = document.createElement('a');
+    box.className = 'banner-live';
+    box.href = '/stats/';
+    box.innerHTML =
+      '<span class="bl-clock" data-bl="clock">--:--:--</span>' +
+      '<span class="bl-sep"></span>' +
+      '<span class="bl-read"><i class="bl-dot"></i>全平台 <b data-bl="read">—</b> 阅读</span>';
+    ph.appendChild(box);
 
     fetchData().then(function (d) {
       if (!d) return;
-      var b = a.querySelector('[data-lh="read"]');
+      var b = box.querySelector('[data-bl="read"]');
       if (b) b.textContent = fmt(d.total || 0);
+    });
+  }
+
+  /* ---------- 文章卡片上的阅读量 ---------- */
+  function normPath(u) {
+    try {
+      var p = new URL(u, location.origin).pathname;
+      return p.replace(/\/index\.html$/, '/').replace(/\/+$/, '');
+    } catch (e) { return ''; }
+  }
+
+  function injectPostViews() {
+    var items = document.querySelectorAll('.recent-post-item');
+    if (!items.length) return;
+    fetchData().then(function (d) {
+      if (!d || !d.articles) return;
+      var map = {};
+      d.articles.forEach(function (a) { map[normPath(a.url)] = sumViews(a); });
+      [].forEach.call(items, function (item) {
+        if (item.querySelector('.post-views')) return;
+        var a = item.querySelector('.article-title a') || item.querySelector('.post_cover a');
+        if (!a) return;
+        var n = map[normPath(a.getAttribute('href'))];
+        if (n === undefined) return;
+        var meta = item.querySelector('.article-meta-wrap') || item.querySelector('.recent-post-info');
+        if (!meta) return;
+        var span = document.createElement('span');
+        span.className = 'post-views';
+        span.title = '全平台合计（CSDN / 博客园 / 本站）';
+        span.innerHTML = '<i class="fas fa-eye"></i> ' + fmt(n) + ' 阅读';
+        meta.appendChild(span);
+      });
     });
   }
 
@@ -248,9 +268,10 @@
   function init() {
     fetchData().then(function (d) {
       renderPage(d);
-      injectLiveHero();
+      injectBannerLive();
       insertHomeBar();
-      startClock([].slice.call(document.querySelectorAll('[data-lh="clock"],[data-stat="now"]')));
+      injectPostViews();
+      startClock([].slice.call(document.querySelectorAll('[data-bl="clock"],[data-stat="now"]')));
       if (d && d.total) {
         lastTotal = d.total;
         updateTitle();

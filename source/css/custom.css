@@ -2195,88 +2195,6 @@ body.stage-modal-open {
   .home-stats-bar .hs-num { font-size: 24px; }
 }
 
-/* 首页实况横幅：海景 + 实时时钟 + 全平台阅读 */
-.live-hero {
-  display: block;
-  position: relative;
-  margin: 0 0 14px;
-  height: 320px;
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none !important;
-  box-shadow: 0 10px 30px rgba(18, 30, 45, .3);
-  isolation: isolate;
-}
-.live-hero .lh-img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 38%;
-  transform: scale(1.02);
-  transition: transform 6s ease;
-}
-.live-hero:hover .lh-img { transform: scale(1.07); }
-.live-hero .lh-shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(8, 16, 26, .34) 0%, rgba(8, 16, 26, 0) 38%, rgba(8, 16, 26, .72) 100%);
-}
-.live-hero .lh-inner {
-  position: absolute; inset: 0;
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 16px; padding: 22px 24px; flex-wrap: wrap;
-}
-.live-hero .lh-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.live-hero .lh-tag {
-  align-self: flex-start;
-  font-size: 11px; letter-spacing: 2px; color: #d8f6ff;
-  padding: 3px 10px; border-radius: 999px;
-  background: rgba(255, 255, 255, .16);
-  border: 1px solid rgba(255, 255, 255, .28);
-  backdrop-filter: blur(6px);
-}
-.live-hero .lh-title {
-  font-family: "ZCOOL QingKe HuangYou", "PingFang SC", sans-serif;
-  font-size: 30px; line-height: 1.2; color: #fff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
-}
-.live-hero .lh-sub { font-size: 12px; color: rgba(255, 255, 255, .8); letter-spacing: .5px; }
-.live-hero .lh-right {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
-  margin-left: auto; color: #fff;
-}
-.live-hero .lh-clock {
-  font-family: "ZCOOL QingKe HuangYou", "PingFang SC", monospace;
-  font-size: 34px; line-height: 1; letter-spacing: 2px;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
-}
-.live-hero .lh-live {
-  display: flex; align-items: center; gap: 7px;
-  font-size: 13px; padding: 5px 12px; border-radius: 999px;
-  background: rgba(10, 18, 28, .42);
-  border: 1px solid rgba(255, 255, 255, .22);
-  backdrop-filter: blur(8px);
-}
-.live-hero .lh-live b { color: #ffd479; font-variant-numeric: tabular-nums; }
-.live-hero .lh-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #5cf0a4;
-  box-shadow: 0 0 0 0 rgba(92, 240, 164, .7);
-  animation: lh-pulse 2s infinite;
-}
-@keyframes lh-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(92, 240, 164, .6); }
-  70% { box-shadow: 0 0 0 9px rgba(92, 240, 164, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(92, 240, 164, 0); }
-}
-
-@media (max-width: 768px) {
-  .live-hero { height: 250px; border-radius: 14px; }
-  .live-hero .lh-inner { padding: 16px; align-items: flex-end; }
-  .live-hero .lh-title { font-size: 22px; }
-  .live-hero .lh-clock { font-size: 26px; }
-  .live-hero .lh-live { font-size: 12px; padding: 4px 10px; }
-}
-
 /* 首页实况容器：必须包住横幅与计数条，避免被 flex 行布局挤窄 */
 .home-live-wrap {
   display: flex;
@@ -2287,3 +2205,75 @@ body.stage-modal-open {
 }
 .home-live-wrap .live-hero,
 .home-live-wrap .home-stats-bar { margin: 0; }
+
+/* 顶部轮播图上的实况胶囊 */
+#page-header .banner-live {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  color: #fff !important;
+  font-size: 13px;
+  background: rgba(10, 18, 30, .34);
+  border: 1px solid rgba(255, 255, 255, .26);
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .28);
+  transition: transform .25s ease, background .25s ease;
+}
+#page-header .banner-live:hover {
+  transform: translateY(-2px);
+  background: rgba(10, 18, 30, .5);
+}
+#page-header .bl-clock {
+  font-family: "ZCOOL QingKe HuangYou", "PingFang SC", monospace;
+  font-size: 17px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+#page-header .bl-sep {
+  width: 1px; height: 14px; background: rgba(255, 255, 255, .3);
+}
+#page-header .bl-read { display: flex; align-items: center; gap: 6px; opacity: .92; }
+#page-header .bl-read b { color: #ffd479; font-variant-numeric: tabular-nums; }
+#page-header .bl-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #5cf0a4;
+  box-shadow: 0 0 0 0 rgba(92, 240, 164, .7);
+  animation: bl-pulse 2s infinite;
+}
+@keyframes bl-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(92, 240, 164, .6); }
+  70% { box-shadow: 0 0 0 8px rgba(92, 240, 164, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 240, 164, 0); }
+}
+
+/* 文章卡片上的全平台阅读量 */
+.recent-post-item .post-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #f08a3c;
+  background: rgba(240, 138, 60, .1);
+  border: 1px solid rgba(240, 138, 60, .28);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.recent-post-item .post-views i { font-size: 11px; }
+
+@media (max-width: 768px) {
+  #page-header .banner-live {
+    right: 14px; bottom: 14px; padding: 6px 12px; gap: 8px; font-size: 12px;
+  }
+  #page-header .bl-clock { font-size: 15px; }
+  .recent-post-item .post-views { margin-left: 6px; }
+}
