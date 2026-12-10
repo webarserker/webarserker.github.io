@@ -2387,7 +2387,7 @@ body.stage-modal-open {
 @media screen and (max-width:768px){.post-subscribe{margin:20px 0 0;padding:16px;}}
 
 /* 首页订阅入口 */
-.home-subscribe{display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+.home-subscribe{display:flex;width:max-content;align-items:center;gap:6px;margin:14px auto 0;
   padding:7px 16px;border-radius:999px;font-size:13px;
   color:#fff!important;text-decoration:none;
   background:rgba(20,26,38,.42);border:1px solid rgba(255,255,255,.35);
