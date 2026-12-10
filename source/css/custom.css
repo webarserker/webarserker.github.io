@@ -2306,9 +2306,11 @@ body.stage-modal-open {
 @media (max-width: 768px) {
   #page-header .banner-live--corner { display: none; }
   #page-header .banner-live--center {
-    display: inline-flex;
+    display: flex;
+    width: -moz-fit-content;
+    width: fit-content;
     position: static;
-    margin: 18px auto 0;
+    margin: 14px auto 0;
     right: auto; bottom: auto;
   }
 }
