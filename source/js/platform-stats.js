@@ -236,12 +236,30 @@
       if (!d) return;
 
       var byTitle = {};
-      var byPrefix = {};
+      var keys = [];
       (d.articles || []).forEach(function (a) {
         var k = normTitle(a.title);
         byTitle[k] = a.views || {};
-        byPrefix[k.slice(0, 10)] = a.views || {};
+        keys.push(k);
       });
+
+      function overlap(a, b) {
+        if (!a || !b) return 0;
+        var set = {}, hit = 0, i;
+        for (i = 0; i < b.length; i++) set[b.charAt(i)] = 1;
+        for (i = 0; i < a.length; i++) if (set[a.charAt(i)]) hit++;
+        return hit / Math.max(a.length, b.length);
+      }
+
+      function findViews(t) {
+        if (byTitle[t]) return byTitle[t];
+        var best = null, bestScore = 0;
+        keys.forEach(function (k) {
+          var sc = overlap(t, k);
+          if (sc > bestScore) { bestScore = sc; best = k; }
+        });
+        return bestScore >= 0.72 ? byTitle[best] : null;
+      }
       var xhsByTitle = {};
       (d.xhs || []).forEach(function (x) {
         xhsByTitle[normTitle(x.title)] = x.views || 0;
@@ -261,7 +279,7 @@
           var n;
           if (key === 'xhs') n = xhsByTitle[t];
           else {
-            var rec = byTitle[t] || byPrefix[t.slice(0, 10)];
+            var rec = findViews(t);
             n = rec ? rec[key] : undefined;
           }
 
