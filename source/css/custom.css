@@ -2277,3 +2277,6 @@ body.stage-modal-open {
   #page-header .bl-clock { font-size: 15px; }
   .recent-post-item .post-views { margin-left: 6px; }
 }
+
+/* 文章详情页的阅读量 */
+#post-info .post-meta .post-views--detail { margin-left: 12px; }

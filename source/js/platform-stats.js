@@ -208,7 +208,8 @@
 
   function injectPostViews() {
     var items = document.querySelectorAll('.recent-post-item');
-    if (!items.length) return;
+    var isPost = !!document.querySelector('#post');
+    if (!items.length && !isPost) return;
     fetchData().then(function (d) {
       if (!d || !d.articles) return;
       var map = {};
@@ -227,6 +228,21 @@
         span.innerHTML = '<i class="fas fa-eye"></i> ' + fmt(n) + ' 阅读';
         meta.appendChild(span);
       });
+
+      // 文章详情页
+      if (isPost) {
+        var pm = document.querySelector('#post-info .post-meta') || document.querySelector('#post .post-meta');
+        if (pm && !document.querySelector('.post-views--detail')) {
+          var n2 = map[normPath(location.pathname)];
+          if (n2 && n2 > 0) {
+            var sp = document.createElement('span');
+            sp.className = 'post-views post-views--detail';
+            sp.title = '全平台合计（CSDN / 博客园 / 本站）';
+            sp.innerHTML = '<i class="fas fa-eye"></i> ' + fmt(n2) + ' 阅读';
+            pm.appendChild(sp);
+          }
+        }
+      }
     });
   }
 
