@@ -236,8 +236,11 @@
       if (!d) return;
 
       var byTitle = {};
+      var byPrefix = {};
       (d.articles || []).forEach(function (a) {
-        byTitle[normTitle(a.title)] = a.views || {};
+        var k = normTitle(a.title);
+        byTitle[k] = a.views || {};
+        byPrefix[k.slice(0, 10)] = a.views || {};
       });
       var xhsByTitle = {};
       (d.xhs || []).forEach(function (x) {
@@ -257,7 +260,10 @@
           var t = normTitle(tEl.textContent);
           var n;
           if (key === 'xhs') n = xhsByTitle[t];
-          else n = byTitle[t] ? byTitle[t][key] : undefined;
+          else {
+            var rec = byTitle[t] || byPrefix[t.slice(0, 10)];
+            n = rec ? rec[key] : undefined;
+          }
 
           if (typeof n === 'number' && n > 0) sum += n;
 
