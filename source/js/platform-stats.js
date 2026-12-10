@@ -480,9 +480,24 @@
     info.appendChild(a);
   }
 
+  /* ---------- 侧边栏：订阅卡片（sticky） ---------- */
+  function injectAsideSubscribe() {
+    var aside = document.getElementById('aside-content');
+    if (!aside) return;
+    if (aside.querySelector('.card-subscribe')) return;
+    var c = document.createElement('div');
+    c.className = 'card-widget card-subscribe';
+    c.innerHTML =
+      '<div class="cs-head"><i class="fas fa-envelope-open-text"></i> 想要新文提醒？</div>' +
+      '<div class="cs-body">留个邮箱，更新第一时间发到你那儿；不想留邮箱，直接骂我两句也行。</div>' +
+      '<a class="cs-btn" href="https://my.feishu.cn/share/base/shrcnJiNhaSbDWvhsdXm6HY9WXd" target="_blank" rel="noopener">去留言 / 订阅 →</a>';
+    aside.insertBefore(c, aside.firstChild);
+  }
+
   function init() {
     injectSubscribeCard();
     injectHomeSubscribe();
+    injectAsideSubscribe();
     fetchData().then(function (d) {
       renderPage(d);
       injectBannerLive();

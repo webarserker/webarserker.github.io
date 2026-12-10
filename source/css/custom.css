@@ -2397,3 +2397,20 @@ body.stage-modal-open {
 .home-subscribe .hs-arrow{transition:transform .2s;}
 .home-subscribe:hover .hs-arrow{transform:translateX(3px);}
 @media screen and (max-width:768px){.home-subscribe{margin-top:10px;padding:6px 14px;font-size:12px;}}
+
+/* 手机端：订阅胶囊强制居中，标题区高度固定，避免打字动画带着下面跳 */
+@media screen and (max-width:768px){
+  #page-header .home-subscribe{align-self:center;margin:12px auto 0;}
+  #page-header #site-info #site-title{min-height:2.6em;}
+  #page-header #site-info #site-subtitle{min-height:1.6em;}
+}
+
+/* 侧边栏订阅卡片（sticky 跟随） */
+.card-subscribe{position:sticky;top:76px;padding:16px 18px;margin-bottom:20px;}
+.card-subscribe .cs-head{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--font-color,#333);}
+.card-subscribe .cs-head i{margin-right:6px;color:#5b8cff;}
+.card-subscribe .cs-body{font-size:13px;line-height:1.7;opacity:.75;margin-bottom:12px;}
+.card-subscribe .cs-btn{display:block;text-align:center;padding:9px 0;border-radius:999px;
+  background:#5b8cff;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;transition:.2s;}
+.card-subscribe .cs-btn:hover{background:#3f74f0;}
+@media screen and (max-width:768px){.card-subscribe{display:none;}}
