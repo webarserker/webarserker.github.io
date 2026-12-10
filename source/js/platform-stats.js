@@ -447,7 +447,6 @@
 
   /* ---------- 文章底部：订阅 / 留言 ---------- */
   function injectSubscribeCard() {
-    if (location.pathname.indexOf('/posts/') !== 0) return;
     if (!document.querySelector('#post #article-container')) return;
     if (document.querySelector('.post-subscribe')) return;
 
