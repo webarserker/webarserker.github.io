@@ -14,9 +14,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">本站 · 上山打靶，下班写码</span>
-      <span class="stage-meta">7 篇</span>
+      <span class="stage-meta">8 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
@@ -65,9 +66,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">7 篇</span>
+      <span class="stage-meta">8 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.cnblogs.com/webarserker/p/23935309/docker-deploy-woniusales" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
@@ -82,13 +84,14 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">小红书 · 蜗牛学苑打卡</span>
-      <span class="stage-meta">Day 4</span>
+      <span class="stage-meta">Day 5</span>
     </div>
     <ul class="stage-list">
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">《Day1 新发现：DNAT 端口映射通关》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">《Day2 新雷点：SNAT 共享上网实战》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">《Day3 新坑：HTTPS 上线排三坑》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">《Day4 新踩坑：裸 IP 静默加固》</span></a></li>
+      <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">《Day5 新记录：Docker 重装部署》</span></a></li>
     </ul>
     <div class="stage-foot">合集：<a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener">我在蜗牛学苑的学习生活</a><br>连续打卡 21 天 · 每篇 300 字 + 3 图 + 8 标签 · 单篇链接带时效 token，统一从合集进入 →</div>
   </div>
@@ -101,6 +104,8 @@ comments: false
 
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
+| 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 本站 | [阅读](https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/) |
+| 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23935309/docker-deploy-woniusales) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | 本站 | [阅读](https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172187132) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | 掘金 | [阅读](https://juejin.cn/post/7717494417729830962) |
