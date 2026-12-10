@@ -23,6 +23,7 @@ comments: false
       <li><a href="https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
     </ul>
     <div class="stage-foot"><a href="https://www.webarserker.com/" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -39,6 +40,7 @@ comments: false
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172062488" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172063171" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172120215" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
     </ul>
     <div class="stage-foot">专栏：<a href="https://blog.csdn.net/webimmortal/category_13230584.html" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://blog.csdn.net/webimmortal/category_13230583.html" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://blog.csdn.net/webimmortal/category_13229380.html" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -55,6 +57,7 @@ comments: false
       <li><a href="https://juejin.cn/post/7716830688976601126" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://juejin.cn/post/7716821680819159040" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://juejin.cn/post/7717116313576128550" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://juejin.cn/post/7717494417729830962" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
     </ul>
     <div class="stage-foot">专栏：<a href="https://juejin.cn/column/7716778077447864354" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://juejin.cn/column/7716830688976633894" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://juejin.cn/column/7714901499407876139" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -71,6 +74,7 @@ comments: false
       <li><a href="https://www.cnblogs.com/webarserker/p/23911164/iptables-dnat-port-mapping" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
     </ul>
     <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -102,13 +106,9 @@ comments: false
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | 掘金 | [阅读](https://juejin.cn/post/7717494417729830962) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening) |
 | 2026-12-09 | 博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑 | 本站 | [阅读](https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/) |
-      <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
 | 2026-12-09 | 博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172120215) |
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
 | 2026-12-09 | 博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑 | 掘金 | [阅读](https://juejin.cn/post/7717116313576128550) |
-      <li><a href="https://juejin.cn/post/7717494417729830962" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
 | 2026-12-09 | 博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx) |
-      <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
 | 2026-12-08 | iptables SNAT 实战：内网主机通过网关共享上网 | 本站 | [阅读](https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/) |
 | 2026-12-08 | iptables SNAT 实战：内网主机通过网关共享上网 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172063171) |
 | 2026-12-08 | iptables SNAT 实战：内网主机通过网关共享上网 | 掘金 | [阅读](https://juejin.cn/post/7716821680819159040) |
