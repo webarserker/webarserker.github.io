@@ -75,7 +75,7 @@
       platEl.innerHTML = d.platforms.map(function (p) {
         var cls = 'stat-plat' + (p.ok ? '' : ' stat-plat--off') + ' stat-plat--' + p.key;
         var num = p.ok ? fmt(p.views) : '—';
-        var tip = p.ok ? '阅读' : (p.note || '暂未接入');
+        var tip = p.ok ? (p.key === 'site' ? '阅读 · 含首页归档' : '阅读') : (p.note || '暂未接入');
         return '<div class="' + cls + '">' +
           '<span class="stat-plat-name">' + p.name + '</span>' +
           '<span class="stat-plat-num">' + num + '</span>' +
@@ -128,6 +128,75 @@
 
     var noteEl = root.querySelector('[data-stat="note"]');
     if (noteEl) noteEl.textContent = d.note || '';
+
+    var nowEl = root.querySelector('[data-stat="now"]');
+    if (nowEl) nowEl.textContent = '页面刷新于 ' + nowHMS();
+  }
+
+  /* ---------- 时钟 / 标签页 ---------- */
+  var clockTimer = null;
+  var titleTimer = null;
+  var lastTotal = 0;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function nowHM() { var d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function nowHMS() {
+    var d = new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  function updateTitle() {
+    if (!lastTotal) return;
+    var base = document.title.replace(/^\d{2}:\d{2} · [\d,]+ 阅读 · /, '');
+    document.title = nowHM() + ' · ' + fmt(lastTotal) + ' 阅读 · ' + base;
+  }
+
+  function startClock(els) {
+    var list = Array.isArray(els) ? els : [els];
+    if (clockTimer) clearInterval(clockTimer);
+    function run() {
+      var t = nowHMS();
+      list.forEach(function (el) { if (el && el.isConnected) el.textContent = t; });
+    }
+    run();
+    clockTimer = setInterval(run, 1000);
+  }
+
+  /* ---------- 首页实况横幅 ---------- */
+  function injectLiveHero() {
+    if (!isHome()) return;
+    if (document.querySelector('.live-hero')) return;
+
+    var anchor = document.querySelector('.home-stats-bar') ||
+      document.querySelector('#recent-posts') ||
+      document.querySelector('.recent-posts') ||
+      document.querySelector('#content-inner');
+    if (!anchor || !anchor.parentNode) return;
+
+    var a = document.createElement('a');
+    a.className = 'live-hero';
+    a.href = '/stats/';
+    a.innerHTML =
+      '<img class="lh-img" src="/img/live-hero.jpg" alt="山顶一站" decoding="async">' +
+      '<span class="lh-shade"></span>' +
+      '<span class="lh-inner">' +
+        '<span class="lh-left">' +
+          '<span class="lh-tag">实时 · 山顶一站</span>' +
+          '<span class="lh-title">上山打靶，下班写码</span>' +
+          '<span class="lh-sub">前前端程序员的白帽修行 · 马拉松 · 攀岩 · 皮划艇</span>' +
+        '</span>' +
+        '<span class="lh-right">' +
+          '<span class="lh-clock" data-lh="clock">--:--:--</span>' +
+          '<span class="lh-live"><i class="lh-dot"></i>全平台 <b data-lh="read">—</b> 阅读</span>' +
+        '</span>' +
+      '</span>';
+    anchor.parentNode.insertBefore(a, anchor);
+
+    fetchData().then(function (d) {
+      if (!d) return;
+      var b = a.querySelector('[data-lh="read"]');
+      if (b) b.textContent = fmt(d.total || 0);
+    });
   }
 
   /* ---------- 首页计数条 ---------- */
@@ -170,7 +239,15 @@
   function init() {
     fetchData().then(function (d) {
       renderPage(d);
+      injectLiveHero();
       insertHomeBar();
+      startClock([].slice.call(document.querySelectorAll('[data-lh="clock"],[data-stat="now"]')));
+      if (d && d.total) {
+        lastTotal = d.total;
+        updateTitle();
+        if (titleTimer) clearInterval(titleTimer);
+        titleTimer = setInterval(updateTitle, 20000);
+      }
     });
   }
 

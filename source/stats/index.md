@@ -11,6 +11,7 @@ comments: false
     <div class="stat-hero-sub">
       <span class="stat-delta" data-stat="delta"></span>
       <span class="stat-updated" data-stat="updated"></span>
+      <span class="stat-now" data-stat="now"></span>
     </div>
   </div>
 
