@@ -1394,7 +1394,9 @@ body.site-banner #page-header #post-info .post-title::after {
 }
 
 .home-sec-kicker {
-  display: inline-block;
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
   font-size: 10.5px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1414,8 +1416,10 @@ body.site-banner #page-header #post-info .post-title::after {
 }
 
 .home-sec-title {
-  /* 让渐变严格落在字上，短标题也能走完全色段 */
-  display: inline-block;
+  /* 让渐变严格落在字上，短标题也能走完全色段；仍独占一行 */
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
   margin: 8px 0 0;
   font-size: 22px;
   font-weight: 600;
