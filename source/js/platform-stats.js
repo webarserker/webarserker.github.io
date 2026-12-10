@@ -465,8 +465,24 @@
     else post.appendChild(box);
   }
 
+  /* ---------- 首页：订阅入口 ---------- */
+  function injectHomeSubscribe() {
+    if (!isHome()) return;
+    if (document.querySelector('.home-subscribe')) return;
+    var info = document.getElementById('site-info');
+    if (!info) return;
+    var a = document.createElement('a');
+    a.className = 'home-subscribe';
+    a.href = 'https://my.feishu.cn/share/base/shrcnJiNhaSbDWvhsdXm6HY9WXd';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = '<i class="fas fa-envelope"></i> 想追后续？留个邮箱 <span class="hs-arrow">→</span>';
+    info.appendChild(a);
+  }
+
   function init() {
     injectSubscribeCard();
+    injectHomeSubscribe();
     fetchData().then(function (d) {
       renderPage(d);
       injectBannerLive();

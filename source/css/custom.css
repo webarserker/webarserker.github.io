@@ -2385,3 +2385,15 @@ body.stage-modal-open {
   background:#5b8cff;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;transition:.2s;}
 .post-subscribe .ps-btn:hover{background:#3f74f0;transform:translateY(-1px);}
 @media screen and (max-width:768px){.post-subscribe{margin:20px 0 0;padding:16px;}}
+
+/* 首页订阅入口 */
+.home-subscribe{display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  padding:7px 16px;border-radius:999px;font-size:13px;
+  color:#fff!important;text-decoration:none;
+  background:rgba(20,26,38,.42);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:.2s;}
+.home-subscribe:hover{background:rgba(91,140,255,.85);border-color:rgba(91,140,255,.9);}
+.home-subscribe .hs-arrow{transition:transform .2s;}
+.home-subscribe:hover .hs-arrow{transform:translateX(3px);}
+@media screen and (max-width:768px){.home-subscribe{margin-top:10px;padding:6px 14px;font-size:12px;}}
