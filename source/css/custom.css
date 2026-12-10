@@ -1376,3 +1376,80 @@ body.site-banner #page-header #post-info .post-title::after {
     border-radius: 12px 12px 0 0;
   }
 }
+
+/* ===== 首页：文章列表标头 ===== */
+.home-sec {
+  margin: 4px 0 18px;
+  padding: 0 4px;
+}
+
+.home-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-sec-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  background-image: linear-gradient(90deg, #ff8aaa, #ffc466, #78d2e0, #b29eff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-sec-line {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 24px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, rgba(255, 158, 190, 0.55), rgba(255, 196, 102, 0.35), rgba(120, 210, 224, 0));
+}
+
+.home-sec-hint {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  opacity: 0.62;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-sec-hint i {
+  font-size: 11px;
+  opacity: 0.8;
+  animation: homeSecNudge 1.8s ease-in-out infinite;
+}
+
+@keyframes homeSecNudge {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(2px); }
+}
+
+/* 手机端：标头收紧，别把首屏挤走 */
+@media screen and (max-width: 768px) {
+  .home-sec {
+    margin: 2px 0 14px;
+    padding: 0 2px;
+  }
+
+  .home-sec-title {
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+
+  .home-sec-hint {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-sec-hint i { animation: none; }
+}
