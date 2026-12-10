@@ -2451,3 +2451,13 @@ body.stage-modal-open {
   #page-header #site-info{padding-bottom:6px;}
   #page-header .home-subscribe{margin-top:10px;}
 }
+
+/* 手机端收紧首页标题区各段间距 */
+@media screen and (max-width:768px){
+  #page-header #site-info #site-title{min-height:0;line-height:1.15;margin:0 0 2px;}
+  #page-header #site-info .banner-caption{margin-top:8px;}
+  #page-header #site-info #site-subtitle{margin:0;min-height:0;}
+  #page-header #site-info #site_social_icons,
+  #page-header #site-info .social-icons{margin:6px 0;}
+  #page-header #site-info .home-subscribe{margin-top:8px;}
+}

@@ -446,6 +446,14 @@
   }
 
   /* ---------- 文章底部：订阅 / 留言 ---------- */
+  function cleanScrollDown() {
+    var sd = document.getElementById('scroll-down');
+    if (!sd) return;
+    [].slice.call(sd.querySelectorAll('i, .scroll-down-effects')).forEach(function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+  }
+
   function injectSubscribeCard() {
     if (!document.querySelector('#post #article-container')) return;
     if (document.querySelector('.post-subscribe')) return;
@@ -516,6 +524,7 @@
   }
 
   function init() {
+    cleanScrollDown();
     injectSubscribeCard();
     injectHomeSubscribe();
     injectAsideSubscribe();
