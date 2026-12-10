@@ -260,7 +260,7 @@
       boxes.push(corner);
     }
     // 手机：站点信息（logo / 标题）下方居中
-    var info = ph.querySelector('.site-info');
+    var info = ph.querySelector('#site-info') || ph.querySelector('.site-info');
     if (info && !info.querySelector('.banner-live--center')) {
       var center = makePill('banner-live--center');
       info.appendChild(center);
