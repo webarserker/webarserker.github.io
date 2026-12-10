@@ -2387,7 +2387,7 @@ body.stage-modal-open {
 @media screen and (max-width:768px){.post-subscribe{margin:20px 0 0;padding:16px;}}
 
 /* 首页订阅入口 */
-.home-subscribe{display:flex;width:max-content;align-items:center;gap:6px;margin:14px auto 0;
+.home-subscribe{display:flex;width:-moz-fit-content;width:-webkit-fit-content;width:fit-content;align-items:center;gap:6px;margin:14px auto 0;white-space:nowrap;
   padding:7px 16px;border-radius:999px;font-size:13px;
   color:#fff!important;text-decoration:none;
   background:rgba(20,26,38,.42);border:1px solid rgba(255,255,255,.35);
@@ -2406,7 +2406,8 @@ body.stage-modal-open {
 }
 
 /* 侧边栏订阅卡片（sticky 跟随） */
-#aside-content .card-subscribe{position:sticky;top:76px;padding:16px 18px;margin-bottom:20px;z-index:2;}
+#aside-content .card-subscribe{position:sticky;top:76px;padding:16px 18px;margin-bottom:20px;z-index:2;
+  background:var(--card-bg,#fff)!important;backdrop-filter:none;-webkit-backdrop-filter:none;}
 .card-subscribe .cs-head{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--font-color,#333);}
 .card-subscribe .cs-head i{margin-right:6px;color:#5b8cff;}
 .card-subscribe .cs-body{font-size:13px;line-height:1.7;opacity:.75;margin-bottom:12px;}
