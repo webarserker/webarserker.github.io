@@ -56,7 +56,10 @@ inject:
     - <script src="/js/taxonomy-intro.js?v=20261204a"></script>
     - <script src="/js/home-article-head.js?v=20261211a"></script>
     - <script src="/js/gallery-lightbox.js?v=20261205a" defer></script>
-    - '<div class="beian-info"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">鄂ICP备2026073943号</a></div>'
+    # ICP 备案：主体号 + 网站序号（本网站为 -1），链接必须指向工信部备案管理系统
+    - '<div class="beian-info"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">鄂ICP备2026073943号-1</a></div>'
+    # 公安联网备案：拿到「鄂公网安备 42xxxxxxxxxxxxxx 号」后，去掉下一行开头注释即可上线
+    # - '<div class="beian-info"><a href="https://beian.mps.gov.cn/#/" target="_blank" rel="noopener nofollow">鄂公网安备 42XXXXXXXXXXXXXX 号</a></div>'
 
 # 默认横幅（未单独设置横幅的页面共用）
 default_top_img: /img/china-everest.webp
