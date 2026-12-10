@@ -95,7 +95,6 @@
     var lastY = 0;
     var lastT = 0;
     var velocity = 0;
-    var lastStretch = 1;
 
     function listScrollable() {
       return sheetList.scrollHeight - sheetList.clientHeight > 4;
@@ -132,7 +131,6 @@
       if (!dragActive) return;
       dragDy = y - dragFrom;
       paint(dragDy);
-      lastStretch = parseFloat(sheet.style.getPropertyValue('--stretch')) || 1;
       var now = Date.now();
       if (now - lastT > 8) {
         velocity = (y - lastY) / (now - lastT);
@@ -151,15 +149,10 @@
       if (shouldClose) {
         closeModal();
       } else {
-        // 回弹带一点果冻：从当前拉伸量甩回去
-        sheet.style.setProperty('--jf', lastStretch.toFixed(3));
         sheet.style.setProperty('--drag', '0px');
         sheet.style.setProperty('--stretch', '1');
         mask.style.opacity = '';
-        sheet.classList.add('is-jelly');
-        setTimeout(function () {
-          sheet.classList.remove('is-settling', 'is-jelly');
-        }, 520);
+        setTimeout(function () { sheet.classList.remove('is-settling'); }, 340);
       }
     }
 
@@ -240,7 +233,21 @@
       }
     }
 
+    var hintCache = '';
+
+    /* 解锁后跟着手指实时换提示，上滑/下滑都有话 */
+    function setHint(text) {
+      if (text === hintCache) return;
+      hintCache = text;
+      toastText.textContent = text;
+      toast.classList.add('show');
+      toast.classList.add('is-full');
+      toastBar.style.animation = 'none';
+      toastBar.style.width = '100%';
+    }
+
     function hideToast() {
+      hintCache = '';
       toast.classList.remove('show', 'is-full', 'is-up', 'is-down');
       toastBar.style.animation = 'none';
       toastBar.style.width = '0';
@@ -320,25 +327,35 @@
         if (cancelled) return 'cancel';
 
         var up = startY - y;                 // 向上为正
-        toast.classList.toggle('is-up', up > 14);
-        toast.classList.toggle('is-down', up < -14);
+        var name = nameOf(card);
+        toast.classList.toggle('is-up', up > 10);
+        toast.classList.toggle('is-down', up < -10);
 
         if (up >= SWIPE_COMMIT) {
           confirmed = true;
           card.classList.add('is-hold-ready');
           vibrate(8);
-          showToast('松开，进入 ' + nameOf(card) + ' 主页', 'armed');
+          setHint('松开，进入 ' + name + ' 博客');
           return 'commit';
         }
         if (up <= -SWIPE_COMMIT) {
           cancelled = true;
           cancelHintShown = true;
           card.classList.remove('is-hold-ready');
-          showToast('已取消', 'fill');
+          setHint('已取消，松开手指');
           toastBar.style.width = '0';
-          setTimeout(hideToast, 420);
+          setTimeout(hideToast, 460);
           return 'cancel';
         }
+        if (up > 10) {
+          setHint('↑ 继续上滑，松开进入 ' + name);
+          return 'move';
+        }
+        if (up < -10) {
+          setHint('↓ 继续下滑，松开取消');
+          return 'move';
+        }
+        setHint('上滑进入 ' + name + ' 主页 · 下滑取消');
         return 'move';
       }
 
