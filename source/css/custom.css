@@ -2068,7 +2068,13 @@ body.stage-modal-open {
 }
 
 .stage-hold-toast.is-down .stage-hold-bar > span {
-  background: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(90deg, #8d93a3, #c3c9d4);
+  box-shadow: 0 0 6px rgba(190, 196, 208, 0.35);
+}
+
+/* 取消态：条子照样是满的，只是换成灰色，一眼看出“已作废” */
+.stage-hold-toast.is-down .stage-hold-bar {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 @keyframes stageHoldFill {
