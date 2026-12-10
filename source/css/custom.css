@@ -1490,25 +1490,15 @@ body.site-banner #page-header #post-info .post-title::after {
     content: "";
     position: absolute;
     left: 0;
-    top: 3px;
-    bottom: 3px;
+    top: 2px;
+    bottom: 2px;
     width: 3px;
     border-radius: 2px;
-    background: linear-gradient(180deg, #ff8aaa, #ffc466 55%, #78d2e0);
-    box-shadow: 0 0 7px rgba(255, 158, 190, 0.45);
-  }
-
-  #recent-posts .recent-post-item > .recent-post-info > .article-title::after {
-    content: "";
-    position: absolute;
-    left: -1px;
-    top: -1px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #ffc466;
-    box-shadow: 0 0 8px rgba(255, 196, 102, 0.9);
-    animation: homeRailPulse 2.4s ease-in-out infinite;
+    /* 顶端亮起 → 粉 → 琥珀 → 青，光带缓慢上下流动 */
+    background: linear-gradient(180deg, #ffd79a, #ff8aaa 32%, #ffc466 62%, #78d2e0);
+    background-size: 100% 220%;
+    box-shadow: 0 0 8px rgba(255, 158, 190, 0.55), 0 0 2px rgba(255, 196, 102, 0.9);
+    animation: homeRailFlow 5s ease-in-out infinite;
   }
 
   /* 元信息与摘要整体收小、左移对齐到标题文字 */
@@ -1537,13 +1527,13 @@ body.site-banner #page-header #post-info .post-title::after {
   }
 }
 
-@keyframes homeRailPulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); }
+@keyframes homeRailFlow {
+  0%, 100% { background-position: 0 0; opacity: 0.9; }
+  50% { background-position: 0 100%; opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #recent-posts .recent-post-item > .recent-post-info > .article-title::after {
+  #recent-posts .recent-post-item > .recent-post-info > .article-title::before {
     animation: none;
   }
 }
