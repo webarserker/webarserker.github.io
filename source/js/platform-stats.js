@@ -459,7 +459,10 @@
       '<div class="ps-title"><i class="fas fa-envelope-open-text"></i> 写到这儿了，后面还有</div>' +
       '<div class="ps-desc">留个邮箱，新文第一时间发你；不想留就随便骂两句也行。不会公开，也不会给任何人。</div>' +
       '<a class="ps-btn" href="https://my.feishu.cn/share/base/shrcnJiNhaSbDWvhsdXm6HY9WXd" target="_blank" rel="noopener">去留言 / 订阅 →</a>';
-    post.appendChild(box);
+    var anchorEl = post.querySelector('#pagination') || post.querySelector('.post-pagination') ||
+                   post.querySelector('#related-posts') || post.querySelector('.relatedPosts');
+    if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(box, anchorEl);
+    else post.appendChild(box);
   }
 
   function init() {
