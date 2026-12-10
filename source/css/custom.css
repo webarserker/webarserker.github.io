@@ -1398,7 +1398,7 @@ body.site-banner #page-header #post-info .post-title::after {
   font-size: 10.5px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  opacity: 0.62;
+  color: rgba(58, 62, 72, 0.66);
   padding-bottom: 6px;
   position: relative;
 }
@@ -1419,8 +1419,9 @@ body.site-banner #page-header #post-info .post-title::after {
   font-weight: 600;
   letter-spacing: 2px;
   line-height: 1.3;
-  /* 浅色背景上原来的粉黄太飘，压深一档才看得清 */
-  background-image: linear-gradient(90deg, #e0577f, #d9862c, #2b93ae, #7a63c9);
+  /* 浅底上粉黄太飘，压深到能读的档位，再补一点白描边提边 */
+  background-image: linear-gradient(90deg, #b8336a, #a9681a, #12707f, #53409a);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1434,7 +1435,7 @@ body.site-banner #page-header #post-info .post-title::after {
   font-size: 12.5px;
   line-height: 1.6;
   letter-spacing: 0.2px;
-  opacity: 0.7;
+  color: rgba(58, 62, 72, 0.72);
 }
 
 .home-sec-hint i {
