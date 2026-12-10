@@ -2415,3 +2415,17 @@ body.stage-modal-open {
   background:#5b8cff;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;transition:.2s;}
 .card-subscribe .cs-btn:hover{background:#3f74f0;}
 @media screen and (max-width:768px){.card-subscribe{display:none;}}
+
+/* 手机端侧边菜单：隐藏滚动条 + 紧凑排布 */
+#sidebar-menus{scrollbar-width:none;-ms-overflow-style:none;}
+#sidebar-menus::-webkit-scrollbar{width:0;height:0;display:none;}
+@media screen and (max-width:768px){
+  #sidebar-menus .menus_items .site-page{padding:6px 0;font-size:14px;line-height:1.5;}
+  #sidebar-menus .menus_items .menus_item{margin:0;}
+  #sidebar-menus .avatar-img img{width:72px;height:72px;margin-top:10px;}
+  #sidebar-menus .site-data{margin:8px 0;}
+}
+/* 分类页里的标签云 */
+.merged-tag-cloud{margin-top:28px;padding-top:22px;border-top:1px dashed rgba(150,160,180,.35);}
+.merged-tag-cloud .mtg-title{font-size:18px;margin-bottom:14px;}
+.merged-tag-cloud .mtg-title i{margin-right:6px;color:#5b8cff;}

@@ -494,10 +494,32 @@
     aside.insertBefore(c, aside.firstChild);
   }
 
+  /* ---------- 分类页合并标签云 ---------- */
+  function mergeTagCloud() {
+    if (location.pathname.indexOf('/categories') !== 0) return;
+    if (document.querySelector('.merged-tag-cloud')) return;
+    var host = document.querySelector('.category-lists');
+    if (!host) return;
+    fetch('/tags/', { credentials: 'same-origin' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var cloud = doc.querySelector('.tag-cloud-list');
+        if (!cloud) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'merged-tag-cloud';
+        wrap.innerHTML = '<h2 class="mtg-title"><i class="fas fa-tags"></i> 全部标签</h2>';
+        wrap.appendChild(cloud);
+        host.parentNode.insertBefore(wrap, host.nextSibling);
+      })
+      .catch(function () {});
+  }
+
   function init() {
     injectSubscribeCard();
     injectHomeSubscribe();
     injectAsideSubscribe();
+    mergeTagCloud();
     fetchData().then(function (d) {
       renderPage(d);
       injectBannerLive();
