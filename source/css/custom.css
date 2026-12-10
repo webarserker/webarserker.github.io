@@ -2279,4 +2279,4 @@ body.stage-modal-open {
 }
 
 /* 文章详情页的阅读量 */
-#post-info .post-meta .post-views--detail { margin-left: 12px; }
+#post-meta .post-views--detail { margin-left: 12px; }

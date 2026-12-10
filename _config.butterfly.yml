@@ -57,7 +57,7 @@ inject:
     - <script src="/js/taxonomy-intro.js?v=20261204a"></script>
     - <script src="/js/home-article-head.js?v=20261211a"></script>
     - <script src="/js/gallery-lightbox.js?v=20261205a" defer></script>
-    - <script src="/js/platform-stats.js?v=20261210g" defer></script>
+    - <script src="/js/platform-stats.js?v=20261210h" defer></script>
     # 备案信息：ICP（工信部）+ 公安联网备案，两条都必须是指向官方系统的可点击链接
     - '<div class="beian-info"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">鄂ICP备2026073943号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=42108302260032" target="_blank" rel="noopener nofollow">鄂公网安备42108302260032号</a></div>'
 

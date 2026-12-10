@@ -231,7 +231,7 @@
 
       // 文章详情页
       if (isPost) {
-        var pm = document.querySelector('#post-info .post-meta') || document.querySelector('#post .post-meta');
+        var pm = document.querySelector('#post-meta .meta-firstline') || document.querySelector('#post-meta');
         if (pm && !document.querySelector('.post-views--detail')) {
           var n2 = map[normPath(location.pathname)];
           if (n2 && n2 > 0) {
