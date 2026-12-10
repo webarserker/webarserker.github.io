@@ -212,8 +212,7 @@
 
           var sp = document.createElement('span');
           sp.className = 'stage-views';
-          if (n === undefined || n === null) return;
-          sp.textContent = n > 0 ? fmt(n) : '—';
+          sp.textContent = (n !== undefined && n !== null && n > 0) ? fmt(n) : '—';
           sp.title = '该平台阅读量';
           a.appendChild(sp);
         });
