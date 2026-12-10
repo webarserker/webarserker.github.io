@@ -95,6 +95,7 @@
     var lastY = 0;
     var lastT = 0;
     var velocity = 0;
+    var lastStretch = 1;
 
     function listScrollable() {
       return sheetList.scrollHeight - sheetList.clientHeight > 4;
@@ -131,6 +132,7 @@
       if (!dragActive) return;
       dragDy = y - dragFrom;
       paint(dragDy);
+      lastStretch = parseFloat(sheet.style.getPropertyValue('--stretch')) || 1;
       var now = Date.now();
       if (now - lastT > 8) {
         velocity = (y - lastY) / (now - lastT);
@@ -149,10 +151,15 @@
       if (shouldClose) {
         closeModal();
       } else {
+        // 回弹带一点果冻：从当前拉伸量甩回去
+        sheet.style.setProperty('--jf', lastStretch.toFixed(3));
         sheet.style.setProperty('--drag', '0px');
         sheet.style.setProperty('--stretch', '1');
         mask.style.opacity = '';
-        setTimeout(function () { sheet.classList.remove('is-settling'); }, 340);
+        sheet.classList.add('is-jelly');
+        setTimeout(function () {
+          sheet.classList.remove('is-settling', 'is-jelly');
+        }, 520);
       }
     }
 

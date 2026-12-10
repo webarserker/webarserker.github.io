@@ -1861,6 +1861,34 @@ body.stage-modal-open {
   transition: none;
 }
 
+/* 回弹果冻：先甩过头再左右晃两下 */
+.stage-sheet.is-jelly {
+  animation: sheetJelly 0.5s cubic-bezier(0.22, 1.1, 0.36, 1) both;
+}
+
+@keyframes sheetJelly {
+  0%   { transform: translateY(0) scaleY(var(--jf, 1)) scaleX(1) skewX(0deg); }
+  38%  { transform: translateY(0) scaleY(0.958) scaleX(1.018) skewX(-0.5deg); }
+  60%  { transform: translateY(0) scaleY(1.028) scaleX(0.992) skewX(0.3deg); }
+  78%  { transform: translateY(0) scaleY(0.99) scaleX(1.004) skewX(-0.14deg); }
+  90%  { transform: translateY(0) scaleY(1.006) scaleX(0.998) skewX(0.06deg); }
+  100% { transform: translateY(0) scaleY(1) scaleX(1) skewX(0deg); }
+}
+
+@media screen and (min-width: 769px) {
+  @keyframes sheetJellyDesk {
+    0%   { transform: translate(-50%, -50%) scaleY(var(--jf, 1)) scaleX(1) skewX(0deg); }
+    38%  { transform: translate(-50%, -50%) scaleY(0.958) scaleX(1.014) skewX(-0.4deg); }
+    60%  { transform: translate(-50%, -50%) scaleY(1.026) scaleX(0.994) skewX(0.24deg); }
+    82%  { transform: translate(-50%, -50%) scaleY(0.996) scaleX(1.002) skewX(-0.08deg); }
+    100% { transform: translate(-50%, -50%) scaleY(1) scaleX(1) skewX(0deg); }
+  }
+
+  .stage-sheet.is-jelly {
+    animation-name: sheetJellyDesk;
+  }
+}
+
 /* 只有把手和标题栏吃掉手势，列表照常滚 */
 .stage-sheet-grip,
 .stage-sheet-head {
@@ -2067,6 +2095,9 @@ body.stage-modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stage-sheet.is-jelly {
+    animation: none !important;
+  }
   .stage-sheet,
   .stage-modal,
   .stage-hold-toast {
