@@ -17,13 +17,13 @@ comments: false
       <span class="stage-meta">7 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
-      <li><a href="https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
-      <li><a href="https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
-      <li><a href="https://www.webarserker.com/2026/12/05/blog-deploy-hardening/" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
-      <li><a href="https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
-      <li><a href="https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/05/blog-deploy-hardening/" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
     </ul>
     <div class="stage-foot"><a href="https://www.webarserker.com/" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -34,13 +34,13 @@ comments: false
       <span class="stage-meta">7 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/172120215" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/172063171" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172120215" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172063171" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172062488" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/171907445" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/171871778" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
-      <li><a href="https://blog.csdn.net/webimmortal/article/details/171817358" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/171907445" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/171871778" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/171817358" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
     </ul>
     <div class="stage-foot">专栏：<a href="https://blog.csdn.net/webimmortal/category_13230584.html" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://blog.csdn.net/webimmortal/category_13230583.html" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://blog.csdn.net/webimmortal/category_13229380.html" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://blog.csdn.net/webimmortal" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -51,13 +51,13 @@ comments: false
       <span class="stage-meta">7 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://juejin.cn/post/7717494417729830962" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
-      <li><a href="https://juejin.cn/post/7717116313576128550" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
-      <li><a href="https://juejin.cn/post/7716821680819159040" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
+      <li><a href="https://juejin.cn/post/7717494417729830962" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
+      <li><a href="https://juejin.cn/post/7717116313576128550" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://juejin.cn/post/7716821680819159040" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://juejin.cn/post/7716830688976601126" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
-      <li><a href="https://juejin.cn/post/7715391159489609728" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
-      <li><a href="https://juejin.cn/post/7715334115398778906" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
-      <li><a href="https://juejin.cn/post/7714906316322865195" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://juejin.cn/post/7715391159489609728" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
+      <li><a href="https://juejin.cn/post/7715334115398778906" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://juejin.cn/post/7714906316322865195" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 系统搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
     </ul>
     <div class="stage-foot">专栏：<a href="https://juejin.cn/column/7716778077447864354" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://juejin.cn/column/7716830688976633894" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://juejin.cn/column/7714901499407876139" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://juejin.cn/user/3937768156177163" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
@@ -68,13 +68,13 @@ comments: false
       <span class="stage-meta">7 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/p/23911164/iptables-dnat-port-mapping" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23882276" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23876630" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23879289" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23882276" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23876630" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/p/23879289" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
     </ul>
     <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
