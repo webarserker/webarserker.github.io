@@ -1520,6 +1520,7 @@ body.site-banner #page-header #post-info .post-title::after {
     min-width: 0;
   }
 
+  /* 小字号下艺术字难认，标题换成宋楷一路的正文体 */
   #recent-posts .recent-post-item > .recent-post-info > .article-title {
     display: -webkit-box !important;
     -webkit-box-orient: vertical;
@@ -1527,8 +1528,9 @@ body.site-banner #page-header #post-info .post-title::after {
     overflow: hidden;
     padding-left: 0 !important;
     font-size: 15px !important;
-    line-height: 1.42 !important;
-    letter-spacing: 0.3px !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0.2px !important;
+    font-family: "ZCOOL XiaoWei", "LXGW WenKai", "Songti SC", "KaiTi", serif !important;
   }
 
   #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
@@ -1536,10 +1538,15 @@ body.site-banner #page-header #post-info .post-title::after {
     padding-left: 0;
     font-size: 10.5px !important;
     line-height: 1.5 !important;
-    opacity: 0.72;
+    opacity: 0.68;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+  }
+
+  /* 小条目里分类挤成一团还截断，只留日期 */
+  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap .article-meta,
+  #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap .article-meta-label {
+    display: none !important;
   }
 
   /* 摘要收起来，密度优先 */
