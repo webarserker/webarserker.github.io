@@ -69,16 +69,16 @@ comments: false
       <span class="stage-meta">8 篇</span>
     </div>
     <ul class="stage-list">
-      <li><a href="https://www.cnblogs.com/webarserker/p/23935309/docker-deploy-woniusales" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23934067/nginx-bare-ip-hardening" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23919988/blog-https-acme-nginx" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23911637" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23911164/iptables-dnat-port-mapping" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23882276" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23876630" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
-      <li><a href="https://www.cnblogs.com/webarserker/p/23879289" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener"><span class="stage-no">02</span><span class="stage-title">Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程</span></a></li>
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener"><span class="stage-no">01</span><span class="stage-title">Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）</span></a></li>
     </ul>
-    <div class="stage-foot">合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
+    <div class="stage-foot">博客园单篇链接权重低、几乎没人看，因此以上条目统一指向对应专栏页（专栏有站内推荐）<br>合集：<a href="https://www.cnblogs.com/webarserker/collections/45878" target="_blank" rel="noopener">阿里云 + Hexo + Nginx 搭建个人博客</a> · <a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener">网络安全实战</a> · <a href="https://www.cnblogs.com/webarserker/collections/45839" target="_blank" rel="noopener">DVWA 靶场实战</a><br><a href="https://www.cnblogs.com/webarserker" target="_blank" rel="noopener">进入主页 →</a></div>
   </div>
 
   <div class="stage-card">
