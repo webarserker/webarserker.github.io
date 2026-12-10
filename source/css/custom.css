@@ -2431,8 +2431,9 @@ body.stage-modal-open {
 .merged-tag-cloud .mtg-title i{margin-right:6px;color:#5b8cff;}
 
 /* 首页滚动引导：换成胶囊 + 光点下落，替掉原来的双箭头 */
-#scroll-down{width:26px;height:44px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;backdrop-filter:blur(2px);}
+#page-header #scroll-down{width:26px!important;height:44px;left:50%!important;margin-left:-13px;
+  bottom:18px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;}
 #scroll-down i{display:none!important;}
 #scroll-down::after{content:'';position:absolute;left:50%;top:9px;width:3px;height:8px;border-radius:2px;
   background:rgba(255,255,255,.9);transform:translateX(-50%);
@@ -2444,7 +2445,7 @@ body.stage-modal-open {
   100%{opacity:0;transform:translate(-50%,18px);}
 }
 @media screen and (max-width:768px){
-  #scroll-down{width:24px;height:40px;border-width:1px;}
+  #page-header #scroll-down{width:24px!important;height:40px;margin-left:-12px;bottom:14px;border-width:1px;}
   #page-header #site-info #site-title{min-height:2.2em;line-height:1.12;}
   #page-header #site-info #site-subtitle{min-height:0;margin-top:4px;}
   #page-header #site-info{padding-bottom:6px;}
