@@ -2288,7 +2288,7 @@ body.stage-modal-open {
 #page-header .banner-live--center { display: none; }
 
 /* 文章地图：每个平台条目后的阅读量 */
-.stage-list li a .stage-views {
+.stage-views {
   margin-left: auto;
   padding: 0 7px;
   border-radius: 999px;
@@ -2301,6 +2301,7 @@ body.stage-modal-open {
   flex: 0 0 auto;
 }
 .stage-list li a { display: flex; align-items: center; gap: 8px; }
+.stage-sheet-list li a .stage-views { margin-left: auto; }
 
 @media (max-width: 768px) {
   #page-header .banner-live--corner { display: none; }
