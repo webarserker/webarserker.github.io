@@ -2280,3 +2280,6 @@ body.stage-modal-open {
 
 /* 文章详情页的阅读量 */
 #post-meta .post-views--detail { margin-left: 12px; }
+
+/* 详情页只保留自己的全平台合计，隐藏主题自带的 busuanzi 浏览量，避免两个数字打架 */
+#post-meta #busuanzi_container_page_pv { display: none; }

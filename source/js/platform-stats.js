@@ -238,7 +238,7 @@
             var sp = document.createElement('span');
             sp.className = 'post-views post-views--detail';
             sp.title = '全平台合计（CSDN / 博客园 / 本站）';
-            sp.innerHTML = '<i class="fas fa-eye"></i> ' + fmt(n2) + ' 阅读';
+            sp.innerHTML = '<i class="fas fa-eye"></i> 全平台 ' + fmt(n2) + ' 阅读';
             pm.appendChild(sp);
           }
         }
