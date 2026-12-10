@@ -37,6 +37,17 @@ document.addEventListener('DOMContentLoaded', function () {
   // 必须放进 #recent-posts 内部：父容器是 flex，插成同级会被挤成一列
   list.insertBefore(wrap, list.firstChild);
 
+  // 导轨终点：给“继续往下 / 看全部”一个下落点
+  var end = document.createElement('a');
+  end.className = 'home-rail-end';
+  end.href = '/archives/';
+  end.innerHTML =
+    '<span class="home-rail-end-dot"></span>' +
+    '<span class="home-rail-end-label">看全部文章</span>' +
+    '<span class="home-rail-end-arrow"><i class="fas fa-arrow-right"></i></span>';
+  list.appendChild(end);
+
+
   // 滚过标头就淡出，别一直杵在那儿
   var ticking = false;
   function onScroll() {
