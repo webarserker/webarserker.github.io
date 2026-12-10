@@ -331,31 +331,49 @@
         toast.classList.toggle('is-up', up > 10);
         toast.classList.toggle('is-down', up < -10);
 
+        /* 上滑到位＝待确认，但没松手就还能反悔：退回来就撤销 */
         if (up >= SWIPE_COMMIT) {
-          confirmed = true;
+          if (!confirmed) {
+            confirmed = true;
+            vibrate(8);
+          }
           card.classList.add('is-hold-ready');
-          vibrate(8);
+          toastBar.style.width = '100%';
           setHint('松开，进入 ' + name + ' 博客');
           return 'commit';
         }
+
+        /* 下滑到位＝已取消，往回带也能恢复 */
         if (up <= -SWIPE_COMMIT) {
-          cancelled = true;
-          cancelHintShown = true;
+          if (!cancelled) {
+            cancelled = true;
+            cancelHintShown = true;
+            vibrate(8);
+          }
           card.classList.remove('is-hold-ready');
-          setHint('已取消，松开手指');
           toastBar.style.width = '0';
-          setTimeout(hideToast, 460);
+          setHint('已取消，松开手指');
           return 'cancel';
         }
+
+        /* 中间地带：两边都退回来（留 22px 回差，防止手抖来回跳） */
+        if (confirmed && up < SWIPE_COMMIT - 22) {
+          confirmed = false;
+          card.classList.remove('is-hold-ready');
+        }
+        if (cancelled && up > -SWIPE_COMMIT + 22) {
+          cancelled = false;
+          cancelHintShown = false;
+          toastBar.style.width = '100%';
+        }
+
         if (up > 10) {
           setHint('↑ 继续上滑，松开进入 ' + name);
-          return 'move';
-        }
-        if (up < -10) {
+        } else if (up < -10) {
           setHint('↓ 继续下滑，松开取消');
-          return 'move';
+        } else {
+          setHint('上滑进入 ' + name + ' 主页 · 下滑取消');
         }
-        setHint('上滑进入 ' + name + ' 主页 · 下滑取消');
         return 'move';
       }
 
@@ -377,9 +395,10 @@
         cancelHintShown = false;
         card.classList.remove('is-holding');
 
-        if (showCancel) {
+        if (showCancel || (wasCancelled && !wasConfirmed)) {
           // “已取消”多停一会儿，别一闪就没
-          setTimeout(hideToast, 420);
+          setHint('已取消');
+          setTimeout(hideToast, 380);
           return;
         }
         if (wasCancelled) {
