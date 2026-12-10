@@ -323,9 +323,6 @@
           }
           return 'wait';
         }
-        if (confirmed) return 'commit';
-        if (cancelled) return 'cancel';
-
         var up = startY - y;                 // 向上为正
         var name = nameOf(card);
         toast.classList.toggle('is-up', up > 10);
