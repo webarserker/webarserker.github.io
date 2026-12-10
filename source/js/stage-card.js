@@ -348,7 +348,7 @@
             vibrate(8);
           }
           card.classList.remove('is-hold-ready');
-          toastBar.style.width = '0';
+          toastBar.style.width = '100%';
           setHint('已取消，松开手指');
           return 'cancel';
         }
@@ -409,6 +409,7 @@
       }
 
       card.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      card.addEventListener('selectstart', function (e) { e.preventDefault(); });
 
       /* 鼠标 / 触控笔 */
       card.addEventListener('pointerdown', function (e) {

@@ -1757,12 +1757,22 @@ body.site-banner #page-header #post-info .post-title::after {
   display: none !important;
 }
 
-#page .stage-card {
+#page .stage-card,
+#page .stage-card * {
   cursor: pointer;
   -webkit-user-select: none;
+  -moz-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 抽屉里也一样：长按拖拽时别让浏览器弹“复制/搜索/分享” */
+#page .stage-sheet,
+#page .stage-sheet * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* 卡片上的专栏/主页链接收进弹层，卡片只留名字、篇数和操作提示 */
