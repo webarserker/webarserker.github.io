@@ -2373,3 +2373,15 @@ body.stage-modal-open {
   .bl-clock { font-size: 15px; }
   .bl-clock .fc { width: 15px; height: 21px; border-radius: 4px; }
 }
+
+/* 文章底部订阅/留言卡 */
+.post-subscribe{margin:26px 0 0;padding:18px 20px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(120,160,255,.12),rgba(120,220,200,.12));
+  border:1px solid rgba(120,160,255,.35);}
+.post-subscribe .ps-title{font-weight:700;font-size:16px;margin-bottom:6px;color:var(--font-color,#333);}
+.post-subscribe .ps-title i{margin-right:6px;color:#5b8cff;}
+.post-subscribe .ps-desc{font-size:13px;line-height:1.7;opacity:.78;margin-bottom:12px;}
+.post-subscribe .ps-btn{display:inline-block;padding:8px 16px;border-radius:999px;
+  background:#5b8cff;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;transition:.2s;}
+.post-subscribe .ps-btn:hover{background:#3f74f0;transform:translateY(-1px);}
+@media screen and (max-width:768px){.post-subscribe{margin:20px 0 0;padding:16px;}}
