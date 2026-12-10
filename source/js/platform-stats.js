@@ -218,7 +218,7 @@
         var a = item.querySelector('.article-title a') || item.querySelector('.post_cover a');
         if (!a) return;
         var n = map[normPath(a.getAttribute('href'))];
-        if (n === undefined) return;
+        if (n === undefined || n <= 0) return;
         var meta = item.querySelector('.article-meta-wrap') || item.querySelector('.recent-post-info');
         if (!meta) return;
         var span = document.createElement('span');
