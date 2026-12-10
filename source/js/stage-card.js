@@ -1,14 +1,13 @@
 /* 文章地图：点卡片弹出文章抽屉，长按后滑动确认进入平台主页
  * 2026-12-10 改：
  *  - 点一下 → 底部抽屉列出该平台全部文章，点标题直接跳；
- *  - 长按 0.8 秒 → 提示条变成“上滑进入 · 下滑取消”，再上滑 46px 才跳主页，
- *    下滑或直接松手都是取消，避免误触把页面跳走；
- *  - 抽屉支持下滑关闭：往下拖超过 88px 或甩一下即关，不够就弹回原位。
+ *  - 长按 0.8 秒 → 提示条变成“上滑进入 · 下滑取消”，再上滑 46px 才跳主页；
+ *  - 抽屉任意位置都能拖：下滑＝橡皮筋变短、拖到约四分之一高度关闭；
+ *    上滑＝拉长（内容跟着抻一下再弹回）；列表真能滚时优先让列表滚。
  */
 (function () {
   var HOLD_MS = 800;
   var SWIPE_COMMIT = 46;   // 解锁后上下滑这么多像素，算确认 / 取消
-  var DRAG_CLOSE = 88;     // 抽屉下拉多少像素就关
 
   function vibrate(ms) {
     if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (err) {} }
@@ -40,12 +39,17 @@
     var sheetList = modal.querySelector('.stage-sheet-list');
     var sheetFoot = modal.querySelector('.stage-sheet-foot');
 
+    function offscreen() {
+      return Math.max(window.innerHeight, sheet.offsetHeight + 80);
+    }
+
+    /* 关闭：把抽屉推到屏幕外再淡出，避免回原位那一帧残影 */
     function closeModal() {
+      sheet.classList.remove('is-dragging', 'is-settling');
+      sheet.style.setProperty('--drag', offscreen() + 'px');
+      mask.style.opacity = '0';
       modal.classList.remove('is-open');
       document.body.classList.remove('stage-modal-open');
-      sheet.classList.remove('is-dragging');
-      sheet.style.setProperty('--drag', '0px');
-      mask.style.opacity = '';
     }
 
     function openModal(card) {
@@ -63,7 +67,10 @@
       sheetFoot.innerHTML = '';
       if (foot) sheetFoot.appendChild(foot.cloneNode(true));
 
+      // 先归零（此时还不可见），再加 is-open，让它从底部滑上来
+      sheet.classList.remove('is-dragging', 'is-settling');
       sheet.style.setProperty('--drag', '0px');
+      sheet.style.setProperty('--stretch', '1');
       mask.style.opacity = '';
       modal.classList.add('is-open');
       document.body.classList.add('stage-modal-open');
@@ -76,7 +83,7 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    /* ---------- 抽屉下滑关闭 ---------- */
+    /* ---------- 抽屉拖拽：下滑变短 / 上滑拉长 ---------- */
     var dragActive = false;
     var dragFrom = 0;
     var dragDy = 0;
@@ -84,59 +91,116 @@
     var lastT = 0;
     var velocity = 0;
 
-    sheet.addEventListener('pointerdown', function (e) {
-      if (e.button && e.button !== 0) return;
-      // 列表已经滚下去了，就先让它滚回顶部
-      if (e.target.closest && e.target.closest('.stage-sheet-list') && sheetList.scrollTop > 1) return;
+    function listScrollable() {
+      return sheetList.scrollHeight - sheetList.clientHeight > 4;
+    }
+
+    function paint(dy) {
+      var h = sheet.offsetHeight || 520;
+      if (dy >= 0) {
+        // 下滑：整体跟着走，同时压扁一点
+        sheet.style.setProperty('--drag', dy + 'px');
+        sheet.style.setProperty('--stretch', (1 - Math.min(dy / (h * 4), 0.14)).toFixed(3));
+        mask.style.opacity = String(Math.max(0.1, 1 - dy / (h * 1.6)));
+      } else {
+        // 上滑：拉长，最多抻 16%
+        var up = Math.min(-dy, 160);
+        sheet.style.setProperty('--drag', (-up * 0.18) + 'px');
+        sheet.style.setProperty('--stretch', (1 + (up / h) * 0.16).toFixed(3));
+      }
+    }
+
+    function beginDrag(y) {
       dragActive = true;
-      dragFrom = e.clientY;
+      dragFrom = y;
       dragDy = 0;
-      lastY = e.clientY;
+      lastY = y;
       lastT = Date.now();
       velocity = 0;
+      sheet.classList.remove('is-settling');
       sheet.classList.add('is-dragging');
-      try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
-    });
+    }
 
-    sheet.addEventListener('pointermove', function (e) {
+    function moveDrag(y) {
       if (!dragActive) return;
-      var dy = e.clientY - dragFrom;
-      if (dy < 0) dy *= 0.2;           // 往上拖给点阻力，别拖飞
-      dragDy = Math.max(dy, -36);
-      sheet.style.setProperty('--drag', dragDy + 'px');
-      if (dragDy > 0) {
-        mask.style.opacity = String(Math.max(0.15, 1 - dragDy / 320));
-      } else {
-        mask.style.opacity = '';
-      }
-
+      dragDy = y - dragFrom;
+      paint(dragDy);
       var now = Date.now();
       if (now - lastT > 8) {
-        velocity = (e.clientY - lastY) / (now - lastT);
-        lastY = e.clientY;
+        velocity = (y - lastY) / (now - lastT);
+        lastY = y;
         lastT = now;
       }
-    });
+    }
 
     function endDrag() {
       if (!dragActive) return;
       dragActive = false;
       sheet.classList.remove('is-dragging');
-      var shouldClose = dragDy > DRAG_CLOSE || (dragDy > 26 && velocity > 0.55);
+      sheet.classList.add('is-settling');
+      var h = sheet.offsetHeight || 520;
+      var shouldClose = dragDy > Math.max(70, h * 0.22) || (dragDy > 34 && velocity > 0.55);
       if (shouldClose) {
-        sheet.style.setProperty('--drag', Math.max(window.innerHeight, dragDy) + 'px');
-        mask.style.opacity = '0';
-        setTimeout(closeModal, 220);
+        closeModal();
       } else {
         sheet.style.setProperty('--drag', '0px');
+        sheet.style.setProperty('--stretch', '1');
         mask.style.opacity = '';
+        setTimeout(function () { sheet.classList.remove('is-settling'); }, 340);
       }
     }
 
-    sheet.addEventListener('pointerup', endDrag);
-    sheet.addEventListener('pointercancel', endDrag);
-    sheet.addEventListener('pointerleave', function (e) {
-      if (dragActive && e.buttons === 0) endDrag();
+    /* 触屏：手指落在抽屉任意位置都能拖 */
+    sheet.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { dragActive = false; return; }
+      var inList = e.target.closest && e.target.closest('.stage-sheet-list');
+      // 列表已经滚下去了，先让列表滚，别抢手势
+      if (inList && sheetList.scrollTop > 1) { dragActive = false; return; }
+      beginDrag(e.touches[0].clientY);
+    }, { passive: true });
+
+    sheet.addEventListener('touchmove', function (e) {
+      if (!dragActive || e.touches.length !== 1) return;
+      var y = e.touches[0].clientY;
+      var dy = y - dragFrom;
+      var inList = e.target.closest && e.target.closest('.stage-sheet-list');
+
+      // 下滑：直接从任意位置接管，把抽屉往下推
+      if (dy > 0 && !(inList && sheetList.scrollTop > 0)) {
+        e.preventDefault();
+        moveDrag(y);
+        return;
+      }
+      // 上滑：列表还有内容没滚完，就交给列表
+      if (dy < 0) {
+        if (inList && listScrollable() && sheetList.scrollTop < sheetList.scrollHeight - sheetList.clientHeight - 2) {
+          dragActive = false;
+          return;
+        }
+        e.preventDefault();
+        moveDrag(y);
+      }
+    }, { passive: false });
+
+    sheet.addEventListener('touchend', endDrag);
+    sheet.addEventListener('touchcancel', endDrag);
+
+    /* 鼠标 / 触控笔 */
+    sheet.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (e.button && e.button !== 0) return;
+      beginDrag(e.clientY);
+      try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    sheet.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || !dragActive) return;
+      moveDrag(e.clientY);
+    });
+
+    sheet.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'touch') return;
+      endDrag();
     });
 
     /* ---------- 长按提示条 ---------- */

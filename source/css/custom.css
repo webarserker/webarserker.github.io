@@ -1800,17 +1800,20 @@ body.stage-modal-open {
   z-index: 9000;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.24s ease, visibility 0.24s;
+  /* visibility 用延时切换，避免关闭瞬间在底部留一帧残影 */
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .stage-modal.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.2s ease, visibility 0s;
 }
 
 .stage-modal-mask {
   position: absolute;
   inset: 0;
+  transition: opacity 0.2s ease;
   background: rgba(10, 12, 18, 0.52);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
@@ -1830,12 +1833,14 @@ body.stage-modal-open {
   color: #e9ebf3;
   box-shadow: 0 -18px 44px rgba(0, 0, 0, 0.45);
   --drag: 0px;
-  transform: translateY(calc(24px + var(--drag)));
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+  --stretch: 1;
+  transform-origin: bottom center;
+  transform: translateY(calc(24px + var(--drag))) scaleY(var(--stretch));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 .stage-modal.is-open .stage-sheet {
-  transform: translateY(var(--drag));
+  transform: translateY(var(--drag)) scaleY(var(--stretch));
 }
 
 /* 拖拽中：跟手，不要动画 */
@@ -1963,12 +1968,13 @@ body.stage-modal-open {
     width: min(580px, 92vw);
     max-height: 74vh;
     border-radius: 18px;
-    transform: translate(-50%, calc(-46% + var(--drag)));
+    transform-origin: center center;
+    transform: translate(-50%, calc(-46% + var(--drag))) scaleY(var(--stretch));
     padding: 10px 20px 18px;
   }
 
   .stage-modal.is-open .stage-sheet {
-    transform: translate(-50%, calc(-50% + var(--drag)));
+    transform: translate(-50%, calc(-50% + var(--drag))) scaleY(var(--stretch));
   }
 
   .stage-sheet-list {
