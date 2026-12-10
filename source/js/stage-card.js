@@ -84,6 +84,14 @@
       closeModal();
     });
     modal.querySelector('.stage-sheet-close').addEventListener('click', closeModal);
+
+    /* 连点时第二下会落到抽屉里的文章链接上，表现为“双击直接跳博客” —— 开抽屉 480ms 内忽略列表点击 */
+    sheetList.addEventListener('click', function (e) {
+      if (Date.now() - openedAt < 480) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeModal();
     });
@@ -298,7 +306,7 @@
         card.classList.add('is-holding');
 
         // 提示条晚 220ms 出现：正在滚页面的人不会看到它一闪一闪
-        var toastDelay = 220;
+        var toastDelay = 260;
         pendingToastTimer = setTimeout(function () {
           if (cancelled || armed) return;
           showToast('按住不放，进入 ' + nameOf(card), 'fill', HOLD_MS - toastDelay);
@@ -392,8 +400,8 @@
         cancelHintShown = false;
         card.classList.remove('is-holding');
 
-        if (showCancel || (wasCancelled && !wasConfirmed)) {
-          // “已取消”多停一会儿，别一闪就没
+        if (showCancel) {
+          // “已取消”多停一会儿，别一闪就没；滚页面导致的作废不弹这个
           setHint('已取消');
           setTimeout(hideToast, 380);
           return;
