@@ -113,7 +113,11 @@
     if (xhsEl && d.xhs) {
       var xmax = 1;
       d.xhs.forEach(function (x) { xmax = Math.max(xmax, x.views || 0); });
-      xhsEl.innerHTML = d.xhs.map(function (x) {
+      var xlist = d.xhs.slice().sort(function (a, b) {
+        function day(t) { var m = /Day\s*(\d+)/i.exec(t || ''); return m ? +m[1] : 999; }
+        return day(b.title) - day(a.title);
+      });
+      xhsEl.innerHTML = xlist.map(function (x) {
         var pct = Math.max(2, Math.round((x.views || 0) / xmax * 100));
         return '<a class="stat-row" href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener">' +
           '<span class="stat-row-main">' +
@@ -162,6 +166,61 @@
     clockTimer = setInterval(run, 1000);
   }
 
+  /* ---------- 文章地图：每个平台条目后标注该平台阅读量 ---------- */
+  function normTitle(t) {
+    return (t || '').replace(/[《》\s]/g, '');
+  }
+
+  function stagePlatform(name) {
+    if (/本站/.test(name)) return 'site';
+    if (/CSDN/i.test(name)) return 'csdn';
+    if (/掘金/.test(name)) return 'juejin';
+    if (/博客园/.test(name)) return 'cnblogs';
+    if (/小红书/.test(name)) return 'xhs';
+    return '';
+  }
+
+  function injectStageViews() {
+    var grid = document.querySelector('.stage-grid');
+    if (!grid) return;
+
+    fetchData().then(function (d) {
+      if (!d) return;
+
+      var byTitle = {};
+      (d.articles || []).forEach(function (a) {
+        byTitle[normTitle(a.title)] = a.views || {};
+      });
+      var xhsByTitle = {};
+      (d.xhs || []).forEach(function (x) {
+        xhsByTitle[normTitle(x.title)] = x.views || 0;
+      });
+
+      [].forEach.call(grid.querySelectorAll('.stage-card'), function (card) {
+        var nameEl = card.querySelector('.stage-name');
+        var key = stagePlatform(nameEl ? nameEl.textContent : '');
+        if (!key) return;
+
+        [].forEach.call(card.querySelectorAll('.stage-list li a'), function (a) {
+          if (a.querySelector('.stage-views')) return;
+          var tEl = a.querySelector('.stage-title');
+          if (!tEl) return;
+          var t = normTitle(tEl.textContent);
+          var n;
+          if (key === 'xhs') n = xhsByTitle[t];
+          else n = byTitle[t] ? byTitle[t][key] : undefined;
+
+          var sp = document.createElement('span');
+          sp.className = 'stage-views';
+          if (n === undefined || n === null) return;
+          sp.textContent = n > 0 ? fmt(n) : '—';
+          sp.title = '该平台阅读量';
+          a.appendChild(sp);
+        });
+      });
+    });
+  }
+
   /* ---------- 首页容器（插到文章列内部，避免被 content-inner 的 flex 行挤成竖条） ---------- */
   function homeWrap() {
     if (!isHome()) return null;
@@ -177,24 +236,45 @@
   }
 
   /* ---------- 顶部轮播图上的实况胶囊（时钟 + 全平台阅读） ---------- */
-  function injectBannerLive() {
-    if (!isHome()) return;
-    var ph = document.getElementById('page-header');
-    if (!ph || ph.querySelector('.banner-live')) return;
-
+  function makePill(extraClass) {
     var box = document.createElement('a');
-    box.className = 'banner-live';
+    box.className = 'banner-live' + (extraClass ? ' ' + extraClass : '');
     box.href = '/stats/';
     box.innerHTML =
       '<span class="bl-clock" data-bl="clock">--:--:--</span>' +
       '<span class="bl-sep"></span>' +
       '<span class="bl-read"><i class="bl-dot"></i>全平台 <b data-bl="read">—</b> 阅读</span>';
-    ph.appendChild(box);
+    return box;
+  }
+
+  function injectBannerLive() {
+    if (!isHome()) return;
+    var ph = document.getElementById('page-header');
+    if (!ph) return;
+
+    var boxes = [];
+
+    // 桌面：右下角
+    if (!ph.querySelector('.banner-live--corner')) {
+      var corner = makePill('banner-live--corner');
+      ph.appendChild(corner);
+      boxes.push(corner);
+    }
+    // 手机：站点信息（logo / 标题）下方居中
+    var info = ph.querySelector('.site-info');
+    if (info && !info.querySelector('.banner-live--center')) {
+      var center = makePill('banner-live--center');
+      info.appendChild(center);
+      boxes.push(center);
+    }
+    if (!boxes.length) return;
 
     fetchData().then(function (d) {
       if (!d) return;
-      var b = box.querySelector('[data-bl="read"]');
-      if (b) b.textContent = fmt(d.total || 0);
+      boxes.forEach(function (box) {
+        var b = box.querySelector('[data-bl="read"]');
+        if (b) b.textContent = fmt(d.total || 0);
+      });
     });
   }
 
@@ -287,6 +367,7 @@
       injectBannerLive();
       insertHomeBar();
       injectPostViews();
+      injectStageViews();
       startClock([].slice.call(document.querySelectorAll('[data-bl="clock"],[data-stat="now"]')));
       if (d && d.total) {
         lastTotal = d.total;

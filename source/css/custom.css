@@ -2283,3 +2283,31 @@ body.stage-modal-open {
 
 /* 详情页只保留自己的全平台合计，隐藏主题自带的 busuanzi 浏览量，避免两个数字打架 */
 #post-meta .post-meta-pv-cv { display: none; }
+
+/* 手机上：胶囊放到站点信息（头像/标题）下方居中，桌面隐藏这一枚 */
+#page-header .banner-live--center { display: none; }
+
+/* 文章地图：每个平台条目后的阅读量 */
+.stage-list li a .stage-views {
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 17px;
+  color: #f08a3c;
+  background: rgba(240, 138, 60, .1);
+  border: 1px solid rgba(240, 138, 60, .26);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.stage-list li a { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 768px) {
+  #page-header .banner-live--corner { display: none; }
+  #page-header .banner-live--center {
+    display: inline-flex;
+    position: static;
+    margin: 18px auto 0;
+    right: auto; bottom: auto;
+  }
+}
