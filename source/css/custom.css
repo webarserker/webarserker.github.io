@@ -2432,7 +2432,7 @@ body.stage-modal-open {
 
 /* 首页滚动引导：换成胶囊 + 光点下落，替掉原来的双箭头 */
 #page-header #scroll-down{width:26px!important;height:44px;left:50%!important;margin-left:-13px;
-  bottom:18px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px;
+  bottom:18px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px;background:rgba(18,24,34,.16);box-shadow:0 2px 10px rgba(0,0,0,.18);
   display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;}
 #scroll-down i{display:none!important;}
 #scroll-down::after{content:'';position:absolute;left:50%;top:9px;width:3px;height:8px;border-radius:2px;
