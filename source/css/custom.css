@@ -2406,7 +2406,7 @@ body.stage-modal-open {
 }
 
 /* 侧边栏订阅卡片（sticky 跟随） */
-.card-subscribe{position:sticky;top:76px;padding:16px 18px;margin-bottom:20px;}
+#aside-content .card-subscribe{position:sticky;top:76px;padding:16px 18px;margin-bottom:20px;z-index:2;}
 .card-subscribe .cs-head{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--font-color,#333);}
 .card-subscribe .cs-head i{margin-right:6px;color:#5b8cff;}
 .card-subscribe .cs-body{font-size:13px;line-height:1.7;opacity:.75;margin-bottom:12px;}
