@@ -1680,6 +1680,11 @@ body.site-banner #page-header #post-info .post-title::after {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 卡片上的专栏/主页链接收进弹层，卡片只留名字、篇数和操作提示 */
+#page .stage-card > .stage-foot {
+  display: none !important;
+}
+
 /* 卡片底部一行操作提示 */
 #page .stage-card::after {
   content: "点开看文章 · 长按进主页";
