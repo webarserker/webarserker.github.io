@@ -2276,3 +2276,14 @@ body.stage-modal-open {
   .live-hero .lh-clock { font-size: 26px; }
   .live-hero .lh-live { font-size: 12px; padding: 4px 10px; }
 }
+
+/* 首页实况容器：必须包住横幅与计数条，避免被 flex 行布局挤窄 */
+.home-live-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.home-live-wrap .live-hero,
+.home-live-wrap .home-stats-bar { margin: 0; }

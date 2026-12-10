@@ -162,16 +162,27 @@
     clockTimer = setInterval(run, 1000);
   }
 
+  /* ---------- 首页容器（插到文章列内部，避免被 content-inner 的 flex 行挤成竖条） ---------- */
+  function homeWrap() {
+    if (!isHome()) return null;
+    var col = document.querySelector('#recent-posts') || document.querySelector('.recent-posts');
+    if (!col) return null;
+    var w = col.querySelector('.home-live-wrap');
+    if (!w) {
+      w = document.createElement('div');
+      w.className = 'home-live-wrap';
+      col.insertBefore(w, col.firstChild);
+    }
+    return w;
+  }
+
   /* ---------- 首页实况横幅 ---------- */
   function injectLiveHero() {
     if (!isHome()) return;
     if (document.querySelector('.live-hero')) return;
 
-    var anchor = document.querySelector('.home-stats-bar') ||
-      document.querySelector('#recent-posts') ||
-      document.querySelector('.recent-posts') ||
-      document.querySelector('#content-inner');
-    if (!anchor || !anchor.parentNode) return;
+    var wrap = homeWrap();
+    if (!wrap) return;
 
     var a = document.createElement('a');
     a.className = 'live-hero';
@@ -190,7 +201,7 @@
           '<span class="lh-live"><i class="lh-dot"></i>全平台 <b data-lh="read">—</b> 阅读</span>' +
         '</span>' +
       '</span>';
-    anchor.parentNode.insertBefore(a, anchor);
+    wrap.appendChild(a);
 
     fetchData().then(function (d) {
       if (!d) return;
@@ -209,10 +220,8 @@
     if (!isHome()) return;
     if (document.querySelector('.home-stats-bar')) return;
 
-    var anchor = document.querySelector('#recent-posts') ||
-      document.querySelector('.recent-posts') ||
-      document.querySelector('#content-inner');
-    if (!anchor || !anchor.parentNode) return;
+    var wrap = homeWrap();
+    if (!wrap) return;
 
     var bar = document.createElement('a');
     bar.className = 'home-stats-bar';
@@ -222,7 +231,7 @@
       '<span class="hs-num" data-hs="num">0</span>' +
       '<span class="hs-delta" data-hs="delta"></span>' +
       '<span class="hs-go">实时数据 →</span>';
-    anchor.parentNode.insertBefore(bar, anchor);
+    wrap.appendChild(bar);
 
     fetchData().then(function (d) {
       if (!d) { bar.style.display = 'none'; return; }
