@@ -2314,3 +2314,62 @@ body.stage-modal-open {
     right: auto; bottom: auto;
   }
 }
+
+/* 翻页时钟 */
+.bl-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  perspective: 320px;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.bl-clock .fc {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 17px;
+  height: 23px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.bl-clock .fc::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, .18);
+}
+.bl-clock .fc-in {
+  display: block;
+  transition: transform .15s ease-in, opacity .15s ease-in;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.bl-clock .fc.is-flip .fc-in {
+  transform: rotateX(-90deg);
+  opacity: .25;
+}
+.bl-clock .fc-sep { opacity: .55; padding: 0 1px; }
+
+/* 阅读量为 0 的文章角标弱化一点 */
+.post-views.is-zero {
+  color: #9aa3b2;
+  background: rgba(154, 163, 178, .1);
+  border-color: rgba(154, 163, 178, .26);
+}
+
+/* 文章地图卡片头的平台合计 */
+.stage-meta .stage-total { color: #f08a3c; }
+
+@media (max-width: 768px) {
+  #page-header .banner-live--center { margin: 0 auto 16px; }
+  .bl-clock { font-size: 15px; }
+  .bl-clock .fc { width: 15px; height: 21px; border-radius: 4px; }
+}

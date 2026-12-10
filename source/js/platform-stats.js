@@ -155,12 +155,60 @@
     document.title = nowHM() + ' · ' + fmt(lastTotal) + ' 阅读 · ' + base;
   }
 
+  /* 翻页时钟：每个数字一格，变数字时翻一下 */
+  function buildFlip(el) {
+    if (el._cells) return;
+    el.innerHTML = '';
+    el._cells = [];
+    var tpl = ['d', 'd', ':', 'd', 'd', ':', 'd', 'd'];
+    tpl.forEach(function (kind) {
+      if (kind === ':') {
+        var sep = document.createElement('span');
+        sep.className = 'fc-sep';
+        sep.textContent = ':';
+        el.appendChild(sep);
+        el._cells.push(null);
+      } else {
+        var cell = document.createElement('span');
+        cell.className = 'fc';
+        cell.innerHTML = '<span class="fc-in">0</span>';
+        el.appendChild(cell);
+        el._cells.push(cell);
+      }
+    });
+  }
+
+  function tickFlip(el, str) {
+    if (!el || !el.isConnected) return;
+    buildFlip(el);
+    for (var i = 0; i < str.length; i++) {
+      var cell = el._cells[i];
+      if (!cell) continue;
+      var ch = str.charAt(i);
+      if (cell.getAttribute('data-v') === ch) continue;
+      cell.setAttribute('data-v', ch);
+      var inner = cell.firstChild;
+      cell.classList.add('is-flip');
+      (function (cell, inner, ch) {
+        setTimeout(function () {
+          if (!inner) return;
+          inner.textContent = ch;
+          cell.classList.remove('is-flip');
+        }, 150);
+      })(cell, inner, ch);
+    }
+  }
+
   function startClock(els) {
     var list = Array.isArray(els) ? els : [els];
     if (clockTimer) clearInterval(clockTimer);
     function run() {
       var t = nowHMS();
-      list.forEach(function (el) { if (el && el.isConnected) el.textContent = t; });
+      list.forEach(function (el) {
+        if (!el || !el.isConnected) return;
+        if (el.getAttribute('data-bl') === 'clock') tickFlip(el, t);
+        else el.textContent = t;
+      });
     }
     run();
     clockTimer = setInterval(run, 1000);
@@ -201,6 +249,7 @@
         var key = stagePlatform(nameEl ? nameEl.textContent : '');
         if (!key) return;
 
+        var sum = 0;
         [].forEach.call(card.querySelectorAll('.stage-list li a'), function (a) {
           if (a.querySelector('.stage-views')) return;
           var tEl = a.querySelector('.stage-title');
@@ -210,12 +259,23 @@
           if (key === 'xhs') n = xhsByTitle[t];
           else n = byTitle[t] ? byTitle[t][key] : undefined;
 
+          if (typeof n === 'number' && n > 0) sum += n;
+
           var sp = document.createElement('span');
           sp.className = 'stage-views';
           sp.textContent = (n !== undefined && n !== null && n > 0) ? fmt(n) : '—';
           sp.title = '该平台阅读量';
           a.appendChild(sp);
         });
+
+        // 卡片头条：篇数 + 该平台合计阅读
+        var metaEl = card.querySelector('.stage-meta');
+        if (metaEl && !metaEl.querySelector('.stage-total')) {
+          var tt = document.createElement('span');
+          tt.className = 'stage-total';
+          tt.textContent = ' · ' + (sum > 0 ? fmt(sum) + ' 阅读' : '— 阅读');
+          metaEl.appendChild(tt);
+        }
       });
     });
   }
@@ -240,7 +300,7 @@
     box.className = 'banner-live' + (extraClass ? ' ' + extraClass : '');
     box.href = '/stats/';
     box.innerHTML =
-      '<span class="bl-clock" data-bl="clock">--:--:--</span>' +
+      '<span class="bl-clock" data-bl="clock"></span>' +
       '<span class="bl-sep"></span>' +
       '<span class="bl-read"><i class="bl-dot"></i>全平台 <b data-bl="read">—</b> 阅读</span>';
     return box;
@@ -263,7 +323,7 @@
     var info = ph.querySelector('#site-info') || ph.querySelector('.site-info');
     if (info && !info.querySelector('.banner-live--center')) {
       var center = makePill('banner-live--center');
-      info.appendChild(center);
+      info.insertBefore(center, info.firstChild);
       boxes.push(center);
     }
     if (!boxes.length) return;
@@ -298,13 +358,14 @@
         var a = item.querySelector('.article-title a') || item.querySelector('.post_cover a');
         if (!a) return;
         var n = map[normPath(a.getAttribute('href'))];
-        if (n === undefined || n <= 0) return;
+        if (n === undefined) return;
         var meta = item.querySelector('.article-meta-wrap') || item.querySelector('.recent-post-info');
         if (!meta) return;
         var span = document.createElement('span');
         span.className = 'post-views';
         span.title = '全平台合计（CSDN / 博客园 / 本站）';
         span.innerHTML = '<i class="fas fa-eye"></i> ' + fmt(n) + ' 阅读';
+        if (!n) span.classList.add('is-zero');
         meta.appendChild(span);
       });
 
