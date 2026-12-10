@@ -1643,6 +1643,81 @@ body.site-banner #page-header #post-info .post-title::after {
     transform: translateX(3px);
   }
 
+  /* ===== 首页头条：第一条做成主推大卡，跟归档页拉开差别 ===== */
+  #recent-posts .recent-post-item.is-lead {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 11px;
+    padding: 10px 10px 14px !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 30px rgba(255, 140, 175, 0.16), 0 0 0 1px rgba(255, 158, 190, 0.26) !important;
+  }
+
+  #recent-posts .recent-post-item.is-lead .post_cover {
+    flex: 0 0 auto;
+    width: 100% !important;
+    height: 168px !important;
+    border-radius: 14px !important;
+  }
+
+  #recent-posts .recent-post-item.is-lead .post_cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.42));
+    pointer-events: none;
+  }
+
+  .lead-badge {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 2;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(16, 18, 26, 0.58);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #ffd79a;
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    line-height: 1.7;
+  }
+
+  #recent-posts .recent-post-item.is-lead > .recent-post-info {
+    display: block !important;
+    padding: 0 4px !important;
+  }
+
+  #recent-posts .recent-post-item.is-lead .article-title {
+    max-width: 100% !important;
+    -webkit-line-clamp: 3;
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.4px !important;
+  }
+
+  /* 头条把摘要放出来两行，作为“这是篇正经文章”的信号 */
+  #recent-posts .recent-post-item.is-lead .content {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.72 !important;
+    opacity: 0.6;
+  }
+
+  #recent-posts .recent-post-item.is-lead::after {
+    display: none !important;
+  }
+
+  #recent-posts .recent-post-item.is-lead::before {
+    top: 30px !important;
+  }
+
   /* 右侧一个很轻的箭头，暗示“点得进去” */
   #recent-posts .recent-post-item::after {
     content: "";
@@ -1662,6 +1737,16 @@ body.site-banner #page-header #post-info .post-title::after {
   #recent-posts .recent-post-item:active::after {
     opacity: 0.6;
     transform: translateX(2px) rotate(45deg);
+  }
+}
+
+@media screen and (min-width: 769px) {
+  #recent-posts .recent-post-item.is-lead .article-title {
+    font-size: 1.42em !important;
+  }
+
+  #recent-posts .recent-post-item.is-lead {
+    box-shadow: 0 14px 34px rgba(255, 140, 175, 0.16) !important;
   }
 }
 
@@ -1744,12 +1829,24 @@ body.stage-modal-open {
   background: rgba(20, 22, 31, 0.98);
   color: #e9ebf3;
   box-shadow: 0 -18px 44px rgba(0, 0, 0, 0.45);
-  transform: translateY(24px);
+  --drag: 0px;
+  transform: translateY(calc(24px + var(--drag)));
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 .stage-modal.is-open .stage-sheet {
-  transform: translateY(0);
+  transform: translateY(var(--drag));
+}
+
+/* 拖拽中：跟手，不要动画 */
+.stage-sheet.is-dragging {
+  transition: none;
+}
+
+/* 只有把手和标题栏吃掉手势，列表照常滚 */
+.stage-sheet-grip,
+.stage-sheet-head {
+  touch-action: none;
 }
 
 .stage-sheet-grip {
@@ -1866,12 +1963,12 @@ body.stage-modal-open {
     width: min(580px, 92vw);
     max-height: 74vh;
     border-radius: 18px;
-    transform: translate(-50%, -46%);
+    transform: translate(-50%, calc(-46% + var(--drag)));
     padding: 10px 20px 18px;
   }
 
   .stage-modal.is-open .stage-sheet {
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-50% + var(--drag)));
   }
 
   .stage-sheet-list {
@@ -1927,6 +2024,22 @@ body.stage-modal-open {
 
 .stage-hold-toast.is-full {
   border: 1px solid rgba(255, 196, 102, 0.55);
+}
+
+/* 已解锁：上滑=进入（琥珀），下滑=取消（灰） */
+.stage-hold-toast.is-up {
+  background: rgba(58, 38, 16, 0.96);
+  border-color: rgba(255, 196, 102, 0.85);
+  box-shadow: 0 10px 26px rgba(255, 150, 60, 0.3);
+}
+
+.stage-hold-toast.is-down {
+  background: rgba(30, 32, 40, 0.94);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.stage-hold-toast.is-down .stage-hold-bar > span {
+  background: rgba(255, 255, 255, 0.45);
 }
 
 @keyframes stageHoldFill {

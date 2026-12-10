@@ -37,6 +37,19 @@ document.addEventListener('DOMContentLoaded', function () {
   // 必须放进 #recent-posts 内部：父容器是 flex，插成同级会被挤成一列
   list.insertBefore(wrap, list.firstChild);
 
+  // 首页头条：第一条放大成主推，跟归档页的平铺列表拉开距离
+  var lead = list.querySelector('.recent-post-item');
+  if (lead) {
+    lead.classList.add('is-lead');
+    var cover = lead.querySelector('.post_cover');
+    if (cover && !cover.querySelector('.lead-badge')) {
+      var badge = document.createElement('span');
+      badge.className = 'lead-badge';
+      badge.textContent = '最新';
+      cover.appendChild(badge);
+    }
+  }
+
   // 导轨终点：给“继续往下 / 看全部”一个下落点
   var end = document.createElement('a');
   end.className = 'home-rail-end';
