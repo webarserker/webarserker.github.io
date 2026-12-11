@@ -32,9 +32,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">CSDN</span>
-      <span class="stage-meta">7 篇</span>
+      <span class="stage-meta">8 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172191564" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172120215" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172063171" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">iptables SNAT 实战：内网主机通过网关共享上网</span></a></li>
@@ -105,6 +106,7 @@ comments: false
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
 | 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 本站 | [阅读](https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/) |
+| 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172191564) |
 | 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23935309/docker-deploy-woniusales) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | 本站 | [阅读](https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/) |
 | 2026-12-10 | 裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172187132) |
