@@ -2003,6 +2003,11 @@ body.stage-modal-open {
   .stage-sheet-list {
     max-height: calc(74vh - 170px);
   }
+
+  /* 桌面抽屉是居中悬浮卡片，不需要贴底补底条；::after 留着会在卡片下方拖一块直角黑框 */
+  .stage-sheet::after {
+    display: none;
+  }
 }
 
 /* 长按提示条 */
@@ -2460,4 +2465,16 @@ body.stage-modal-open {
   #page-header #site-info #site_social_icons,
   #page-header #site-info .social-icons{margin:6px 0;}
   #page-header #site-info .home-subscribe{margin-top:8px;}
+}
+
+/* 桌面端恢复头图社交图标：主题默认把 hero 图标藏进 aside 卡片，手机端仍显示，这里桌面也放回头图 */
+@media screen and (min-width: 769px) {
+  #page-header #site-info #site_social_icons {
+    display: block !important;
+    margin: 10px auto 0;
+    text-align: center;
+  }
+  #page-header #site_social_icons a { margin: 0 10px; }
+  /* GitHub 品牌色被主题写进内联 style，压在深色头图上看不清，这里用 !important 提亮成浅色 */
+  #page-header #site_social_icons a[title="GitHub"] i { color: #fff !important; }
 }
