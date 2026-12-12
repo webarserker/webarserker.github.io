@@ -11,8 +11,11 @@
 # 以后加词 / 改题 / 调样式，只改 source/quiz/index.html 这一份：
 #   - 博客：提交 main，GitHub Actions 自动部署，无需手动操作。
 #   - 独立应用：在博客仓库根目录执行
-#         bash scripts/publish-quiz-app.sh
+#         bash tools/publish-quiz-app.sh
 #     脚本会自动剥离头部 YAML 并覆盖发布到同一应用。
+#
+# 注意：脚本放在 tools/ 而非 Hexo 的 scripts/ 目录——后者会被 Hexo
+# 当插件自动加载，.sh 会被误当 JS 解析报错。
 #
 # 注意：--file-path 只接受相对当前目录的相对路径，所以发布前先 cd 到
 # 临时产物目录，再用 ./index.html（与 html skill 约定一致）。
