@@ -150,6 +150,7 @@ title: 鑫少刷题靶场
   .word-detail{margin-top:12px;text-align:left}
   .word-detail .lab{font-weight:700;margin-bottom:4px}
   .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
+  .word-detail .note{margin-top:6px;color:#1d4ed8;font-size:13px;line-height:1.6;padding-left:8px;border-left:3px solid #bfdbfe}
   .all-row .mem,.wrow .mem{flex-basis:100%;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
 
   .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
@@ -257,13 +258,14 @@ title: 鑫少刷题靶场
 
   <section id="cardView" style="display:none">
     <section class="controls">
-      <h3>① 选择背词范围（与刷题共用同一套勾选）</h3>
+      <h3>① 选择背词范围（背词独立出题，进度自动保存，与刷题互不影响）</h3>
       <div class="chips" id="wordChips"></div>
       <div class="word-modes" id="wordModes">
         <button type="button" class="word-mode on" data-wm="choiceZh">🇬🇧 英 → 汉</button>
         <button type="button" class="word-mode" data-wm="choiceEn">🇨🇳 汉 → 英</button>
         <button type="button" class="word-mode" data-wm="dict">✍️ 默写</button>
         <button type="button" class="word-mode" data-wm="flash">🃏 翻面卡</button>
+        <button type="button" class="linkbtn" id="wResetBtn" style="margin-left:auto">↺ 清空本轮进度</button>
       </div>
     </section>
 
@@ -677,7 +679,71 @@ const MEM = {
   227:"head 看文件前几行；对应 tail 看末尾。",
   228:"tail 看文件末尾；tail -f 实时追踪日志。"
 };
+/* 📌 用法 / 语境 / 易混对照（补充说明，非助记） */
+const NOTE = {
+  2:"database 存数据的仓库；DBMS 是管理它的软件系统。",
+  9:"password 登录口令；account 是账号，二者配对使用。",
+  12:"service 是抽象的“服务”；server 是提供服务的机器，切勿混淆。",
+  13:"server 服务器；service 抽象服务，见上一条对照。",
+  25:"null 表示“未知/空值”，既不是 0，也不是空字符串 ''。",
+  29:"create 建库建表（CREATE TABLE）；insert 是往已有表里插行，分工不同。",
+  30:"insert 向已有表插入一行：INSERT INTO 表(列) VALUES(值)。",
+  31:"field 字段＝列 column；一行 row 对应一条记录。",
+  43:"query 查询，主体是 SELECT；也可作动词：query the database。",
+  44:"drop 破坏性删除表/库（DROP TABLE），不可回滚；delete 删行、truncate 清空。",
+  45:"alter 修改表结构（ALTER TABLE）；modify 在列上改类型。",
+  50:"default 列默认值 DEFAULT；不填时自动取该值。",
+  54:"TINYINT 极小整数；整型阶梯 tinyint → int → bigint。",
+  55:"DECIMAL(M,D) 定点小数，存金额用它可避免浮点误差。",
+  62:"AUTO_INCREMENT 自增主键；插入不填也会自动 +1。",
+  64:"column 列；row 是行。表中列＝字段，行＝记录。",
+  66:"key 键；primary key 主键唯一标识一行。",
+  75:"unique 唯一约束，该列不许重复；主键还额外要求非空。",
+  79:"foreign key 外键：本表列引用另一表主键，保证参照完整性。",
+  85:"SELECT DISTINCT 去重，返回不重复的行。",
+  96:"LIMIT n 限制返回条数；分页写法 LIMIT offset, n。",
+  98:"INNER JOIN 内连接，只保留两表都匹配的行；另有 LEFT/RIGHT JOIN。",
+  100:"UNION 合并结果集并去重；UNION ALL 不去重、速度更快。",
+  103:"subquery 子查询：嵌套在另一条 SQL 里，先于外层执行。",
+  104:"alias 别名：AS 给表/列起短名；命令行 alias 也指别名。",
+  107:"directory 目录＝文件夹；pwd 查看当前所在目录。",
+  113:"remove 删除文件（rm）；move 是移动，两者不同。",
+  115:"source 源文件/源地址；destination 是目标。",
+  118:"echo 终端回显；也可把字符串/变量写入文件：echo 内容 > 文件。",
+  121:"binary 二进制可执行文件；与源码 source 相对。",
+  134:"static 静态 IP 手动配置；动态地址由 DHCP 自动获取。",
+  135:"gateway 网关，跨网段出口；route 里的默认网关即它。",
+  139:"authenticated 已认证；认证(是谁)不等于授权(能做什么)。",
+  141:"policy 策略：防火墙规则决定放行还是拒绝。",
+  143:"exploit 利用漏洞；vulnerable 是“存在漏洞”的状态。",
+  144:"vulnerable 脆弱的/有漏洞的；名词形式 vulnerability。",
+  145:"process 运行中的程序实例；ps、top 用于查看进程。",
+  146:"encrypted 已加密；encrypt 是加密动作，decrypt 是解密。",
+  148:"capture 抓包；Wireshark 中 capture filter 是捕获过滤器。",
+  159:"protocol 协议：TCP/IP、HTTP 都是通信协议。",
+  160:"broadcast 广播，一对多发送；区别于单播 unicast。",
+  163:"spoof 欺骗：ARP/IP 欺骗即伪造来源地址。",
+  172:"redirect 重定向：HTTP 301/302 跳转，或 shell 里 > 输出重定向。",
+  177:"transmission 传输；动词 transmit。",
+  178:"acknowledgement 即 ACK 确认报文；TCP 握手标志位之一。",
+  179:"synchronized 对应 TCP SYN 同步请求；握手流程 SYN→SYN-ACK→ACK。",
+  184:"datagram 数据报：UDP 无连接、不保证送达。",
+  186:"response 服务端响应；对应 request 请求。",
+  187:"Method HTTP 方法：GET / POST / PUT / DELETE。",
+  188:"URI 统一资源标识符；URL 是定位符，URL 属于 URI 的一种。",
+  194:"401 Unauthorized 未登录/未认证；403 Forbidden 是已登录但无权限。",
+  199:"private 私钥；public 公钥，非对称加密中成对使用。",
+  201:"数字签名：私钥签名、公钥验签，防篡改且防抵赖。",
+  203:"certificate 数字证书：由 CA 签发，绑定公钥与身份。",
+  204:"handshake 握手：TLS 先协商密钥，之后才加密通信。",
+  207:"kernel 内核，操作系统核心，负责任务调度与硬件管理。",
+  220:"session 会话：一次连续的登录/访问过程。",
+  223:"recursive 递归；ls -R 递归遍历所有子目录。",
+  224:"force 强制；rm -f 不提示直接删除，务必慎用。",
+  226:"override 覆盖/优先：新配置覆盖默认值。"
+};
 function memOf(wid){ return MEM[wid]||""; }
+function noteOf(wid){ return NOTE[wid]||""; }
 
 const QUESTIONS = [
 /* ==================== 12-07 d17 ==================== */
@@ -1326,7 +1392,7 @@ function refreshStatPill(){
 }
 
 /* ===================== 状态 ===================== */
-let selected = new Set([...Object.keys(NOTES), ...WORDS.map(g=>g.gid)]);
+let selected = new Set(Object.keys(NOTES));   // 刷题范围：日期单元
 let batch = [];
 let answers = {};
 let dictSelf = {};
@@ -1334,9 +1400,11 @@ let mode = "all";
 let curMode = "choice";
 let examMode = false;
 
-/* ---------- 背单词状态 ---------- */
+/* ---------- 背单词状态（独立出题系统，与刷题互不影响） ---------- */
+let wSelected = new Set(WORDS.map(g=>g.gid));  // 背词范围：词单元，独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {};
 let wMode = "choiceZh";
+const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
 const navSel = {all:"all", cmd:"all", table:"all"};
@@ -1391,13 +1459,14 @@ function renderChips(){
   const wbox=$("wordChips"); if(wbox){ wbox.innerHTML="";
     WORDS.forEach(g=>{
       const div=document.createElement("div");
-      div.className="chip"+(selected.has(g.gid)?" on":"");
+      div.className="chip"+(wSelected.has(g.gid)?" on":"");
       div.innerHTML=`<b>${g.title}</b><span>${g.items.length} 词</span>`;
-      div.onclick=()=>toggleSel(g.gid);
+      div.onclick=()=>toggleWordSel(g.gid);
       wbox.appendChild(div);
     });
   }
 }
+function toggleWordSel(key){ wSelected.has(key)?wSelected.delete(key):wSelected.add(key); saveWordProgress(); renderChips(); renderWordGroups(); }
 
 function shuffle(arr){
   const a=arr.slice();
@@ -1588,7 +1657,7 @@ function wordAll(){
   return WORDS.flatMap(g=>g.items.map(it=>({...it,gid:g.gid,gtitle:g.title})));
 }
 function wordPool(){
-  return shuffle(wordAll().filter(w=>selected.has(w.gid)));
+  return shuffle(wordAll().filter(w=>wSelected.has(w.gid)));
 }
 function wRecordKey(w){ return "w_"+w.wid; }
 function wordStatus(wid){
@@ -1612,26 +1681,51 @@ function wordDetail(w){
   const main=parts[0]||w.zh;
   const extra=parts.slice(1).join('、');
   const mem=memOf(w.wid);
+  const note=noteOf(w.wid);
   return `<div class="box why word-detail">
     <span class="lab">${w.en} · ${w.gtitle}</span>
     <div>释义：${main}${extra?`　｜　近义 / 对照：${extra}`:''}</div>
     ${mem?`<div class="mem">💡 助记：${mem}</div>`:''}
+    ${note?`<div class="note">📌 用法：${note}</div>`:''}
   </div>`;
 }
-function startWordTrain(){
-  wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false;
+function wGids(){ return [...wSelected].sort().join(","); }
+function saveWordProgress(){
+  store.set(WORD_PROG_KEY, { gids:wGids(), mode:wMode, pool:wPool.map(w=>w.wid), idx:wIdx, answered:wAnswered });
+}
+function clearWordProgress(){
+  store.set(WORD_PROG_KEY, null);
+  startWordTrain(true);
+}
+function startWordTrain(forceReset){
   bindWordModes();
+  let restored=false;
+  const saved=store.get(WORD_PROG_KEY,null);
+  const byId=new Map(wordAll().map(w=>[w.wid,w]));
+  if(!forceReset && saved && saved.gids===wGids() && Array.isArray(saved.pool) && saved.pool.length){
+    wPool=saved.pool.map(id=>byId.get(id)).filter(Boolean);
+    if(wPool.length){
+      wIdx=Math.min(saved.idx||0, wPool.length-1);
+      wAnswered=saved.answered||{};
+      wMode=saved.mode||wMode;
+      wFlipped=false; restored=true;
+      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
+    }
+  }
+  if(!restored){ wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false; }
   renderWordGroups();
   renderWordCard();
+  saveWordProgress();
 }
 function bindWordModes(){
   document.querySelectorAll("#wordModes .word-mode").forEach(btn=>{
     btn.onclick=()=>{
       wMode=btn.dataset.wm; wIdx=0; wAnswered={}; wFlipped=false;
-      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b===btn));
-      renderWordCard();
+      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
+      renderWordCard(); saveWordProgress();
     };
   });
+  const rb=$("wResetBtn"); if(rb) rb.onclick=()=>{ clearWordProgress(); };
 }
 function renderWordCard(){
   const stage=$("wordStage"), nav=$("wordNav"), prog=$("wordProgress");
@@ -1644,7 +1738,7 @@ function renderWordCard(){
     prog.textContent="全部过完";
     stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 这一轮背完啦！</div></div>`;
     nav.innerHTML=`<button type="button" class="btn btn-primary" id="wAgainBtn">🔁 再来一轮</button>`;
-    $("wAgainBtn").onclick=()=>startWordTrain();
+    $("wAgainBtn").onclick=()=>startWordTrain(true);
     return;
   }
   const w=wPool[wIdx];
@@ -1668,6 +1762,7 @@ function renderWordCard(){
         if(answered) return;
         const k=parseInt(el.dataset.k); wAnswered[w.wid]=k;
         const ok=k===ans; recordAnswer(wRecordKey(w),ok,"word-"+dir);
+        saveWordProgress();
         const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
         fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
         $("wDetail").innerHTML=wordDetail(w);
@@ -1696,7 +1791,7 @@ function renderWordCard(){
         <button type="button" class="btn btn-warn" id="wNoBtn">❌ 还不会</button>
       </div>`;
     $("wRevealBtn").onclick=()=>{ $("wRef").style.display="block"; $("wEval").style.display="flex"; };
-    const evalSelf=(ok)=>{ recordAnswer(wRecordKey(w),ok,"dict"); nextWord(); };
+    const evalSelf=(ok)=>{ wAnswered[w.wid]=ok; recordAnswer(wRecordKey(w),ok,"dict"); nextWord(); };
     $("wOkBtn").onclick=()=>evalSelf(true);
     $("wNoBtn").onclick=()=>evalSelf(false);
   } else {
@@ -1708,15 +1803,15 @@ function renderWordCard(){
     }
     $("wFlashCard").onclick=()=>{ wFlipped=!wFlipped; renderWordCard(); };
     nav.innerHTML=`<button type="button" class="btn btn-warn" id="wNoBtn2">😅 忘了</button><button type="button" class="btn btn-primary" id="wYesBtn2">😎 认识</button>`;
-    $("wYesBtn2").onclick=()=>{ recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
-    $("wNoBtn2").onclick=()=>{ recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
+    $("wYesBtn2").onclick=()=>{ wAnswered[w.wid]=true; recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
+    $("wNoBtn2").onclick=()=>{ wAnswered[w.wid]=false; recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
   }
 }
-function nextWord(){ wIdx++; wFlipped=false; renderWordCard(); }
+function nextWord(){ wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
 
 function renderWordGroups(){
   const box=$("wordGroups"); box.innerHTML="";
-  const groups=WORDS.filter(g=>selected.has(g.gid));
+  const groups=WORDS.filter(g=>wSelected.has(g.gid));
   if(groups.length===0){ box.innerHTML=`<div class="empty">未勾选任何词汇单元。</div>`; return; }
   groups.forEach((g,gi)=>{
     const card=document.createElement("div");
