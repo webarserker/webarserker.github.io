@@ -180,6 +180,10 @@ title: 鑫少刷题靶场
     .flash-card .front{font-size:19px}
     .opt{padding:10px 11px}
   }
+  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.18);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -295,6 +299,7 @@ title: 鑫少刷题靶场
 </div>
 
 <div class="toast" id="toast"></div>
+<button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
 
 <script>
 const NOTES = {
@@ -1942,6 +1947,10 @@ $("examBtn").onclick=()=>{ mode="all"; startBatch(true); };
 $("submitBtn").onclick=submit;
 
 function toast(text){ const t=$("toast"); t.textContent=text; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+const toTopBtn=$("toTop");
+window.addEventListener("scroll",()=>{ toTopBtn.classList.toggle("show", window.scrollY>300); },{passive:true});
+toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 
 renderChips(); refreshStatPill();
 </script>
