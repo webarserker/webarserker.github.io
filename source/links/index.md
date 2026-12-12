@@ -14,9 +14,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">本站 · 上山打靶，下班写码</span>
-      <span class="stage-meta">8 篇</span>
+      <span class="stage-meta">9 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
@@ -32,9 +33,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">CSDN</span>
-      <span class="stage-meta">8 篇</span>
+      <span class="stage-meta">9 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172318505" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172191564" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172120215" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
@@ -67,9 +69,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">8 篇</span>
+      <span class="stage-meta">9 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
@@ -85,9 +88,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">小红书 · 蜗牛学苑打卡</span>
-      <span class="stage-meta">Day 5</span>
+      <span class="stage-meta">Day 6</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">《Day6 新操作：MySQL 增删查练一遍》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">05</span><span class="stage-title">《Day5 新记录：Docker 重装部署》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">04</span><span class="stage-title">《Day4 新踩坑：裸 IP 静默加固》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">03</span><span class="stage-title">《Day3 新坑：HTTPS 上线排三坑》</span></a></li>
@@ -105,6 +109,9 @@ comments: false
 
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
+| 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | 本站 | [阅读](https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/) |
+| 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172318505) |
+| 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23953646/mysql-student-table-dml-dql-practice) |
 | 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 本站 | [阅读](https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/) |
 | 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172191564) |
 | 2026-12-10 | 容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23935309/docker-deploy-woniusales) |
