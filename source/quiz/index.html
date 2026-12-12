@@ -1,0 +1,1705 @@
+---
+layout: false
+title: 蜗牛课堂刷题系统
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蜗牛课堂刷题系统 · v4</title>
+<style>
+  :root{
+    --bg:#eef3fb; --panel:#ffffff; --panel2:#f3f7fd; --line:#e3eaf4;
+    --txt:#1f2a37; --sub:#64748b; --accent:#0ea5e9; --ok:#10b981; --bad:#ef4444;
+    --warn:#f59e0b; --word:#8b5cf6; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:linear-gradient(180deg,#e8f1fb 0%,#f6f8fc 320px,#f6f8fc 100%);color:var(--txt);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+  header h1{font-size:24px;letter-spacing:.5px}
+  header p{color:var(--sub);margin-top:6px;font-size:14px}
+  .badge{display:inline-block;background:rgba(14,165,233,.12);color:var(--accent);border:1px solid rgba(14,165,233,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
+
+  .tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--panel2);color:var(--sub);border-radius:10px;padding:9px 16px;cursor:pointer;font-size:14px}
+  .tab.on{border-color:var(--accent);color:#fff;background:var(--accent)}
+
+  .controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0}
+  .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;cursor:pointer;user-select:none;font-size:13px;transition:.15s}
+  .chip b{display:block;font-size:13px}
+  .chip span{color:var(--sub);font-size:12px}
+  .chip.on{border-color:var(--accent);background:rgba(14,165,233,.12);color:var(--txt)}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  select,button{font-family:inherit;font-size:14px}
+  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .btn{border:none;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-warn{background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.4)}
+  .btn-exam{background:linear-gradient(135deg,#f87171,#c084fc);color:#fff}
+  .stat-pill{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .stat-pill b{color:var(--accent)}
+
+  .meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin:16px 0 10px;gap:10px;flex-wrap:wrap}
+  .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+  .qno{color:var(--accent);font-weight:700;font-size:14px;white-space:nowrap}
+  .tag{color:var(--sub);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}
+  .type-word{color:var(--word);border-color:rgba(192,132,252,.4)}
+  .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--accent)}
+  .opt .k{font-weight:700;color:var(--sub);width:20px;flex:none}
+  .opt.correct{border-color:var(--ok);background:rgba(16,185,129,.1)}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.08)}
+  .opt.disabled{cursor:default}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .linkbtn{background:none;border:none;color:var(--sub);cursor:pointer;font-size:13px;text-decoration:underline;padding:0}
+  .linkbtn:hover{color:var(--accent)}
+  .box{margin-top:12px;border-left:3px solid var(--warn);background:rgba(245,158,11,.08);border-radius:0 10px 10px 0;padding:11px 13px;font-size:13.5px;color:#92400e}
+  .box.why{border-left-color:var(--ok);background:rgba(16,185,129,.08);color:#065f46}
+  .box .lab{font-weight:700;display:block;margin-bottom:4px}
+  .box.why p{margin:6px 0}
+  textarea{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;min-height:70px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .selfeval{display:flex;gap:10px;margin-top:10px}
+
+  .result{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;margin-top:10px}
+  .result .score{font-size:34px;font-weight:800;color:var(--accent)}
+  .result .sub{color:var(--sub);margin:8px 0 18px}
+  .result .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .wrong-list{text-align:left;margin-top:18px}
+  .wrong-list h3{font-size:15px;margin-bottom:10px}
+  .wrong-item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13.5px}
+  .wrong-item b{color:var(--bad)}
+  .history{margin-top:16px;text-align:left}
+  .history h3{font-size:15px;margin-bottom:10px}
+  .history table{font-size:13px}
+
+  .cmp-group,.cmd-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .cmp-group h3,.cmd-group h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{color:var(--sub);font-weight:600;background:var(--panel2)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  td code{background:var(--panel2);color:var(--accent);padding:1px 5px;border-radius:5px;font-size:12.5px}
+
+  /* 词汇翻面卡 */
+  .flash{max-width:560px;margin:24px auto}
+  .flash-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:.2s}
+  .flash-card .front{font-size:22px;font-weight:700;color:var(--word)}
+  .flash-card .back{font-size:17px;color:var(--txt)}
+  .flash-card .hint{color:var(--sub);font-size:13px;margin-top:10px}
+  .flash-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
+  .flash-mode.on{border-color:var(--accent);color:var(--accent);background:rgba(14,165,233,.12)}
+  .btn,.chip,.opt,.linkbtn,.flash-mode{cursor:pointer}
+  .flash-progress{color:var(--sub);font-size:13px;text-align:center;margin-bottom:12px}
+
+  /* ===== 背单词 ===== */
+  .word-modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .word-mode{border:1px solid var(--line);background:var(--panel2);color:var(--sub);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .word-mode.on{border-color:var(--word);color:#fff;background:var(--word)}
+  .word-stage{max-width:620px;margin:8px auto}
+  .word-question{font-size:23px;font-weight:700;text-align:center;margin:18px 0;color:var(--txt);word-break:break-word}
+  .word-question .en{color:var(--word)}
+  .word-sub{text-align:center;color:var(--sub);font-size:13px;margin-bottom:14px}
+  .word-input{width:100%;max-width:420px;margin:0 auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--txt);text-align:center}
+  .word-input:focus{outline:none;border-color:var(--accent)}
+  .word-feedback{text-align:center;margin-top:12px;font-size:14px;font-weight:600;min-height:20px}
+  .word-feedback.ok{color:var(--ok)} .word-feedback.bad{color:var(--bad)}
+  .word-nav{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .group-list{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+  .group-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+  .group-head b{font-size:14.5px}
+  .group-head .cnt{color:var(--sub);font-size:12px}
+  .group-body{padding:0 16px 12px;display:none}
+  .group-card.open .group-body{display:block}
+  .wrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px;flex-wrap:wrap}
+  .wrow .en{font-weight:600;color:var(--txt)}
+  .wrow .zh{color:var(--sub);text-align:right}
+  .wrow .st{font-size:11px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+  .st-mastered{color:var(--ok);background:rgba(16,185,129,.12)}
+  .st-learning{color:var(--warn);background:rgba(245,158,11,.12)}
+  /* ===== 总词表 ===== */
+  .search-box{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;margin-bottom:16px}
+  .all-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .all-group h3{padding:14px 16px;font-size:14.5px;color:var(--accent)}
+  .all-group .all-row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px dashed var(--line);font-size:13.5px;flex-wrap:wrap}
+  .all-row .en{font-weight:600}
+  .all-row .zh{color:var(--sub);text-align:right}
+  .sec-title{font-size:13px;color:var(--sub);font-weight:600;margin:16px 0 8px}
+
+  /* ===== 标签云 ===== */
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+  .cloud-tag{border:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;color:#fff;transition:.15s;opacity:.9;display:inline-flex;align-items:center;gap:6px}
+  .cloud-tag:hover{opacity:1;transform:translateY(-1px)}
+  .cloud-tag.on{outline:2px solid var(--txt);opacity:1}
+  .cloud-tag.all{background:var(--panel2);color:var(--txt);border:1px solid var(--line);opacity:1}
+  .cloud-tag.all.on{border-color:var(--accent);color:var(--accent);background:rgba(14,165,233,.1)}
+  .word-detail{margin-top:12px;text-align:left}
+  .word-detail .lab{font-weight:700;margin-bottom:4px}
+
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1}
+  .empty{color:var(--sub);text-align:center;padding:40px 0}
+  .note-tip{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7}
+  .exam-banner{background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(139,92,246,.1));border:1px solid rgba(139,92,246,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:#6d28d9;margin-bottom:14px}
+  .file-hidden{display:none}
+
+  /* ===== 移动端适配 ===== */
+  .cmd-group,.cmp-group{overflow-x:auto}
+  td:first-child{white-space:normal}
+  td code{white-space:normal;word-break:break-word}
+  @media (max-width:600px){
+    .wrap{padding:0 12px}
+    header{padding:20px 0 14px}
+    header h1{font-size:19px}
+    header p{font-size:13px}
+    .card,.controls,.cmp-group,.cmd-group{padding:14px}
+    th,td{padding:7px 8px;font-size:12.5px}
+    .tab{padding:8px 12px;font-size:13px}
+    .chip{padding:9px 10px;font-size:12px}
+    .qtext{font-size:15px}
+    .result .score{font-size:28px}
+    .flash-card{padding:22px 16px;min-height:220px}
+    .flash-card .front{font-size:19px}
+    .opt{padding:10px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>蜗牛课堂刷题系统 <span class="badge">v5 · 刷题 + 背词 + 命令表</span></h1>
+    <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词共用同一套范围选择；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
+    <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab on" id="tabQuiz">📝 刷题</button>
+    <button type="button" class="tab" id="tabCard">📖 背单词</button>
+    <button type="button" class="tab" id="tabAll">📚 总词表</button>
+    <button type="button" class="tab" id="tabCmd">⌨️ 命令速查</button>
+    <button type="button" class="tab" id="tabTable">⚖️ 易混对比</button>
+  </div>
+
+  <section id="quizView">
+    <section class="controls">
+      <h3>① 选择刷题范围（可多选）</h3>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <label style="font-size:13px;color:var(--sub)">题型</label>
+        <select id="typeSelect">
+          <option value="all">全部（技术 + 词汇）</option>
+          <option value="tech">只刷技术题</option>
+          <option value="word">只刷词汇眼熟题</option>
+        </select>
+        <label style="font-size:13px;color:var(--sub)">模式</label>
+        <select id="modeSelect">
+          <option value="choice">选择题</option>
+          <option value="dictation">默写题（遮住答案自己写）</option>
+        </select>
+        <label style="font-size:13px;color:var(--sub)">每批题量</label>
+        <select id="batchSize">
+          <option value="5">5 题（晨考）</option>
+          <option value="10" selected>10 题</option>
+          <option value="20">20 题（一批）</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="startBtn">开始出题</button>
+        <button type="button" class="btn btn-ghost" id="reshuffleBtn" style="display:none">换一批新题</button>
+        <button type="button" class="btn btn-warn" id="wrongOnlyBtn" style="display:none">只刷未掌握</button>
+        <button type="button" class="btn btn-exam" id="examBtn">🎯 综合大考（全范围 20 题）</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <span class="stat-pill">累计作答 <b id="statAnswered">0</b></span>
+        <span class="stat-pill">已掌握 <b id="statCorrect">0</b></span>
+        <span class="stat-pill">未掌握 <b id="statWrong">0</b></span>
+        <button type="button" class="linkbtn" id="exportBtn">⬇️ 导出答题记录 JSON</button>
+        <button type="button" class="linkbtn" id="importBtn">⬆️ 导入记录 JSON</button>
+        <input type="file" id="fileInput" class="file-hidden" accept="application/json">
+      </div>
+      <p class="note-tip">轨迹说明：每题会记录第 1、2、3… 次作答的时间与对错，连续答对 2 次才算「掌握」毕业；答错越多、越久没复习的题，下次越优先出。刷完一批后点「导出答题记录 JSON」，把文件发给我，我据此分析你的薄弱点并生成下一批新题。</p>
+    </section>
+
+    <section id="quizArea" style="display:none">
+      <div class="exam-banner" id="examBanner" style="display:none">🎯 大考进行中：中途不显示对错，答完全部题目后统一交卷评分。</div>
+      <div class="meta">
+        <span id="metaText">第 0 / 0 题</span>
+        <span id="metaScore">答对 0 · 答错 0</span>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div id="cards" style="margin-top:16px"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="submitBtn">交卷查看结果</button>
+        <button type="button" class="btn btn-ghost" id="againBtn" style="display:none">重新生成一批</button>
+      </div>
+    </section>
+
+    <section id="resultArea" class="result" style="display:none"></section>
+    <div class="empty" id="emptyTip">勾选上方日期后点「开始出题」即可。</div>
+  </section>
+
+  <section id="cardView" style="display:none">
+    <section class="controls">
+      <h3>① 选择背词范围（与刷题共用同一套勾选）</h3>
+      <div class="chips" id="wordChips"></div>
+      <div class="word-modes" id="wordModes">
+        <button type="button" class="word-mode on" data-wm="choiceZh">🇬🇧 英 → 汉</button>
+        <button type="button" class="word-mode" data-wm="choiceEn">🇨🇳 汉 → 英</button>
+        <button type="button" class="word-mode" data-wm="dict">✍️ 默写</button>
+        <button type="button" class="word-mode" data-wm="flash">🃏 翻面卡</button>
+      </div>
+    </section>
+
+    <section class="word-stage">
+      <div class="flash-progress" id="wordProgress"></div>
+      <div id="wordStage"></div>
+      <div class="word-nav" id="wordNav"></div>
+    </section>
+
+    <div class="sec-title">📂 所选单元 · 点标题展开当天新词</div>
+    <div class="group-list" id="wordGroups"></div>
+  </section>
+
+  <section id="allView" style="display:none">
+    <input class="search-box" id="wordSearch" placeholder="搜索英文 / 中文，浏览全部词汇…">
+    <div id="allWords"></div>
+  </section>
+
+  <section id="cmdView" style="display:none"></section>
+  <section id="tableView" style="display:none"></section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const NOTES = {
+  d17:{date:"2026-12-07", title:"Linux 下载安装 + 进程 + 网络命令"},
+  d18:{date:"2026-12-08", title:"Linux 防火墙 iptables / firewalld"},
+  d19:{date:"2026-12-09", title:"Linux Shell 脚本编程"},
+  d20:{date:"2026-12-10", title:"Docker + 定时任务"},
+  d21:{date:"2026-12-11", title:"MySQL 基础"}
+};
+
+const WORDS = [
+  {gid:"w0",title:"数据库与系统基础",items:[
+    {wid:0,en:"data",zh:"数据",zhMain:"数据"},
+    {wid:1,en:"date",zh:"日期",zhMain:"日期"},
+    {wid:2,en:"database",zh:"数据库",zhMain:"数据库"},
+    {wid:3,en:"DBMS - DataBase Management System",zh:"数据库管理系统",zhMain:"数据库管理系统"},
+    {wid:4,en:"Administrator",zh:"管理员",zhMain:"管理员"},
+    {wid:5,en:"OS - Operating System",zh:"操作系统",zhMain:"操作系统"},
+    {wid:6,en:"Entity",zh:"实体",zhMain:"实体"},
+    {wid:7,en:"Relationship",zh:"关系/联系",zhMain:"关系"},
+    {wid:8,en:"temporary",zh:"临时的",zhMain:"临时的"},
+    {wid:9,en:"password",zh:"密码",zhMain:"密码"},
+    {wid:10,en:"account",zh:"账号",zhMain:"账号"},
+    {wid:11,en:"generate",zh:"生成",zhMain:"生成"},
+    {wid:12,en:"service",zh:"服务",zhMain:"服务"},
+    {wid:13,en:"server",zh:"服务器",zhMain:"服务器"},
+    {wid:14,en:"Warning",zh:"警告",zhMain:"警告"},
+    {wid:15,en:"command line",zh:"命令行",zhMain:"命令行"},
+    {wid:16,en:"interface",zh:"界面",zhMain:"界面"},
+    {wid:17,en:"secure",zh:"安全 /security",zhMain:"安全"},
+    {wid:18,en:"insecure",zh:"不安全",zhMain:"不安全"},
+    {wid:19,en:"row",zh:"行",zhMain:"行"},
+    {wid:20,en:"set",zh:"集合",zhMain:"集合"},
+    {wid:21,en:"character set",zh:"字符集",zhMain:"字符集"},
+    {wid:22,en:"affected",zh:"受影响的",zhMain:"受影响的"},
+    {wid:23,en:"error",zh:"错误",zhMain:"错误"},
+    {wid:24,en:"selected",zh:"被选择",zhMain:"被选择"},
+    {wid:25,en:"null",zh:"空值, 空位",zhMain:"空值, 空位"},
+    {wid:26,en:"Unknown",zh:"未知的",zhMain:"未知的"},
+    {wid:27,en:"changed",zh:"改变了",zhMain:"改变了"},
+    {wid:28,en:"empty",zh:"空的",zhMain:"空的"},
+    {wid:29,en:"create",zh:"创建",zhMain:"创建"},
+    {wid:30,en:"insert",zh:"插入",zhMain:"插入"},
+    {wid:31,en:"Field",zh:"字段",zhMain:"字段"},
+    {wid:32,en:"value",zh:"值",zhMain:"值"},
+  ]},
+  {gid:"w1",title:"SQL 语言与操作",items:[
+    {wid:33,en:"near",zh:"附近",zhMain:"附近"},
+    {wid:34,en:"syntax",zh:"语法",zhMain:"语法"},
+    {wid:35,en:"localhost",zh:"本地主机 = 127.0.0.1",zhMain:"本地主机 = 127.0.0.1"},
+    {wid:36,en:"host",zh:"主机",zhMain:"主机"},
+    {wid:37,en:"connect",zh:"连接",zhMain:"连接"},
+    {wid:38,en:"access",zh:"访问",zhMain:"访问"},
+    {wid:39,en:"deny - denied",zh:"被拒绝",zhMain:"被拒绝"},
+    {wid:40,en:"already",zh:"已经",zhMain:"已经"},
+    {wid:41,en:"exists",zh:"存在",zhMain:"存在"},
+    {wid:42,en:"Structured Query Language",zh:"结构化查询语言",zhMain:"结构化查询语言"},
+    {wid:43,en:"query",zh:"查询",zhMain:"查询"},
+    {wid:44,en:"drop",zh:"丢弃",zhMain:"丢弃"},
+    {wid:45,en:"alter",zh:"改变 / change 改变",zhMain:"改变"},
+    {wid:46,en:"manipulation",zh:"操纵",zhMain:"操纵"},
+    {wid:47,en:"operation",zh:"操作",zhMain:"操作"},
+    {wid:48,en:"select",zh:"选择",zhMain:"选择"},
+    {wid:49,en:"control",zh:"控制",zhMain:"控制"},
+    {wid:50,en:"default",zh:"默认/缺省",zhMain:"默认"},
+    {wid:51,en:"character",zh:"字符",zhMain:"字符"},
+    {wid:52,en:"login",zh:"登录",zhMain:"登录"},
+    {wid:53,en:"information",zh:"信息",zhMain:"信息"},
+    {wid:54,en:"tiny",zh:"微小",zhMain:"微小"},
+    {wid:55,en:"decimal",zh:"小数的;十进制的",zhMain:"小数的;十进制的"},
+    {wid:56,en:"variable",zh:"可变的",zhMain:"可变的"},
+    {wid:57,en:"modify",zh:"修改",zhMain:"修改"},
+    {wid:58,en:"status",zh:"状态",zhMain:"状态"},
+  ]},
+  {gid:"w2",title:"表结构与约束",items:[
+    {wid:59,en:"path",zh:"路径",zhMain:"路径"},
+    {wid:60,en:"result",zh:"结果",zhMain:"结果"},
+    {wid:61,en:"auto",zh:"自动",zhMain:"自动"},
+    {wid:62,en:"increment",zh:"增长",zhMain:"增长"},
+    {wid:63,en:"incorrect",zh:"不正确",zhMain:"不正确"},
+    {wid:64,en:"column",zh:"列",zhMain:"列"},
+    {wid:65,en:"row",zh:"行",zhMain:"行"},
+    {wid:66,en:"key",zh:"键,钥匙",zhMain:"键,钥匙"},
+    {wid:67,en:"duplicate",zh:"重复",zhMain:"重复"},
+    {wid:68,en:"entry",zh:"条目",zhMain:"条目"},
+    {wid:69,en:"count",zh:"计数",zhMain:"计数"},
+    {wid:70,en:"match",zh:"匹配",zhMain:"匹配"},
+    {wid:71,en:"value",zh:"值",zhMain:"值"},
+    {wid:72,en:"primary",zh:"主要的",zhMain:"主要的"},
+    {wid:73,en:"set",zh:"设置",zhMain:"设置"},
+    {wid:74,en:"constraint",zh:"约束",zhMain:"约束"},
+    {wid:75,en:"unique",zh:"独特的;唯一的",zhMain:"独特的;唯一的"},
+    {wid:76,en:"check",zh:"检查",zhMain:"检查"},
+    {wid:77,en:"violated",zh:"违反",zhMain:"违反"},
+    {wid:78,en:"address",zh:"地址",zhMain:"地址"},
+    {wid:79,en:"Foreign key",zh:"外键",zhMain:"外键"},
+    {wid:80,en:"reference",zh:"引用 /参照",zhMain:"引用"},
+    {wid:81,en:"Fail",zh:"失败",zhMain:"失败"},
+    {wid:82,en:"child",zh:"子/parent 父",zhMain:"子"},
+    {wid:83,en:"restrict",zh:"限制",zhMain:"限制"},
+  ]},
+  {gid:"w3",title:"查询子句",items:[
+    {wid:84,en:"clause",zh:"子句",zhMain:"子句"},
+    {wid:85,en:"distinct",zh:"不同的;明显的",zhMain:"不同的;明显的"},
+    {wid:86,en:"trim",zh:"修剪，修整",zhMain:"修剪，修整"},
+    {wid:87,en:"replace",zh:"替换",zhMain:"替换"},
+    {wid:88,en:"interval",zh:"间隔;(时间上的)",zhMain:"间隔;(时间上的)"},
+    {wid:89,en:"current",zh:"当前的",zhMain:"当前的"},
+    {wid:90,en:"group",zh:"组",zhMain:"组"},
+    {wid:91,en:"aggregated",zh:"聚合的",zhMain:"聚合的"},
+    {wid:92,en:"without",zh:"无,没有",zhMain:"无,没有"},
+    {wid:93,en:"list",zh:"列表",zhMain:"列表"},
+    {wid:94,en:"contains",zh:"包含",zhMain:"包含"},
+    {wid:95,en:"Invalid",zh:"无效的",zhMain:"无效的"},
+  ]},
+  {gid:"w4",title:"连接·排序·子查询",items:[
+    {wid:96,en:"limit",zh:"限制,极限",zhMain:"限制,极限"},
+    {wid:97,en:"ambiguous",zh:"模棱两可的;不明确的",zhMain:"模棱两可的;不明确的"},
+    {wid:98,en:"inner",zh:"内部 /outer 外部",zhMain:"内部"},
+    {wid:99,en:"join",zh:"加入,连接",zhMain:"加入,连接"},
+    {wid:100,en:"union",zh:"联合",zhMain:"联合"},
+    {wid:101,en:"statement",zh:"语句",zhMain:"语句"},
+    {wid:102,en:"case",zh:"情形,情况",zhMain:"情形,情况"},
+    {wid:103,en:"subquery",zh:"子查询",zhMain:"子查询"},
+    {wid:104,en:"alias",zh:"别名",zhMain:"别名"},
+  ]},
+  {gid:"w5",title:"虚拟机与目录",items:[
+    {wid:105,en:"VM - Virtual Machine",zh:"虚拟机",zhMain:"虚拟机"},
+    {wid:106,en:"Administrator",zh:"管理员",zhMain:"管理员"},
+    {wid:107,en:"directory",zh:"目录",zhMain:"目录"},
+    {wid:108,en:"path",zh:"路径",zhMain:"路径"},
+    {wid:109,en:"change",zh:"改变",zhMain:"改变"},
+    {wid:110,en:"attribute",zh:"属性",zhMain:"属性"},
+    {wid:111,en:"order",zh:"顺序",zhMain:"顺序"},
+    {wid:112,en:"pause",zh:"暂停",zhMain:"暂停"},
+    {wid:113,en:"remove",zh:"移除",zhMain:"移除"},
+    {wid:114,en:"move",zh:"移动",zhMain:"移动"},
+    {wid:115,en:"source",zh:"源",zhMain:"源"},
+    {wid:116,en:"destination",zh:"目的地",zhMain:"目的地"},
+    {wid:117,en:"empty",zh:"空",zhMain:"空"},
+  ]},
+  {gid:"w6",title:"Linux 网络与安全命令",items:[
+    {wid:118,en:"echo",zh:"回显,回音",zhMain:"回显,回音"},
+    {wid:119,en:"erase",zh:"擦除",zhMain:"擦除"},
+    {wid:120,en:"ignore",zh:"忽略",zhMain:"忽略"},
+    {wid:121,en:"binary",zh:"二进制",zhMain:"二进制"},
+    {wid:122,en:"release",zh:"释放,发行",zhMain:"释放,发行"},
+    {wid:123,en:"renew",zh:"重新获取",zhMain:"重新获取"},
+    {wid:124,en:"timeout",zh:"超时",zhMain:"超时"},
+    {wid:125,en:"Address",zh:"地址",zhMain:"地址"},
+    {wid:126,en:"route",zh:"路由/router 路由器",zhMain:"路由"},
+    {wid:127,en:"trace",zh:"跟踪",zhMain:"跟踪"},
+    {wid:128,en:"status",zh:"状态",zhMain:"状态"},
+    {wid:129,en:"network",zh:"网络",zhMain:"网络"},
+    {wid:130,en:"LISTENING",zh:"监听",zhMain:"监听"},
+    {wid:131,en:"ESTABLISHED",zh:"已建立的",zhMain:"已建立的"},
+    {wid:132,en:"netsh -> net shell",zh:"网络命令解释器",zhMain:"网络命令解释器"},
+    {wid:133,en:"interface",zh:"界面,接口",zhMain:"界面,接口"},
+    {wid:134,en:"static",zh:"静态",zhMain:"静态"},
+    {wid:135,en:"gateway",zh:"网关",zhMain:"网关"},
+    {wid:136,en:"active",zh:"活动",zhMain:"活动"},
+    {wid:137,en:"group",zh:"组",zhMain:"组"},
+    {wid:138,en:"local",zh:"本地",zhMain:"本地"},
+    {wid:139,en:"authenticated",zh:"已验证",zhMain:"已验证"},
+    {wid:140,en:"mask",zh:"面罩",zhMain:"面罩"},
+    {wid:141,en:"policy",zh:"政策,方针",zhMain:"政策,方针"},
+    {wid:142,en:"security",zh:"安全",zhMain:"安全"},
+    {wid:143,en:"exploit",zh:"漏洞利用",zhMain:"漏洞利用"},
+    {wid:144,en:"vulnerable",zh:"脆弱的,漏洞",zhMain:"脆弱的,漏洞"},
+    {wid:145,en:"process",zh:"进程",zhMain:"进程"},
+    {wid:146,en:"encrypted",zh:"加密了",zhMain:"加密了"},
+  ]},
+  {gid:"w7",title:"抓包与网络协议",items:[
+    {wid:147,en:"shark",zh:"鲨鱼",zhMain:"鲨鱼"},
+    {wid:148,en:"capture",zh:"抓,捕获",zhMain:"抓,捕获"},
+    {wid:149,en:"invalid",zh:"无效的",zhMain:"无效的"},
+    {wid:150,en:"filter",zh:"过滤器",zhMain:"过滤器"},
+    {wid:151,en:"source",zh:"源 - src",zhMain:"源 - src"},
+    {wid:152,en:"destination",zh:"目的 - dst",zhMain:"目的 - dst"},
+    {wid:153,en:"range",zh:"范围",zhMain:"范围"},
+    {wid:154,en:"display",zh:"显示",zhMain:"显示"},
+    {wid:155,en:"equals",zh:"等于",zhMain:"等于"},
+    {wid:156,en:"Ethernet",zh:"以太网",zhMain:"以太网"},
+    {wid:157,en:"Address",zh:"地址",zhMain:"地址"},
+    {wid:158,en:"Resolution",zh:"解析",zhMain:"解析"},
+    {wid:159,en:"protocol",zh:"协议",zhMain:"协议"},
+    {wid:160,en:"broadcast",zh:"广播",zhMain:"广播"},
+    {wid:161,en:"request",zh:"请求",zhMain:"请求"},
+    {wid:162,en:"reply",zh:"应答",zhMain:"应答"},
+    {wid:163,en:"spoof",zh:"欺骗",zhMain:"欺骗"},
+    {wid:164,en:"sender",zh:"发送者",zhMain:"发送者"},
+    {wid:165,en:"Target",zh:"目标",zhMain:"目标"},
+  ]},
+  {gid:"w8",title:"路由与转发",items:[
+    {wid:166,en:"forward",zh:"跳转,向前",zhMain:"跳转,向前"},
+    {wid:167,en:"install",zh:"安装",zhMain:"安装"},
+    {wid:168,en:"neighbors",zh:"邻居",zhMain:"邻居"},
+    {wid:169,en:"fragment",zh:"碎片",zhMain:"碎片"},
+    {wid:170,en:"correct",zh:"正确的/incorrect 不正确",zhMain:"正确的"},
+    {wid:171,en:"unreachable",zh:"不可到达",zhMain:"不可到达"},
+    {wid:172,en:"redirect",zh:"重定向",zhMain:"重定向"},
+    {wid:173,en:"transit",zh:"传输",zhMain:"传输"},
+    {wid:174,en:"flood",zh:"洪水",zhMain:"洪水"},
+    {wid:175,en:"Denied",zh:"拒绝 deny",zhMain:"拒绝 deny"},
+    {wid:176,en:"simulation",zh:"模拟,仿真",zhMain:"模拟,仿真"},
+  ]},
+  {gid:"w9",title:"传输层",items:[
+    {wid:177,en:"Transmission /transfer",zh:"传输",zhMain:"传输"},
+    {wid:178,en:"acknowledgement",zh:"确认",zhMain:"确认"},
+    {wid:179,en:"synchronized",zh:"同步请求",zhMain:"同步请求"},
+    {wid:180,en:"urgent",zh:"紧急的",zhMain:"紧急的"},
+    {wid:181,en:"Finish",zh:"完成",zhMain:"完成"},
+    {wid:182,en:"payload",zh:"载荷 - 传输的数据",zhMain:"载荷 - 传输的数据"},
+    {wid:183,en:"random",zh:"随机",zhMain:"随机"},
+    {wid:184,en:"datagram",zh:"数据报;数据包;数据报文",zhMain:"数据报;数据包;数据报文"},
+    {wid:185,en:"payload",zh:"载荷",zhMain:"载荷"},
+    {wid:186,en:"response",zh:"响应/reply 回复",zhMain:"响应"},
+  ]},
+  {gid:"w10",title:"HTTP 请求与加密",items:[
+    {wid:187,en:"Method",zh:"方式,方法",zhMain:"方式,方法"},
+    {wid:188,en:"URI - Uniform Resource Identifier",zh:"统一资源标识符",zhMain:"统一资源标识符"},
+    {wid:189,en:"URL - Uniform Resource Locator",zh:"统一资源定位符",zhMain:"统一资源定位符"},
+    {wid:190,en:"Version",zh:"版本",zhMain:"版本"},
+    {wid:191,en:"Insecure",zh:"不安全",zhMain:"不安全"},
+    {wid:192,en:"User-Agent",zh:"用户代理",zhMain:"用户代理"},
+    {wid:193,en:"phrase",zh:"短语",zhMain:"短语"},
+    {wid:194,en:"Unauthorized",zh:"未授权",zhMain:"未授权"},
+    {wid:195,en:"Forbidden",zh:"禁止",zhMain:"禁止"},
+    {wid:196,en:"Internal",zh:"内部的 / external 外部的",zhMain:"内部的"},
+    {wid:197,en:"encrypt",zh:"加密",zhMain:"加密"},
+    {wid:198,en:"decrypt",zh:"解密",zhMain:"解密"},
+    {wid:199,en:"private",zh:"私有的/私人的",zhMain:"私有的"},
+    {wid:200,en:"public",zh:"公共的",zhMain:"公共的"},
+    {wid:201,en:"Digital Signature",zh:"数字签名",zhMain:"数字签名"},
+    {wid:202,en:"cipher",zh:"密码",zhMain:"密码"},
+    {wid:203,en:"certificate",zh:"证书",zhMain:"证书"},
+    {wid:204,en:"Handshake",zh:"握手",zhMain:"握手"},
+    {wid:205,en:"Authority",zh:"授权",zhMain:"授权"},
+    {wid:206,en:"aliases",zh:"别名",zhMain:"别名"},
+  ]},
+  {gid:"w11",title:"Linux 系统基础",items:[
+    {wid:207,en:"kernel",zh:"内核",zhMain:"内核"},
+    {wid:208,en:"release",zh:"发行",zhMain:"发行"},
+    {wid:209,en:"command",zh:"命令",zhMain:"命令"},
+    {wid:210,en:"usage",zh:"用法",zhMain:"用法"},
+    {wid:211,en:"clear",zh:"清除",zhMain:"清除"},
+    {wid:212,en:"change",zh:"改变",zhMain:"改变"},
+    {wid:213,en:"directory",zh:"目录",zhMain:"目录"},
+    {wid:214,en:"echo",zh:"回响,回音",zhMain:"回响,回音"},
+    {wid:215,en:"content",zh:"内容",zhMain:"内容"},
+    {wid:216,en:"link",zh:"链接",zhMain:"链接"},
+    {wid:217,en:"binary",zh:"二进制",zhMain:"二进制"},
+    {wid:218,en:"device",zh:"设备",zhMain:"设备"},
+    {wid:219,en:"temporary",zh:"临时的",zhMain:"临时的"},
+    {wid:220,en:"session",zh:"会话",zhMain:"会话"},
+    {wid:221,en:"parents",zh:"父级",zhMain:"父级"},
+    {wid:222,en:"ancestors",zh:"祖先",zhMain:"祖先"},
+    {wid:223,en:"recursive",zh:"递归",zhMain:"递归"},
+    {wid:224,en:"force",zh:"强制",zhMain:"强制"},
+    {wid:225,en:"exists",zh:"存在",zhMain:"存在"},
+    {wid:226,en:"override",zh:"覆盖",zhMain:"覆盖"},
+    {wid:227,en:"head",zh:"头",zhMain:"头"},
+    {wid:228,en:"tail",zh:"尾",zhMain:"尾"},
+  ]},
+];
+
+const QUESTIONS = [
+/* ==================== 12-07 d17 ==================== */
+{date:"d17", type:"tech", q:"以下哪种软件安装方式能够自动解决软件依赖问题？",
+ opts:["yum 在线安装","rpm 离线安装","源码安装","绿色解压版"], ans:0,
+ hint:"yum 像手机应用市场，装 A 的时候会自动把它依赖的 B、C 一起装上。",
+ why:[
+  "yum 是在线软件管家，安装时自动检索并补齐依赖包，这是它相对离线安装最大的优势。",
+  "rpm 离线包只装自己这一个包，缺什么依赖要手动一个个补；源码安装要手动配置、编译；绿色解压版解压后配环境变量即可，都不会自动解依赖。"
+ ]},
+{date:"d17", type:"tech", q:"命令 rpm -qa 的作用是？",
+ opts:["查看指定包的详细信息","列出当前系统中所有以 rpm 方式安装的软件列表","查看软件的文件列表","查看指定文件属于哪个包"], ans:1,
+ hint:"-q 是 query（查询），-a 是 all（全部），两个字母拆开记。",
+ why:[
+  "rpm -qa = query all，列出系统里所有通过 rpm 安装的软件包清单，常配合 grep 过滤，如 rpm -qa | grep mariadb。",
+  "对照记忆：-qi 看包信息(info)，-ql 看包安装了哪些文件(list)，-qf 反查某个文件属于哪个包(file)。"
+ ]},
+{date:"d17", type:"tech", q:"使用 net-tools 工具包，查看占用 80 端口的进程信息，正确命令是？",
+ opts:["ss -antp | grep \":80\"","netstat -anpt | grep \":80\"","ifconfig | grep 80","ps -ef | grep 80"], ans:1,
+ hint:"net-tools 套装对应的老牌命令是 netstat；ss 属于另一套新工具。",
+ why:[
+  "netstat -anpt 属于 net-tools：-a 所有连接、-n 数字显示端口、-p 显示进程、-t 只看 TCP，再 grep 端口号。",
+  "ss -anp 是 iproute2 套装的替代命令；ifconfig 只看网卡 IP，ps 只看进程列表，都不能直接按端口找进程。"
+ ]},
+{date:"d17", type:"tech", q:"强制终止进程号为 5678 的进程，正确命令是？",
+ opts:["kill 5678","kill -9 5678","stop 5678","pgrep 5678"], ans:1,
+ hint:"-9 是信号 SIGKILL，等于强行拔掉电源，普通 kill 是礼貌通知退出。",
+ why:[
+  "kill -9 PID 发强制终止信号，进程来不及清理就被结束；杀不掉、卡住的进程才用 -9。",
+  "不带 -9 的 kill 默认发 15 号信号(SIGTERM)，让进程自己优雅退出；pgrep 是按名字搜进程，不是杀进程；Linux 没有 stop 这个杀进程命令。"
+ ]},
+{date:"d17", type:"tech", q:"把进程放到后台运行使用的符号是？查看后台挂起进程、恢复进程分别用？",
+ opts:["& ；jobs -l 查看，fg 序号 恢复","* ；ps 查看，kill 恢复","# ；top 查看，bg 恢复","@ ；ls 查看，cd 恢复"], ans:0,
+ hint:"命令结尾加 & 丢后台；jobs 列任务号，fg 把任务调回前台。",
+ why:[
+  "命令 & 把进程放到后台运行；jobs -l 列出后台/挂起的任务及序号；fg 序号 把挂起的进程恢复到前台。",
+  "bg 是让任务在后台继续跑，不是恢复到前台；kill 是杀进程；ps/top 是看系统进程，和后台任务管理不是一套。"
+ ]},
+{date:"d17", type:"tech", q:"Ctrl+Z 与 Ctrl+C 在进程控制上的区别是？",
+ opts:["两者都直接结束进程","Ctrl+Z 挂起（暂停）进程但不结束；Ctrl+C 中止进程，等同于 kill","Ctrl+Z 结束进程；Ctrl+C 挂起进程","两者都只是清空终端"], ans:1,
+ hint:"Z 像「先暂停攥在手里」，C 像「直接取消不要了」。",
+ why:[
+  "Ctrl+Z 把当前进程挂起（暂停），进程还在，可以用 fg 序号 恢复继续跑；Ctrl+C 直接中止进程，效果等同于 kill。",
+  "记忆：挂起用 jobs 能看到，恢复用 fg；被 Ctrl+C 杀掉的进程 jobs 里就找不到了。"
+ ]},
+{date:"d17", type:"tech", q:"源码安装的四个正确步骤顺序是？",
+ opts:["编译 → 解压 → 配置 → 安装","解压 → 运行 ./configure 配置 → make 编译 → make install 安装","解压 → 安装 → 编译 → 配置","配置 → 解压 → 安装 → 编译"], ans:1,
+ hint:"先解开压缩包，再生成 Makefile，再编译成可执行文件，最后装进系统。",
+ why:[
+  "源码安装四步：① 解压 *.tar.gz；② 运行 ./configure 检测环境、生成 Makefile；③ make 按 Makefile 编译源码；④ make install 把程序安装到系统目录。",
+  "顺序不能乱：没有 Makefile 就没法 make，没编译出二进制就没法 install。"
+ ]},
+{date:"d17", type:"tech", q:"在 CentOS 中手动配置静态 IP，需要编辑的网卡配置文件是？",
+ opts:["/etc/hosts","/etc/sysconfig/network-scripts/ifcfg-ens33","/etc/resolv.conf","/etc/profile"], ans:1,
+ hint:"ifcfg = interface config（网卡配置），ens33 是网卡名。",
+ why:[
+  "网卡配置文件在 /etc/sysconfig/network-scripts/ifcfg-网卡名；把 BOOTPROTO 由 dhcp 改成 static，再填 IPADDR、NETMASK、GATEWAY、DNS1/DNS2，最后 systemctl restart network 生效。",
+  "/etc/hosts 是主机名与 IP 静态映射；/etc/resolv.conf 是 DNS 配置；/etc/profile 是系统环境变量，都不是网卡 IP 配置。"
+ ]},
+{date:"d17", type:"tech", q:"SSH 密钥免密登录时，客户端生成公钥与私钥使用的命令是？",
+ opts:["ssh-copy-id","ssh-keygen","ssh -i","scp"], ans:1,
+ hint:"gen = generate（生成），一对钥匙由这个命令造出来。",
+ why:[
+  "ssh-keygen 在客户端生成一对密钥：私钥 id_rsa（自己保管）和公钥 id_rsa.pub（放到服务器）。",
+  "公钥上传到服务器 ~/.ssh/authorized_keys；之后用 ssh -i 私钥 用户@服务器IP 免密登录。ssh-copy-id 是一键上传公钥的辅助命令，不是生成命令；scp 是文件拷贝。"
+ ]},
+{date:"d17", type:"tech", q:"nslookup（域名解析）命令需要安装哪个工具包？",
+ opts:["net-tools","bind-utils","traceroute","tcpdump"], ans:1,
+ hint:"DNS 解析相关工具在 bind-utils 里，bind 是老牌 DNS 软件。",
+ why:[
+  "nslookup 和 dig 都属于 bind-utils，用来查域名解析到哪个 IP。",
+  "对照：ifconfig/netstat 属 net-tools；traceroute 需单独装 traceroute 包；tcpdump 是抓包工具。"
+ ]},
+{date:"d17", type:"word", q:"术语 process 在 Linux 中指的是？",
+ opts:["程序（静态的指令文件）","进程（正在运行中的程序，程序的实体）","线程","进程号 PID"], ans:1,
+ hint:"程序是存盘上的死文件，跑起来才叫进程。",
+ why:[
+  "process = 进程：正在运行的程序，是程序的实体，操作系统以进程为单位分配资源。",
+  "program = 程序（静态文件）；thread = 线程，是进程内部的执行单元，一个进程可含多个线程；PID 是进程编号，不是进程本身。"
+ ]},
+{date:"d17", type:"word", q:"术语 tcpdump 的作用是？",
+ opts:["查看网卡 IP","域名解析","网络流量捕获 / 抓包嗅探","路由追踪"], ans:2,
+ hint:"dump 有「倾倒、抓取」的意思，类似图形化的 Wireshark。",
+ why:[
+  "tcpdump 是命令行抓包嗅探器，可打印经过网卡的数据包，-w 可把包存成 pcap 文件再用 Wireshark 分析。",
+  "ifconfig 看网卡；nslookup 做域名解析；traceroute 做路由跳转追踪。"
+ ]},
+{date:"d17", type:"word", q:"术语 rpm 在 Linux 中表示？",
+ opts:["一种在线自动装依赖的命令","RPM 软件包管理方式 / 离线二进制安装包","源码压缩包","防火墙规则表"], ans:1,
+ hint:"rpm 包类似 Windows 的 exe/msi，离线双击式安装。",
+ why:[
+  "rpm 既是包管理命令，也是 .rpm 离线二进制包格式，类似 Windows 的 .exe/.msi；缺点是依赖要手动解决。",
+  "yum 才是在线自动解依赖的工具，底层也是管理 rpm 包。"
+ ]},
+
+/* ==================== 12-08 d18 ==================== */
+{date:"d18", type:"tech", q:"NetFilter 是位于 Linux 内核态的包过滤框架，与之交互的用户态管理工具主要是？",
+ opts:["firewalld 和 iptables","nginx 和 apache","systemctl 和 service","ssh 和 scp"], ans:0,
+ hint:"框架在内核里干活，用户通过两个防火墙工具跟它说话。",
+ why:[
+  "netfilter 是内核态的包过滤框架；iptables、firewalld 是用户态工具，负责接收用户命令、把规则交给内核框架执行。",
+  "nginx/apache 是 Web 服务器；systemctl/service 是系统服务管理；ssh/scp 是远程登录与拷贝，都不是防火墙规则工具。"
+ ]},
+{date:"d18", type:"tech", q:"iptables 四表的访问先后顺序是？",
+ opts:["filter → nat → mangle → raw","raw → mangle → nat → filter","nat → raw → filter → mangle","mangle → filter → raw → nat"], ans:1,
+ hint:"先状态跟踪(raw)，再打标记(mangle)，再地址转换(nat)，最后过滤(filter)。",
+ why:[
+  "报文依次经过 raw → mangle → nat → filter 四表：raw 做状态跟踪，mangle 给报文打标记，nat 做地址转换，filter 最终决定放行还是拒绝。",
+  "记口诀：「跟-标-转-滤」。"
+ ]},
+{date:"d18", type:"tech", q:"iptables 中作为默认表、最常使用的表是？",
+ opts:["nat","mangle","filter","raw"], ans:2,
+ hint:"平时写放行 80 端口、拒绝某 IP 的规则，基本都落在这张表。",
+ why:[
+  "filter 是默认表，包含 INPUT（入站）、FORWARD（转发）、OUTPUT（出站）三条链，普通的放行/拒绝规则都写在这里。",
+  "nat 管地址转换，mangle 打标记，raw 管状态跟踪，使用场景更专门。"
+ ]},
+{date:"d18", type:"tech", q:"DNAT（目的地址转换）应写在哪条链上、转换的是什么地址？",
+ opts:["POSTROUTING，转换源地址","PREROUTING，转换目的地址","INPUT，转换目的地址","OUTPUT，转换源地址"], ans:1,
+ hint:"数据包刚进来、还没路由之前改目的地址，所以在路由前链。",
+ why:[
+  "DNAT = Destination NAT，修改目的 IP/端口，用在 PREROUTING（路由前）链，配 --to-destination，实现外网用户访问内网服务器（端口映射）。",
+  "改源地址的是 SNAT，写在 POSTROUTING（路由后）链，别把两条链记反。"
+ ]},
+{date:"d18", type:"tech", q:"SNAT（源地址转换）应写在哪条链上、转换的是什么地址？",
+ opts:["PREROUTING，转换目的地址","POSTROUTING，转换源地址","FORWARD，转换目的地址","INPUT，转换源地址"], ans:1,
+ hint:"数据包即将发出去之前改源地址，所以在路由后链。",
+ why:[
+  "SNAT = Source NAT，把内网源 IP 改成公网 IP，用在 POSTROUTING（路由后）链，配 --to-source，让内网主机能访问外网并隐藏真实内网地址。",
+  "DNAT 在 PREROUTING 改目的地址，方向正好相反。"
+ ]},
+{date:"d18", type:"tech", q:"关于 REJECT 与 DROP 两种策略，下列说法正确的是？",
+ opts:["两者都不返回任何响应","REJECT 有响应（提示无法访问）；DROP 无响应（请求超时）","DROP 有响应；REJECT 无响应","两者都会放行数据包"], ans:1,
+ hint:"REJECT 会回一个「不行」的回应；DROP 像把包扔进黑洞，连声都不回。",
+ why:[
+  "REJECT 拒绝数据包但会回 ICMP 错误或 TCP 重置，对方表现为「无法访问/连接被拒绝」；DROP 直接丢弃、不回任何响应，对方表现为「请求超时」。",
+  "排障时：立刻被拒多半是 REJECT；一直转圈超时多半是 DROP。"
+ ]},
+{date:"d18", type:"tech", q:"iptables 选项 -A 与 -I 的区别是？",
+ opts:["-A 在链尾追加规则；-I 在链首（或指定序号）插入规则","两者完全相同","-A 删除规则；-I 查看规则","-A 清空规则；-I 替换规则"], ans:0,
+ hint:"A = Append 尾巴追加；I = Insert 开头插入。规则自上而下匹配，位置很关键。",
+ why:[
+  "-A append：加到链的末尾；-I insert：插到链首或指定序号位置。因为规则自上而下匹配、命中即停，把宽松规则放前面会顶掉后面的严格规则。",
+  "其他选项：-L 列出，-D 删除，-F 清空，-R 替换，-P 设置默认策略。"
+ ]},
+{date:"d18", type:"tech", q:"iptables 规则的匹配方式是？",
+ opts:["随机匹配，匹配多条","链中规则自上而下匹配，一旦匹配上就停止匹配后续规则；全部不匹配则默认放行","从下往上匹配","只匹配最后一条规则"], ans:1,
+ hint:"规则像排队安检，过了第一条符合的就不再往下查。",
+ why:[
+  "链中规则从上到下逐条匹配，命中某条就按该策略执行，并停止匹配后面的规则；如果一条都没匹配上，就走链的默认策略（默认一般放行 ACCEPT）。",
+  "所以写规则时要把更具体、更严格的放前面。"
+ ]},
+{date:"d18", type:"tech", q:"firewalld 中以持久化方式放行 3306/tcp 端口，正确命令及后续操作是？",
+ opts:["firewall-cmd --add-port=3306/tcp 后直接生效","firewall-cmd --add-port=3306/tcp --permanent，再执行 firewall-cmd --reload","firewall-cmd --remove-port=3306/tcp --permanent","firewall-cmd --list-all --permanent"], ans:1,
+ hint:"--permanent 写进永久配置文件，但内存里还没生效，必须 reload 重载。",
+ why:[
+  "加 --permanent 的规则写入永久配置，重启后仍在；不加则只对当前运行时生效，重启失效。永久规则改完必须 firewall-cmd --reload 重新加载才生效。",
+  "--remove-port 是删除端口；--list-all 是查看配置，不是放行。"
+ ]},
+{date:"d18", type:"tech", q:"firewalld 的 9 个区域中，作为默认区域、只放行 ssh 和 dhcpv6-client 等少量服务的是？",
+ opts:["trusted","public","drop","internal"], ans:1,
+ hint:"公共网络环境默认用 public，只开很少几个服务，比较保守。",
+ why:[
+  "public 是默认区域，面向公共网络，只放行 ssh、dhcpv6-client 等少量服务。",
+  "trusted 完全信任、放行所有连接；drop 只出不进且不响应；internal 面向局域网，放行内网服务。"
+ ]},
+{date:"d18", type:"tech", q:"将内存中的 iptables 规则持久化保存到默认配置文件，正确做法是？",
+ opts:["直接重启服务器即可自动保存","iptables-save > /etc/sysconfig/iptables，再 service iptables save","iptables -F 清空后保存","firewall-cmd --reload"], ans:1,
+ hint:"内存里的规则重启会丢，要先写回配置文件再保存。",
+ why:[
+  "持久化步骤：先 cp 备份 /etc/sysconfig/iptables；再 iptables-save > /etc/sysconfig/iptables 把内存规则写回文件；最后 service iptables save 保存。",
+  "重启 iptables 服务或服务器时会读取这个默认配置文件重新加载规则。"
+ ]},
+{date:"d18", type:"tech", q:"网络通信五元组不包括下列哪一项？",
+ opts:["源 IP 地址","目的端口","传输协议","网卡 MAC 地址"], ans:3,
+ hint:"五元组围绕 IP、端口、协议，是网络层/传输层的概念。",
+ why:[
+  "五元组 = 源 IP、源端口、目的 IP、目的端口、传输协议（tcp/udp/icmp），用来唯一标识一条网络连接。",
+  "MAC 地址是数据链路层硬件地址，不属于五元组。"
+ ]},
+{date:"d18", type:"word", q:"术语 NetFilter 的定位是？",
+ opts:["用户态的防火墙命令行工具","Linux 内核态的包过滤框架","一种 Web 服务器","一种入侵检测系统"], ans:1,
+ hint:"filter 在 kernel（内核）里，用户态工具只是跟它对接的外壳。",
+ why:[
+  "NetFilter 是位于 Linux 内核中的包过滤框架，提供数据包过滤、NAT、连接跟踪等能力；iptables/firewalld 是与之交互的用户态工具。"
+ ]},
+{date:"d18", type:"word", q:"nat 表中的 nat 全称与作用是？",
+ opts:["Network Address Translation，网络地址转换","Network Access Tool，网络接入工具","Node Address Table，节点地址表","Normal Audit Trail，常规审计日志"], ans:0,
+ hint:"nat = Network Address Translation，管地址转换（SNAT/DNAT）。",
+ why:[
+  "nat 表负责网络地址转换，包含 PREROUTING、INPUT、OUTPUT、POSTROUTING 链，实现 SNAT 源地址转换和 DNAT 目的地址转换。"
+ ]},
+{date:"d18", type:"word", q:"链名 PREROUTING 的含义与典型用途是？",
+ opts:["路由后，做 SNAT 源地址转换","路由前，可做 DNAT 目的地址转换","入站到本机，过滤数据包","出站离开本机"], ans:1,
+ hint:"Pre = 之前，Routing = 路由；路由之前处理。",
+ why:[
+  "PREROUTING 是路由前链，报文刚进入还没决定去向，适合做 DNAT（改目的地址）；POSTROUTING 才是路由后链，做 SNAT。"
+ ]},
+{date:"d18", type:"word", q:"策略动作 ACCEPT 的含义是？",
+ opts:["丢弃数据包且无响应","接收 / 放行数据包","拒绝并返回响应","日志记录"], ans:1,
+ hint:"accept = 接受，对应放行。",
+ why:[
+  "ACCEPT 放行数据包；DROP 丢弃无响应；REJECT 拒绝但有响应；LOG 记录日志后继续向下流转。"
+ ]},
+
+/* ==================== 12-09 d19 ==================== */
+{date:"d19", type:"tech", q:"下列哪种方式运行 shell 脚本，是在当前终端进程中执行（可刷新环境变量）？",
+ opts:["sh demo.sh","source demo.sh（或 . demo.sh）","chmod +x 后 ./demo.sh","bash demo.sh"], ans:1,
+ hint:"source 又叫点命令，不新开进程，所以改的环境变量在当前终端立即生效。",
+ why:[
+  "source 脚本（等价于 . 脚本）在当前终端进程中执行，脚本里 export 的变量当前终端立刻能用；这也是改完 .bash_profile 要 source 刷新的原因。",
+  "sh、bash、./脚本都会新启动一个子进程执行，子进程里的环境变量带不回当前终端。"
+ ]},
+{date:"d19", type:"tech", q:"关于 Shell 中单引号与双引号，正确的是？",
+ opts:["单引号可以解析变量，双引号不可以","双引号可以解析变量，单引号不解析变量的值","两者完全一样","反引号用于定义变量边界"], ans:1,
+ hint:"双引号给变量留了「替换通道」，单引号里是什么就原样输出什么。",
+ why:[
+  "双引号 \"\" 内的 $变量 会被解析成值；单引号 '' 内原样输出，不解析变量。反引号 `` 用于执行命令，${} 用于界定变量名边界。",
+  "例：age=20；\"年龄${age}\" 输出 年龄20；'年龄${age}' 原样输出 年龄${age}。"
+ ]},
+{date:"d19", type:"tech", q:"在 Shell 中定义全局（环境）变量使用的关键字是？销毁变量使用？只读（静态）变量使用？",
+ opts:["export；unset；readonly","readonly；export；unset","unset；readonly；export","local；rm；const"], ans:0,
+ hint:"export 导出给子进程；unset 撤销；readonly 锁成只读。",
+ why:[
+  "export 把变量导出为全局环境变量；unset 销毁变量；readonly 定义只读静态变量，定义后不能修改，也不能被 unset。",
+  "local 是函数内局部变量关键字，Shell 里没有 rm 删变量、也没有 const。"
+ ]},
+{date:"d19", type:"tech", q:"用户环境变量与系统环境变量对应的配置文件分别是？",
+ opts:["/etc/profile ；~/.bash_profile","~/.bash_profile（或 ~/.bashrc）；/etc/profile","/etc/hosts ；/etc/hostname","~/.bashrc ；/etc/hosts"], ans:1,
+ hint:"用户级配置在家目录 ~ 下；系统级对所有人生效，在 /etc 下。",
+ why:[
+  "用户环境变量：~/.bash_profile 或 ~/.bashrc（只对当前用户生效）；系统环境变量：/etc/profile（对所有用户生效）。修改后都用 source 刷新。",
+  "/etc/hosts 是主机名映射，/etc/hostname 是主机名文件，和环境变量不是一回事。"
+ ]},
+{date:"d19", type:"tech", q:"Shell 预定义变量中，$? 表示的含义是？",
+ opts:["脚本文件名","上一条命令执行的状态码，0 表示成功，非 0 表示失败","参数变量的个数","当前脚本的进程号 PID"], ans:1,
+ hint:"问号像在问「上一步成功没」。",
+ why:[
+  "$? 保存上一条命令/函数的退出状态码：0 表示成功，非 0 表示失败；函数调用后也用 $? 取返回值。",
+  "对照：$# 参数个数，$* 所有参数值，$0 脚本文件名，$ 当前脚本 PID。"
+ ]},
+{date:"d19", type:"tech", q:"break、continue、exit 三者的区别，正确的是？",
+ opts:["break 中断整个循环；continue 中断本次循环进入下一次；exit 退出整个 shell","continue 中断整个循环；break 退出 shell；exit 继续下一次","三者完全等价","exit 只跳出当前循环"], ans:0,
+ hint:"break 跳出循环不再转；continue 跳过这轮接着转；exit 直接下班退出脚本。",
+ why:[
+  "break 终止当前整个循环；continue 只中断本次循环，直接进入下一次；exit 退出整个 shell 脚本，用在脚本任意位置都会结束程序。"
+ ]},
+{date:"d19", type:"tech", q:"在 [ ] 中使用的字母关系运算符 -gt 表示？这类运算符的使用要求是？",
+ opts:["大于；必须用 [] 且内部以空格分隔","小于；可直接用于字符串","等于；只能写在 (()) 里","不等于；不需要空格"], ans:0,
+ hint:"g=greater，t=than；字母运算符要放 [] 里，两边留空格。",
+ why:[
+  "-gt 大于；其余：-ge 大于等于、-lt 小于、-le 小于等于、-eq 等于、-ne 不等于。字母关系运算符必须写在 [ ] 内且各部分用空格分隔。",
+  "(( )) 用于算术表达式判断，内部可不用空格、不用写 $；关系运算符只支持数字，不支持普通字符串。"
+ ]},
+{date:"d19", type:"tech", q:"条件表达式中 -e、-d、-f 分别判断？",
+ opts:["是否存在；是否为目录；是否为常规文件","是否可读；是否可写；是否可执行","是否为符号链接；是否为空；是否为新文件","是否属于主人；是否属于用户组；是否可执行"], ans:0,
+ hint:"e=exists，d=directory，f=file，按英文单词首字母记。",
+ why:[
+  "-e 判断对象是否存在；-d 判断是否为目录；-f 判断是否为常规文件。",
+  "其他：-r/-w/-x 可读/可写/可执行；-L/-h 判断符号链接；-s 判断内容非空；-nt/-ot 判断文件新旧。"
+ ]},
+{date:"d19", type:"tech", q:"关于 case 分支语句，下列说法正确的是？",
+ opts:["可用于任意大小于条件判断","只能用于等值的多路分支条件判断","等同于 while 循环","只能判断字符串是否为空"], ans:1,
+ hint:"case 按「值相等」匹配分支，不是比大小、比范围。",
+ why:[
+  "case 变量值 in 匹配1) ... ;; 匹配2) ... ;; *) 兜底 esac；只适合等值的多路分支，范围判断要用 if/elif。"
+ ]},
+{date:"d19", type:"tech", q:"Shell 数组中，取数组所有元素、取元素个数的写法分别是？",
+ opts:["${arr[*]} ；${#arr[@]}","${arr[0]} ；${arr}","${arr[@]} ；${arr[#]}","$arr ；#arr"], ans:0,
+ hint:"* 取全部值；# 放在花括号外表示长度。",
+ why:[
+  "${arr[*]} 取数组所有元素；${#arr[@]} 取元素个数；${arr[0]} 取第一个元素；unset arr[0] 删除某个元素。数组用小括号定义：arr=(1 2 3)。"
+ ]},
+{date:"d19", type:"word", q:"术语 array（及其中的 element、index）分别指？",
+ opts:["函数 / 参数 / 返回值","数组 / 元素 / 索引（下标）","条件 / 判断 / 分支","循环 / 计数器 / 步长"], ans:1,
+ hint:"array 数组，里面每个数据叫 element 元素，位置编号叫 index 下标。",
+ why:[
+  "array 是存放多个值的变量；每个数据称 element 元素；通过 index 索引（下标，从 0 开始）访问元素。"
+ ]},
+{date:"d19", type:"word", q:"术语 function 在 Shell 中指的是？",
+ opts:["系统服务","函数（把一段代码模块化，可多次调用）","环境变量","后台进程"], ans:1,
+ hint:"function = 函数，把重复代码打包成一个模块反复调用。",
+ why:[
+  "function 函数：将代码模块化设计为功能块，可在程序中多次调用以简化代码；定义后用函数名加实参调用，返回值通过 $? 获取，return 只能返回 0~255 的数字。"
+ ]},
+{date:"d19", type:"word", q:"关键字 readonly 的含义是？",
+ opts:["定义可修改的普通变量","只读（静态）变量，定义后不可修改","删除变量","导出为全局变量"], ans:1,
+ hint:"read only = 只读。",
+ why:[
+  "readonly 定义只读静态变量，定义一次后不允许修改，也不能被 unset 销毁；export 才是导出全局变量，unset 是销毁变量。"
+ ]},
+
+/* ==================== 12-10 d20 ==================== */
+{date:"d20", type:"tech", q:"关于 Docker 的描述，错误的是？",
+ opts:["底层开发语言是 GO 语言","镜像是软件快照，容器是镜像的实例","Docker 拥有独立的完整操作系统，启动很慢","仓库 repository 是存放镜像文件的地方"], ans:2,
+ hint:"对比 VMware：Docker 寄生在宿主机 OS 上，容器里只有应用和依赖库，所以启动快。",
+ why:[
+  "Docker 基于操作系统级虚拟化，容器共享宿主机内核，只有应用和依赖库，启动很快；VMware 虚拟机才是独立完整 OS。",
+  "Docker 底层用 GO 语言开发；仓库(repository)存镜像，镜像(image)是软件快照，容器(container)是镜像跑起来的实例。"
+ ]},
+{date:"d20", type:"tech", q:"下列 Docker 命令对应关系错误的是？",
+ opts:["下载镜像 docker pull 镜像:版本","查看镜像列表 docker images","删除镜像 docker rmi","进入容器 docker stop 容器名"], ans:3,
+ hint:"进入容器是 exec -it；stop 是把容器关掉。",
+ why:[
+  "进入容器内部用 docker exec -it 容器名/ID /bin/bash；docker stop 是停止容器，docker start 启动，docker rm 删除容器。",
+  "其余：pull 拉镜像，images 列镜像，rmi 删除镜像，load 导入离线 tar，save 导出 tar，commit 把容器做成镜像。"
+ ]},
+{date:"d20", type:"tech", q:"docker run 创建容器时，-v 与 -p 参数中冒号左右两侧分别代表？",
+ opts:["左边容器内部，右边宿主机","左边宿主机，右边容器内部","左右都是宿主机","左右都是容器内部"], ans:1,
+ hint:"不管是目录挂载还是端口映射，写法都是「宿主机:容器内」。",
+ why:[
+  "-v 宿主机目录:容器内目录（数据挂载）；-p 宿主机端口:容器内部端口（端口映射）。容器内部端口一般不要改，宿主机端口可以自己定。"
+ ]},
+{date:"d20", type:"tech", q:"导入离线镜像包、导出镜像为 tar 文件的命令分别是？",
+ opts:["docker load -i 包.tar ；docker save -o 备份.tar 镜像名","docker import ；docker export","docker pull ；docker push","docker commit ；docker build"], ans:0,
+ hint:"load 载入本地包，save 存成本地包。",
+ why:[
+  "docker load -i 离线镜像包.tar 导入镜像；docker save -o 备份.tar 镜像名 把镜像导出成 tar 文件，便于离线迁移。",
+  "docker commit 是把运行中的容器固化成新镜像；build 是按 Dockerfile 构建镜像。"
+ ]},
+{date:"d20", type:"tech", q:"关于 at 与 crontab 定时任务，下列对应正确的是？",
+ opts:["at 周期性，服务 crond；crontab 一次性，服务 atd","at 一次性，服务 atd；crontab 周期性，服务 crond","两者都是一次性任务","两者服务名相同"], ans:1,
+ hint:"at 像「闹钟响一次就完事」，cron 像「每天循环的闹钟」。",
+ why:[
+  "at 执行一次性任务，对应服务 atd，查看 atq，删除 atrm；crontab 执行周期性任务，对应服务进程 crond，查看 crontab -l，删除 crontab -r。"
+ ]},
+{date:"d20", type:"tech", q:"crontab 时间表达式 * * * * * 从左到右五个星号依次表示？",
+ opts:["时、分、月、日、星期","分、时、日、月、星期","日、月、分、时、星期","星期、月、日、时、分"], ans:1,
+ hint:"口诀「分时日月周」，从最小单位分钟开始。",
+ why:[
+  "五个字段从左到右：分钟(0-59)、小时(0-23)、日期(1-31)、月份(1-12)、星期(0-6)。",
+  "注意：日期(第3字段)与星期(第5字段)不能同时写死数字，必须有一个为 *，否则容易冲突。"
+ ]},
+{date:"d20", type:"tech", q:"系统任务调度与用户任务调度的配置文件分别位于？",
+ opts:["/var/spool/cron/用户名 ；/etc/crontab","/etc/crontab ；/var/spool/cron/用户名","/etc/profile ；~/.bashrc","/etc/hosts ；/etc/hostname"], ans:1,
+ hint:"系统级配置在 /etc；用户级任务按用户名存在 /var/spool/cron 下。",
+ why:[
+  "系统任务调度配置文件：/etc/crontab；用户自定义任务：/var/spool/cron/用户名，文件名与用户名一致，通过 crontab -e 编辑。"
+ ]},
+{date:"d20", type:"tech", q:"crontab 常用选项中，-e、-l、-r、-u 分别表示？",
+ opts:["编辑、列出、删除、指定用户","列出、编辑、指定用户、删除","删除、编辑、列出、指定用户","指定用户、删除、列出、编辑"], ans:0,
+ hint:"e=edit，l=list，r=remove，u=user。",
+ why:[
+  "-e 编辑当前用户任务；-l 列出任务；-r 删除任务；-u 用户名 指定操作对象（需管理员权限）。"
+ ]},
+{date:"d20", type:"tech", q:"下列哪条 crontab 表达式表示「每分钟执行一次」？",
+ opts:["*/5 * * * * 命令","* * * * * 命令","0 * * * * 命令","30 23 5 10 * 命令"], ans:1,
+ hint:"每个字段都取任意值，就是每分钟都跑。",
+ why:[
+  "* * * * * 每分钟执行；*/5 表示每 5 分钟；0 * * * * 每小时整点；30 23 5 10 * 表示每年 10 月 5 日 23:30。",
+  "其他写法：0,5,10,20 列举多个分钟；15-20 表示 15 到 20 每分钟。"
+ ]},
+{date:"d20", type:"tech", q:"Docker 配置国内镜像加速器，需要创建的配置文件是？",
+ opts:["/etc/docker/daemon.json","/etc/yum.repos.d/docker.repo","/etc/nginx/docker.conf","/opt/docker/registry.ini"], ans:0,
+ hint:"daemon 是 Docker 守护进程，配置写在它的 json 里。",
+ why:[
+  "在 /etc/docker/daemon.json 的 registry-mirrors 数组里填国内加速器地址；改完执行 systemctl daemon-reload 重载配置，再重启 Docker 生效。"
+ ]},
+{date:"d20", type:"word", q:"Docker 术语 repository、image、container 依次指？",
+ opts:["容器 / 镜像 / 仓库","仓库 / 镜像 / 容器（镜像的实例）","镜像 / 容器 / 仓库","实例 / 仓库 / 镜像"], ans:1,
+ hint:"仓库存镜像，镜像造容器，容器是跑起来的实例。",
+ why:[
+  "repository 仓库：存放镜像的地方；image 镜像：软件的快照文件，可创建多个容器；container 容器：镜像的运行实例(instance)。"
+ ]},
+{date:"d20", type:"word", q:"命令 docker pull 中 pull 的含义是？",
+ opts:["删除镜像","从仓库拉取 / 下载镜像","进入容器","保存镜像为压缩包"], ans:1,
+ hint:"pull = 拉，把镜像从远程仓库拉到本地。",
+ why:[
+  "docker pull 镜像:版本 从仓库下载镜像到本地；images 查看列表，rmi 删除镜像，save 导出 tar，exec 进入容器。"
+ ]},
+{date:"d20", type:"word", q:"周期性定时任务对应的服务进程名称是？",
+ opts:["atd","crond","sshd","dockerd"], ans:1,
+ hint:"cron 周期任务，守护进程名 crond，每分钟检查一次任务。",
+ why:[
+  "crontab 周期性任务对应服务进程 crond；一次性任务 at 对应 atd；sshd 是远程登录服务；dockerd 是 Docker 守护进程。"
+ ]},
+
+/* ==================== 12-11 d21 ==================== */
+{date:"d21", type:"tech", q:"SQL 语言分类中，create、alter、drop、truncate 属于哪一类？",
+ opts:["DML 数据操纵语言","DDL 数据定义语言","DQL 数据查询语言","DCL 数据控制语言"], ans:1,
+ hint:"凡是「建结构、改结构、删结构」的都是定义语言。",
+ why:[
+  "DDL（Data Definition Language 数据定义语言）：create 建库/表、alter 改结构、drop 删除、truncate 截断表，操作的是数据结构。",
+  "DML：insert/update/delete 操作表里的数据；DQL：select 查询；DCL：grant/revoke 授权控制。"
+ ]},
+{date:"d21", type:"tech", q:"下列 SQL 基础命令对应正确的是？",
+ opts:["查看所有数据库 show tables；查看表 show databases","查看所有数据库 show databases；查看当前库的表 show tables","切换数据库 select database()","查看当前所在数据库 use 库名"], ans:1,
+ hint:"库用 databases，表用 tables，别搞反。",
+ why:[
+  "show databases; 列出所有数据库；use 库名; 切换数据库；select database(); 查看当前所在库；show tables; 查看当前库里的表。"
+ ]},
+{date:"d21", type:"tech", q:"关于 delete 与 truncate 的区别，下列说法错误的是？",
+ opts:["delete 属于 DML，truncate 属于 DDL","delete 可以带 where 删除部分行；truncate 不能带 where","truncate 执行速度快，且可让自增列复位；delete 不行","delete 速度更快并能复位自增列，truncate 不能"], ans:3,
+ hint:"整表清空的 truncate 更快、自增归零；带条件删行的 delete 慢、自增不归零。",
+ why:[
+  "delete 属 DML，可带 where 删部分行，逐行删除所以效率低，自增列不会复位；truncate 属 DDL，不能带 where，整表一次性清空、速度快，并把自增列复位到初始值。",
+  "题目问「错误的是」，D 选项说反了。"
+ ]},
+{date:"d21", type:"tech", q:"关于 char 与 varchar 的区别，正确的是？",
+ opts:["char 变长节省空间；varchar 定长性能高","char 定长、存储效率高但浪费空间；varchar 变长、节省空间但存储效率低","两者都是变长字符型","varchar 最大只能存 255 字节"], ans:1,
+ hint:"定长像固定大小的抽屉，不管放多少都占满；变长像按需分配的袋子。",
+ why:[
+  "char 是定长字符串，最大 255，静态分配空间、存取效率高，但不足部分补空格浪费空间；varchar 是变长字符串，最大 65535，动态分配省空间，但存储效率略低。"
+ ]},
+{date:"d21", type:"tech", q:"关于 datetime 与 timestamp，下列说法正确的是？",
+ opts:["timestamp 范围更宽，没有 2038 问题","timestamp 存在 2038 年硬伤；datetime 范围从 1000 到 9999 年，更宽","两者完全相同","datetime 只能存到 2038 年"], ans:1,
+ hint:"时间戳 timestamp 受 32 位时间限制，2038 年是上限。",
+ why:[
+  "timestamp 时间戳范围到 2038-01-19，存在 2038 硬伤；datetime 范围 1000-01-01 至 9999-12-31，覆盖历史事件和远期计划，没有 2038 问题。"
+ ]},
+{date:"d21", type:"tech", q:"模糊查询 like 中，% 与 _ 的含义分别是？",
+ opts:["% 匹配 1 个字符；_ 匹配任意长度字符","% 匹配任意长度的任意字符；_ 匹配 1 个字符","两者都只匹配数字","% 匹配空格；_ 匹配字母"], ans:1,
+ hint:"百分号像通配一整片（含 0 个），下划线只占一个位子。",
+ why:[
+  "% 匹配任意长度（含 0 个）的任意字符；_ 匹配 1 个任意字符。例：'%A%' 含字母 A；'A%' 以 A 开头；'__A%' 第三个字母是 A。"
+ ]},
+{date:"d21", type:"tech", q:"MySQL 分页查询 limit m,n 中，m 与 n 的含义是？",
+ opts:["m 取的行数；n 起始行号","m 起始行号（从 0 计）；n 取的数据行数（从 1 计）","两者都是页码","m 页码；n 页大小"], ans:1,
+ hint:"第一个数是偏移量（从 0 开始），第二个数是要几条。",
+ why:[
+  "limit [m,]n：m 省略时等同于 0，是起始行号（从 0 计）；n 是取出行数（从 1 计）。每页 5 条、查第 2 页：起始 5，写 limit 5,5。"
+ ]},
+{date:"d21", type:"tech", q:"DCL 中给用户授权、撤销权限以及授权后刷新权限的关键字/命令依次是？",
+ opts:["grant；revoke；flush privileges","revoke；grant；reload","grant；flush；revoke","create；drop；commit"], ans:0,
+ hint:"grant 授予，revoke 收回，权限改完要 flush 刷新才生效。",
+ why:[
+  "grant 权限 on 库.表 to 用户@'主机' 授权；revoke 权限 on 库.表 from 用户@'主机' 撤销；权限变更后执行 flush privileges 刷新权限使其生效。"
+ ]},
+{date:"d21", type:"tech", q:"命令行连接 MySQL 时，-u、-p、-P、-h 参数分别指定？",
+ opts:["主机、端口、密码、用户名","登录用户名、密码、端口号、主机 IP","端口、用户名、主机、密码","密码、主机、用户名、端口"], ans:1,
+ hint:"u=user 用户，p=password 密码，大写 P=Port 端口，h=host 主机。",
+ why:[
+  "-u 指定登录用户名；-p 指定密码；-P（大写）指定端口号；-h 指定主机 IP。例：mysql -uroot -p123456 -P 3333 -h 192.168.128.200。"
+ ]},
+{date:"d21", type:"tech", q:"下列数据库中，全部属于关系型数据库的一组是？",
+ opts:["Redis、MongoDB","MySQL、Oracle、SQL Server","Redis、MySQL","MongoDB、Oracle"], ans:1,
+ hint:"关系型像 Excel 表，行是实体、列是属性；非关系型用 key-value 存。",
+ why:[
+  "关系型：MySQL、Oracle、SQL Server，有表结构、行(实体)列(属性)；非关系型：Redis、MongoDB，使用 key-value 或文档方式存储。"
+ ]},
+{date:"d21", type:"word", q:"DB 与 DBMS 分别指？",
+ opts:["数据库 与 数据库管理系统","数据表 与 数据记录","备份 与 恢复机制","驱动 与 连接池"], ans:0,
+ hint:"DB=DataBase 数据库；DBMS=DataBase Management System 数据库管理系统软件。",
+ why:[
+  "DB 是存储数据的仓库（磁盘上的数据目录）；DBMS 是管理数据库的软件，如 MySQL、Oracle、SQL Server；DBS 是以数据库为核心的业务系统。"
+ ]},
+{date:"d21", type:"word", q:"DDL、DML、DQL、DCL 中，DQL 指的是？",
+ opts:["数据定义语言","数据操纵语言","数据查询语言（select）","数据控制语言"], ans:2,
+ hint:"Q=Query 查询，就是 select。",
+ why:[
+  "DDL 定义(create/alter/drop/truncate)；DML 操纵(insert/update/delete)；DQL 查询(select)；DCL 控制(grant/revoke)。"
+ ]},
+{date:"d21", type:"word", q:"约束 primary key 的中文含义是？",
+ opts:["非空约束","主键","唯一约束","外键"], ans:1,
+ hint:"primary 主要的，key 键；主键值不能重复、自带非空。",
+ why:[
+  "primary key 主键：唯一标识一行记录，值不能重复且非空；auto_increment 是自增；foreign key 是外键，关联另一张表的主键。"
+ ]},
+{date:"d21", type:"word", q:"数据类型 varchar 属于？",
+ opts:["定长字符串","变长字符串","日期时间类型","二进制大对象"], ans:1,
+ hint:"var = variable 可变的，varchar 即可变长度字符。",
+ why:[
+  "varchar 是变长字符串，最大 65535；char 是定长字符串；date/datetime/timestamp 属日期时间型；blob 是二进制文本。"
+ ]},
+{date:"d21", type:"word", q:"关键字 distinct 在 select 语句中的作用是？",
+ opts:["排序","去重（屏蔽重复数据行）","分组","连接表"], ans:1,
+ hint:"distinct = 区别开的，把重复行去掉。",
+ why:[
+  "distinct 用于对查询结果去重、屏蔽重复数据行；不能用于主键列和 * 。排序用 order by，分组用 group by，连表用 join。"
+ ]}
+];
+
+const COMPARE = [
+  {title:"📦 软件安装（12-07）", rows:[
+    ["yum 在线安装","自动解决依赖，类似应用市场；yum -y install 包名"],
+    ["rpm 离线安装","类似 exe/msi；依赖需手动解决；rpm -ivh 包.rpm"],
+    ["源码安装","四步：解压 → ./configure → make 编译 → make install"],
+    ["绿色解压版","*.tar.gz 解压后配置环境变量或软链接即可"]
+  ]},
+  {title:"🔌 进程与网络（12-07）", rows:[
+    ["net-tools","ifconfig / netstat / arp / route（老牌工具包）"],
+    ["iproute2","ip addr / ss / ip neigh / ip route（系统自带）"],
+    ["kill -9 PID","强制中止（SIGKILL）；不带 -9 为普通终止"],
+    ["Ctrl+Z","挂起暂停进程，不结束，可用 fg 序号 恢复"],
+    ["Ctrl+C","中止进程，效果等同于 kill"]
+  ]},
+  {title:"🔥 防火墙策略（12-08）", rows:[
+    ["REJECT","拒绝但有响应（回 ICMP/重置），表现为无法访问"],
+    ["DROP","丢弃数据包且无响应，表现为请求超时"],
+    ["DNAT","PREROUTING 链；改目的地址；--to-destination；外网访问内网"],
+    ["SNAT","POSTROUTING 链；改源地址；--to-source；内网访问外网"],
+    ["-A / -I","-A 链尾追加；-I 链首（或序号）插入"],
+    ["四表顺序","raw → mangle → nat → filter"]
+  ]},
+  {title:"🐚 Shell 基础（12-09）", rows:[
+    ["单引号 ''","原样输出，不解析变量"],
+    ["双引号 \"\"","可以解析变量引用"],
+    ["反引号 `` / ${}","反引号执行命令；${} 定义变量边界"],
+    ["export / unset / readonly","export 全局变量；unset 销毁；readonly 只读（不能 unset）"],
+    ["用户 / 系统变量","用户：~/.bash_profile、~/.bashrc；系统：/etc/profile"],
+    ["break / continue / exit","break 跳出整个循环；continue 进入下一次；exit 退出整个 shell"]
+  ]},
+  {title:"⏰ 定时任务（12-10）", rows:[
+    ["at","一次性任务；服务 atd；查看 atq；删除 atrm"],
+    ["crontab","周期性任务；服务 crond；-e 编辑 / -l 列表 / -r 删除 / -u 指定用户"],
+    ["时间五字段","分(0-59) 时(0-23) 日(1-31) 月(1-12) 星期(0-6)"],
+    ["系统 / 用户配置","系统：/etc/crontab；用户：/var/spool/cron/用户名"]
+  ]},
+  {title:"🐳 Docker（12-10）", rows:[
+    ["仓库 / 镜像 / 容器","仓库存镜像；镜像是软件快照；容器是镜像的实例"],
+    ["pull / images / rmi","下载镜像 / 查看镜像列表 / 删除镜像"],
+    ["load / save","load -i 导入离线 tar；save -o 导出 tar"],
+    ["run / exec","run 创建运行容器；exec -it 容器 /bin/bash 进入容器"],
+    ["-v / -p 冒号","左边宿主机，右边容器内部（目录挂载 / 端口映射）"]
+  ]},
+  {title:"🗄️ MySQL（12-11）", rows:[
+    ["DDL","数据定义：create / alter / drop / truncate"],
+    ["DML","数据操纵：insert / update / delete"],
+    ["DQL / DCL","DQL：select 查询；DCL：grant 授权 / revoke 撤销"],
+    ["delete / truncate","delete 属 DML 可带 where、自增不归零、较慢；truncate 属 DDL 整表清空、快、自增复位"],
+    ["char / varchar","char 定长、效率高、费空间；varchar 变长、省空间、效率低"],
+    ["datetime / timestamp","datetime 范围 1000~9999；timestamp 有 2038 硬伤"],
+    ["like 通配符","% 任意长度任意字符；_ 匹配 1 个字符"],
+    ["limit m,n","m 起始行号(从0)；n 取出行数(从1)"]
+  ]}
+];
+
+
+/* ===================== 命令速查表 ===================== */
+const COMMAND = [
+  {title:"📦 下载安装 / 进程 / 网络（12-07）", rows:[
+    ["yum -y install 包名","在线安装，自动解决依赖"],
+    ["yum remove 包名","卸载软件"],
+    ["rpm -ivh 包.rpm","离线安装 rpm 包"],
+    ["rpm -qa","列出所有 rpm 安装包"],
+    ["rpm -e --nodeps 包名","卸载且不卸载依赖包"],
+    ["ps -ef / ps aux","查看进程（Unix / BSD 风格）"],
+    ["top","动态进程监控，P 按 CPU、M 按内存排序"],
+    ["pgrep -l 名称","按名称搜索进程"],
+    ["kill -9 PID","强制终止指定进程"],
+    ["命令 &","放入后台运行"],
+    ["jobs -l","查看后台 / 挂起任务"],
+    ["fg 序号","把挂起进程恢复到前台"],
+    ["netstat -anpt","查看端口与对应进程（net-tools）"],
+    ["ss -anp","查看端口与进程（iproute2）"],
+    ["ifconfig / ip addr","查看网卡 IP、MAC"],
+    ["ping -c 1 -w 1 IP","检测网络连通性"],
+    ["traceroute 域名","路由跳转追踪"],
+    ["nslookup 域名","DNS 域名解析"],
+    ["tcpdump -i 网卡","抓包嗅探，-w 存 pcap 文件"],
+    ["ssh-keygen","生成 SSH 公钥 / 私钥对"],
+    ["scp 本地文件 root@IP:/路径","上传文件到服务器"],
+    ["systemctl start/stop/restart/enable/disable 服务","服务启动 / 停止 / 重启 / 自启 / 禁用"],
+    ["tar -zcvf 包.tar.gz *","gzip 打包压缩"],
+    ["tar -zxvf 包.tar.gz -C /opt","解压到指定目录"]
+  ]},
+  {title:"🔥 防火墙（12-08）", rows:[
+    ["iptables -t 表 -L","查看规则列表"],
+    ["iptables -A/-I 链","链尾追加 / 链首插入规则"],
+    ["iptables -D 链 序号","删除指定规则"],
+    ["iptables -F 链","清空链中规则"],
+    ["iptables-save > /etc/sysconfig/iptables","把内存规则持久化到配置文件"],
+    ["firewall-cmd --add-port=端口/tcp --permanent","永久放行端口"],
+    ["firewall-cmd --reload","重载防火墙使永久规则生效"],
+    ["firewall-cmd --list-all","查看当前区域配置"],
+    ["DNAT：iptables -t nat -I PREROUTING -p tcp --dport 端口 -d 目的IP -j DNAT --to-destination 内网IP:端口","路由前改目的地址，外网访问内网"],
+    ["SNAT：iptables -t nat -I POSTROUTING -s 内网IP -j SNAT --to-source 公网IP","路由后改源地址，内网访问外网"]
+  ]},
+  {title:"🐚 Shell 脚本（12-09）", rows:[
+    ["sh / source / . 脚本","sh 新进程执行；source(.) 当前进程执行"],
+    ["chmod +x 脚本","授权可执行，再用 ./脚本 运行"],
+    ["export 变量","定义全局环境变量"],
+    ["unset 变量","销毁变量"],
+    ["readonly 变量","定义只读变量（不可改、不可 unset）"],
+    ["read -p \"提示\" 变量","从键盘输入赋值"],
+    ["$# / $* / $? / $0 / $$","参数个数 / 全部参数 / 状态码 / 脚本名 / 进程PID"],
+    ["arr=(元素1 元素2)","定义数组"],
+    ["${arr[*]} / ${#arr[@]}","取全部元素 / 元素个数"],
+    ["function 名(){ … }","定义函数，返回值用 $? 获取"],
+    ["break / continue / exit","跳出整个循环 / 进入下次循环 / 退出脚本"]
+  ]},
+  {title:"⏰ Docker + 定时任务（12-10）", rows:[
+    ["docker pull 镜像:tag","下载镜像"],
+    ["docker images","查看镜像列表"],
+    ["docker rmi 镜像","删除镜像"],
+    ["docker load -i 包.tar","导入离线镜像"],
+    ["docker save -o 包.tar 镜像","导出镜像为 tar"],
+    ["docker run -d --name 名 -v 挂载 -p 端口 镜像","创建并后台运行容器"],
+    ["docker ps / docker ps -a","查看运行中 / 所有容器"],
+    ["docker exec -it 容器 /bin/bash","进入容器内部"],
+    ["docker stop/start/restart/rm 容器","停止 / 启动 / 重启 / 删除容器"],
+    ["at now+1minute","添加一次性任务"],
+    ["atq / atrm 编号","查看 / 删除 at 任务"],
+    ["crontab -e / -l / -r / -u 用户","编辑 / 列出 / 删除 / 指定用户周期任务"],
+    ["*/5 * * * * 命令","每 5 分钟执行一次"]
+  ]},
+  {title:"🗄️ MySQL（12-11）", rows:[
+    ["mysql -uroot -p密码 -P端口 -h主机","命令行连接数据库"],
+    ["show databases; / use 库名; / show tables;","查看所有库 / 切换库 / 查看表"],
+    ["create/drop database 库名","创建 / 删除数据库"],
+    ["create table / desc 表 / drop table","建表 / 查看表结构 / 删表"],
+    ["insert into 表(列) values(值)","新增数据"],
+    ["update 表 set 列=值 where 条件","更新数据"],
+    ["delete from 表 where 条件","按条件删除行（DML）"],
+    ["truncate table 表","整表清空（DDL，自增复位）"],
+    ["select 列 from 表 where … order by … limit m,n","查询 / 条件 / 排序 / 分页"],
+    ["like '%A%' / '__A%'","模糊查询：% 任意长度，_ 一个字符"],
+    ["select distinct 列","结果去重"],
+    ["grant 权限 on 库.表 to 用户@'主机'","授权"],
+    ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限"],
+    ["flush privileges;","刷新权限使其生效"]
+  ]}
+];
+
+/* ===================== 本地存储（不上传后台） ===================== */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const REC_KEY="sn_record_v1", EXAM_KEY="sn_exam_v1";
+let record = store.get(REC_KEY, {});
+let exams = store.get(EXAM_KEY, []);
+
+/* ---------- 掌握度 ---------- */
+function masteryOf(id){
+  const r = record[id];
+  if(!r || !r.history || !r.history.length) return "new";
+  if(r.streak>=2 && r.right>=2) return "mastered";
+  return "learning";
+}
+function isUnmastered(id){ return !!record[id] && masteryOf(id)!=="mastered"; }
+function recordAnswer(id, ok, mode){
+  let r = record[id] || {wrong:0,right:0,streak:0,history:[]};
+  r.history.push({t:new Date().toISOString(), ok, mode});
+  if(ok){ r.right++; r.streak++; } else { r.wrong++; r.streak=0; }
+  record[id]=r; store.set(REC_KEY,record); refreshStatPill();
+}
+function historyCount(){ return Object.values(record).reduce((s,r)=>s+r.history.length,0); }
+function countMastered(){ return Object.keys(record).filter(id=>masteryOf(id)==="mastered").length; }
+function countUnmastered(){ return Object.keys(record).filter(id=>isUnmastered(+id)).length; }
+
+function refreshStatPill(){
+  $("statAnswered").textContent = historyCount();
+  $("statCorrect").textContent = countMastered();
+  $("statWrong").textContent = countUnmastered();
+}
+
+/* ===================== 状态 ===================== */
+let selected = new Set([...Object.keys(NOTES), ...WORDS.map(g=>g.gid)]);
+let batch = [];
+let answers = {};
+let dictSelf = {};
+let mode = "all";
+let curMode = "choice";
+let examMode = false;
+
+/* ---------- 背单词状态 ---------- */
+let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {};
+let wMode = "choiceZh";
+
+/* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
+const navSel = {all:"all", cmd:"all", table:"all"};
+const TAG_COLORS=["#8b7ec8","#7a6f63","#6aa884","#c084fc","#5ec8a9","#6379c9","#7fb3d9","#e0a96d","#5f9ea0","#94a3b8","#d98c8c","#6aa5c8"];
+function tagColor(i){ return TAG_COLORS[i%TAG_COLORS.length]; }
+function tagCloudHtml(groups, activeKey, keyOf){
+  let h=`<div class="tag-cloud"><button class="cloud-tag all ${activeKey==="all"?"on":""}" data-key="all">📚 全部（${groups.length}）</button>`;
+  groups.forEach((g,i)=>{ const k=keyOf(g,i); h+=`<button class="cloud-tag ${activeKey===k?"on":""}" data-key="${k}" style="background:${tagColor(i)}">${g.title}</button>`; });
+  return h+`</div>`;
+}
+function bindTagCloud(box, selKey, rerender){
+  box.querySelectorAll(".cloud-tag").forEach(btn=>{
+    btn.onclick=()=>{ navSel[selKey]=btn.dataset.key; rerender(); };
+  });
+}
+
+const $ = id => document.getElementById(id);
+
+/* ===================== 视图切换 ===================== */
+function switchView(v){
+  ["quiz","card","all","cmd","table"].forEach(x=>{
+    const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
+  });
+  $("quizView").style.display = v==="quiz"?"block":"none";
+  $("cardView").style.display = v==="card"?"block":"none";
+  $("allView").style.display = v==="all"?"block":"none";
+  $("cmdView").style.display = v==="cmd"?"block":"none";
+  $("tableView").style.display = v==="table"?"block":"none";
+  if(v==="cmd") renderCmd();
+  if(v==="table") renderTable();
+  if(v==="card") startWordTrain();
+  if(v==="all") renderAllWords();
+}
+$("tabQuiz").onclick=()=>switchView("quiz");
+$("tabCard").onclick=()=>switchView("card");
+$("tabAll").onclick=()=>switchView("all");
+$("tabCmd").onclick=()=>switchView("cmd");
+$("tabTable").onclick=()=>switchView("table");
+
+function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); }
+
+function renderChips(){
+  const box=$("chips"); box.innerHTML="";
+  Object.keys(NOTES).forEach(key=>{
+    const n=NOTES[key];
+    const div=document.createElement("div");
+    div.className="chip"+(selected.has(key)?" on":"");
+    div.innerHTML=`<b>${n.date}</b><span>${n.title}</span>`;
+    div.onclick=()=>toggleSel(key);
+    box.appendChild(div);
+  });
+  const wbox=$("wordChips"); if(wbox){ wbox.innerHTML="";
+    WORDS.forEach(g=>{
+      const div=document.createElement("div");
+      div.className="chip"+(selected.has(g.gid)?" on":"");
+      div.innerHTML=`<b>${g.title}</b><span>${g.items.length} 词</span>`;
+      div.onclick=()=>toggleSel(g.gid);
+      wbox.appendChild(div);
+    });
+  }
+}
+
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function poolQuestions(){
+  const type=$("typeSelect").value;
+  let pool=QUESTIONS.map((q,i)=>({...q,_id:i})).filter(q=>selected.has(q.date));
+  if(!examMode){
+    if(type==="tech") pool=pool.filter(q=>q.type==="tech");
+    if(type==="word") pool=pool.filter(q=>q.type==="word");
+  }
+  if(mode==="wrong") pool=pool.filter(q=>isUnmastered(q._id));
+  // 未掌握优先：learning/new 排前，按答错次数降序
+  pool.sort((a,b)=>{
+    const ma=masteryOf(a._id), mb=masteryOf(b._id);
+    const rank={new:0,learning:1,mastered:2};
+    if(rank[ma]!==rank[mb]) return rank[ma]-rank[mb];
+    return (record[b._id]?.wrong||0)-(record[a._id]?.wrong||0);
+  });
+  return pool;
+}
+
+function pickBatch(sizeOverride){
+  const pool=poolQuestions();
+  const size=sizeOverride||Math.min(parseInt($("batchSize").value),pool.length);
+  batch=shuffle(pool).slice(0,size);
+  answers={}; dictSelf={};
+}
+
+function startBatch(isExam){
+  examMode=!!isExam;
+  curMode=examMode?"choice":$("modeSelect").value;
+  if(selected.size===0){ toast("请至少勾选一篇笔记"); return; }
+  if(mode==="wrong"&&countUnmastered()===0){ toast("已经没有未掌握的题啦，全掌握了！"); return; }
+  if(examMode) pickBatch(20); else pickBatch();
+  if(batch.length===0){ toast("所选范围没有题目"); return; }
+  $("emptyTip").style.display="none";
+  $("resultArea").style.display="none";
+  $("quizArea").style.display="block";
+  $("examBanner").style.display=examMode?"block":"none";
+  $("reshuffleBtn").style.display="";
+  $("wrongOnlyBtn").style.display=countUnmastered()?"":"none";
+  renderCards();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderCards(){
+  const wrap=$("cards"); wrap.innerHTML="";
+  batch.forEach((q,idx)=>{
+    const card=document.createElement("div");
+    card.className="card"; card.id="card-"+q._id;
+    const typeTag=q.type==="word"?'<span class="tag type-word">词汇</span>':'<span class="tag">技术</span>';
+    let body="";
+    if(curMode==="choice"){
+      body=`<div class="opts">`+q.opts.map((op,k)=>{
+        const done=answers[q._id]!==undefined; let mark="";
+        if(done&&!examMode){ if(k===q.ans) mark="correct"; else if(k===answers[q._id]) mark="wrong"; }
+        return `<div class="opt ${done&&!examMode?"disabled":""} ${mark}" data-id="${q._id}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+      }).join("")+`</div>`;
+    }else{
+      const revealed=dictSelf[q._id]!==undefined;
+      body=`<textarea id="ta-${q._id}" placeholder="凭记忆写出答案要点 / 命令，写完点「对照参考答案」…" ${revealed?"disabled":""}></textarea>
+        <div class="actions"><button type="button" class="linkbtn" data-act="reveal" data-id="${q._id}">📖 对照参考答案</button></div>
+        <div class="box why" id="ref-${q._id}" style="display:none"><span class="lab">参考答案：${"ABCD"[q.ans]}. ${q.opts[q.ans]}</span><div>${q.why.map(p=>`<p>${p}</p>`).join("")}</div></div>
+        <div class="selfeval" id="eval-${q._id}" style="display:${revealed?"flex":"none"}">
+          <button type="button" class="btn btn-primary" data-eval="ok" data-id="${q._id}">✅ 掌握了</button>
+          <button type="button" class="btn btn-warn" data-eval="no" data-id="${q._id}">❌ 还不会</button>
+        </div>`;
+    }
+    const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
+    card.innerHTML=`
+      <div class="top"><span class="qno">第 ${idx+1} 题</span><span>${typeTag} <span class="tag">${NOTES[q.date].date}</span></span></div>
+      <div class="qtext">${q.q}</div>${body}
+      <div class="actions">
+        <button type="button" class="linkbtn" data-act="hint" data-id="${q._id}">💡 提示</button>
+        <button type="button" class="linkbtn" data-act="why" data-id="${q._id}">📖 看解析</button>
+        <button type="button" class="linkbtn" data-act="ask" data-id="${q._id}">🤖 问豆包（复制题干）</button>
+      </div>
+      <div class="box" id="hint-${q._id}" style="display:none"><span class="lab">提示</span>${q.hint}</div>
+      <div class="box why" id="why-${q._id}" style="display:none"><span class="lab">解析</span>${whyHtml}</div>`;
+    wrap.appendChild(card);
+  });
+  bindCardEvents(); updateMeta();
+}
+
+function bindCardEvents(){
+  document.querySelectorAll(".opt").forEach(el=>{
+    el.onclick=()=>{
+      const id=el.dataset.id, k=parseInt(el.dataset.k);
+      if(answers[id]!==undefined) return;
+      answers[id]=k;
+      if(!examMode){ recordAnswer(id, k===QUESTIONS[id].ans, "choice"); renderCards(); }
+      else updateMeta();
+    };
+  });
+  document.querySelectorAll(".linkbtn").forEach(el=>{
+    el.onclick=()=>{
+      const id=el.dataset.id, act=el.dataset.act;
+      if(act==="hint"||act==="why"){ const box=$(act+"-"+id); box.style.display=box.style.display==="none"?"block":"none"; }
+      else if(act==="ask"){ askDoubao(id); }
+      else if(act==="reveal"){ $("ref-"+id).style.display="block"; $("eval-"+id).style.display="flex"; }
+    };
+  });
+  document.querySelectorAll("[data-eval]").forEach(el=>{
+    el.onclick=()=>{
+      const id=el.dataset.id, val=el.dataset.eval;
+      dictSelf[id]=val;
+      recordAnswer(id, val==="ok", "dictation");
+      const ta=$("ta-"+id); if(ta) ta.disabled=true;
+      renderCards();
+    };
+  });
+}
+
+function updateMeta(){
+  const done=Object.keys(answers).length+Object.keys(dictSelf).length, total=batch.length;
+  let correct=0;
+  batch.forEach(q=>{ if(curMode==="choice"){ if(answers[q._id]===q.ans) correct++; } else if(dictSelf[q._id]==="ok") correct++; });
+  $("metaText").textContent=`已答 ${done} / ${total} 题`;
+  $("metaScore").textContent=examMode?`大考作答 ${done}/${total}`:`答对 / 掌握 ${correct} · 未过关 ${done-correct}`;
+  $("barFill").style.width=(done/total*100)+"%";
+}
+
+function askDoubao(id){
+  const q=QUESTIONS[id];
+  const lines=["我在刷 Linux/MySQL 课堂笔记题目，这道题不会，请先给我一点提示，不要直接给答案：","","【题目】"+q.q,
+    ...q.opts.map((op,k)=>`${"ABCD"[k]}. ${op}`),"","笔记范围："+NOTES[q.date].date+" "+NOTES[q.date].title,"我自己的初步思路/疑问："];
+  copyText(lines.join("\n"));
+  toast("题干已复制，去豆包对话框粘贴提问即可");
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text)); }
+  else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function submit(){
+  const done=Object.keys(answers).length+Object.keys(dictSelf).length;
+  if(done<batch.length){ if(!confirm(`还有 ${batch.length-done} 题未作答，确定交卷吗？`)) return; }
+  let correct=0; const wrongList=[];
+  batch.forEach(q=>{
+    const isOk=curMode==="choice"?answers[q._id]===q.ans:dictSelf[q._id]==="ok";
+    if(isOk) correct++; else wrongList.push(q);
+    // 大考也记录轨迹
+    if(!examMode){ recordAnswer(q._id, isOk, curMode); }
+    else { recordAnswer(q._id, isOk, "exam"); }
+  });
+  const rate=Math.round(correct/batch.length*100);
+  exams.push({t:new Date().toISOString(), total:batch.length, correct, rate, mode:examMode?"exam":"practice"});
+  if(exams.length>30) exams=exams.slice(-30);
+  store.set(EXAM_KEY,exams);
+
+  const area=$("resultArea"); area.style.display="block";
+  const msg=examMode?(rate>=90?"大考成绩优秀！":rate>=60?"大考及格，错题再巩固。":"大考没过，把错题看完再来一轮。")
+                    :(rate>=90?"很棒，掌握得很扎实！":rate>=60?"还不错，错题再巩固一下。":"别灰心，看完解析再来一批。");
+  const whyHtml=q=>Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
+  const histRows=exams.slice(-5).reverse().map((e,i)=>`<tr><td>${new Date(e.t).toLocaleString()}</td><td>${e.mode==="exam"?"大考":"练习"}</td><td>${e.correct}/${e.total}</td><td>${e.rate}%</td></tr>`).join("");
+  area.innerHTML=`
+    <div class="score">${correct} / ${batch.length}</div>
+    <div class="sub">${examMode?"🎯 大考":"本次"}正确率 ${rate}% ｜ ${msg}</div>
+    <div class="btns">
+      <button type="button" class="btn btn-primary" id="againBtn2">重新生成一批</button>
+      ${wrongList.length?`<button type="button" class="btn btn-warn" id="wrongBtn2">只刷未掌握（${wrongList.length}）</button>`:""}
+    </div>
+    ${wrongList.length?`<div class="wrong-list"><h3>❌ 错题回顾</h3>${
+      wrongList.map(q=>{
+        const your=curMode==="choice"?(answers[q._id]!==undefined?"ABCD"[answers[q._id]]:"未作答"):(dictSelf[q._id]==="no"?"自评还不会":"未作答");
+        return `<div class="wrong-item"><b>第 ${batch.indexOf(q)+1} 题：</b>${q.q}<br>你的情况：${your} ｜ 正确答案：${"ABCD"[q.ans]}. ${q.opts[q.ans]}<br><span style="color:#a7f3d0">${whyHtml(q)}</span></div>`;
+      }).join("")}</div>`:""}
+    <div class="history"><h3>📈 最近成绩</h3><table><thead><tr><th>时间</th><th>类型</th><th>得分</th><th>正确率</th></tr></thead><tbody>${histRows}</tbody></table></div>`;
+  $("quizArea").style.display="none";
+  $("againBtn").style.display="none";
+  $("wrongOnlyBtn").style.display=countUnmastered()?"":"none";
+  window.scrollTo({top:0,behavior:"smooth"});
+  $("againBtn2").onclick=()=>{ mode="all"; startBatch(false); };
+  const wb=$("wrongBtn2"); if(wb) wb.onclick=()=>{ mode="wrong"; startBatch(false); };
+}
+
+/* ===================== 背单词（默写 / 英→汉 / 汉→英 / 翻面卡） ===================== */
+function wordAll(){
+  return WORDS.flatMap(g=>g.items.map(it=>({...it,gid:g.gid,gtitle:g.title})));
+}
+function wordPool(){
+  return shuffle(wordAll().filter(w=>selected.has(w.gid)));
+}
+function wRecordKey(w){ return "w_"+w.wid; }
+function wordStatus(wid){
+  const m=masteryOf("w_"+wid);
+  if(m==="mastered") return '<span class="st st-mastered">已掌握</span>';
+  if(m==="learning") return '<span class="st st-learning">学习中</span>';
+  return "";
+}
+function buildOptions(word, dir){
+  const label = dir==="zh" ? x=>x.zhMain : x=>x.en;
+  const correct = dir==="zh" ? word.zhMain : word.en;
+  const pool=shuffle(wordAll().filter(x=>x.wid!==word.wid));
+  const seen=new Set([correct]); const others=[];
+  for(const x of pool){ const v=label(x); if(v && !seen.has(v)){ seen.add(v); others.push(v); if(others.length===3) break; } }
+  const opts=shuffle([correct,...others]);
+  return {opts, ans:opts.indexOf(correct)};
+}
+function splitZh(zh){ return String(zh).split('/').map(s=>s.trim()).filter(Boolean); }
+function wordDetail(w){
+  const parts=splitZh(w.zh);
+  const main=parts[0]||w.zh;
+  const extra=parts.slice(1).join('、');
+  return `<div class="box why word-detail">
+    <span class="lab">${w.en} · ${w.gtitle}</span>
+    <div>释义：${main}${extra?`　｜　近义 / 对照：${extra}`:''}</div>
+  </div>`;
+}
+function startWordTrain(){
+  wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false;
+  bindWordModes();
+  renderWordGroups();
+  renderWordCard();
+}
+function bindWordModes(){
+  document.querySelectorAll("#wordModes .word-mode").forEach(btn=>{
+    btn.onclick=()=>{
+      wMode=btn.dataset.wm; wIdx=0; wAnswered={}; wFlipped=false;
+      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b===btn));
+      renderWordCard();
+    };
+  });
+}
+function renderWordCard(){
+  const stage=$("wordStage"), nav=$("wordNav"), prog=$("wordProgress");
+  if(wPool.length===0){
+    prog.textContent="";
+    stage.innerHTML=`<div class="empty">所选范围没有词汇，请在上方勾选词汇单元。</div>`;
+    nav.innerHTML=""; return;
+  }
+  if(wIdx>=wPool.length){
+    prog.textContent="全部过完";
+    stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 这一轮背完啦！</div></div>`;
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="wAgainBtn">🔁 再来一轮</button>`;
+    $("wAgainBtn").onclick=()=>startWordTrain();
+    return;
+  }
+  const w=wPool[wIdx];
+  prog.textContent=`${wIdx+1} / ${wPool.length} · ${w.gtitle}`;
+  const answered = wAnswered[w.wid]!==undefined;
+  nav.innerHTML="";
+
+  if(wMode==="choiceZh" || wMode==="choiceEn"){
+    const dir = wMode==="choiceZh" ? "zh" : "en";
+    const {opts,ans}=buildOptions(w,dir);
+    const qText = dir==="zh" ? `<span class="en">${w.en}</span>` : w.zh;
+    const sub = dir==="zh" ? "这个单词的中文意思是？" : "对应的英文是？";
+    let optsHtml=opts.map((op,k)=>{
+      let mark="";
+      if(answered){ if(k===ans) mark="correct"; else if(k===wAnswered[w.wid]) mark="wrong"; }
+      return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+    }).join("");
+    stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
+    stage.querySelectorAll(".opt").forEach(el=>{
+      el.onclick=()=>{
+        if(answered) return;
+        const k=parseInt(el.dataset.k); wAnswered[w.wid]=k;
+        const ok=k===ans; recordAnswer(wRecordKey(w),ok,"word-"+dir);
+        const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
+        fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
+        $("wDetail").innerHTML=wordDetail(w);
+        stage.querySelectorAll(".opt").forEach(x=>{
+          const xk=parseInt(x.dataset.k);
+          if(xk===ans) x.classList.add("correct");
+          else if(xk===k) x.classList.add("wrong");
+          x.classList.add("disabled");
+        });
+        nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
+        $("wNextBtn").onclick=nextWord;
+      };
+    });
+  } else if(wMode==="dict"){
+    stage.innerHTML=`
+      <div class="word-question"><span class="en">${w.en}</span></div>
+      <div class="word-sub">默写中文意思，写完再对照自评</div>
+      <input class="word-input" id="wInput" placeholder="输入中文释义…">
+      <div class="word-feedback" id="wFb"></div>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="linkbtn" id="wRevealBtn">📖 对照参考答案</button>
+      </div>
+      <div class="box why" id="wRef" style="display:none;margin-top:12px">${wordDetail(w)}</div>
+      <div class="selfeval" id="wEval" style="display:none;justify-content:center">
+        <button type="button" class="btn btn-primary" id="wOkBtn">✅ 记住了</button>
+        <button type="button" class="btn btn-warn" id="wNoBtn">❌ 还不会</button>
+      </div>`;
+    $("wRevealBtn").onclick=()=>{ $("wRef").style.display="block"; $("wEval").style.display="flex"; };
+    const evalSelf=(ok)=>{ recordAnswer(wRecordKey(w),ok,"dict"); nextWord(); };
+    $("wOkBtn").onclick=()=>evalSelf(true);
+    $("wNoBtn").onclick=()=>evalSelf(false);
+  } else {
+    if(!wFlipped){
+      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="front"><span class="en">${w.en}</span></div><div class="hint">点卡片翻面看答案</div></div>`;
+    } else {
+      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="back"><b>${w.zh}</b></div><div class="hint">${w.en}</div></div>`;
+    }
+    $("wFlashCard").onclick=()=>{ wFlipped=!wFlipped; renderWordCard(); };
+    nav.innerHTML=`<button type="button" class="btn btn-warn" id="wNoBtn2">😅 忘了</button><button type="button" class="btn btn-primary" id="wYesBtn2">😎 认识</button>`;
+    $("wYesBtn2").onclick=()=>{ recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
+    $("wNoBtn2").onclick=()=>{ recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
+  }
+}
+function nextWord(){ wIdx++; wFlipped=false; renderWordCard(); }
+
+function renderWordGroups(){
+  const box=$("wordGroups"); box.innerHTML="";
+  const groups=WORDS.filter(g=>selected.has(g.gid));
+  if(groups.length===0){ box.innerHTML=`<div class="empty">未勾选任何词汇单元。</div>`; return; }
+  groups.forEach((g,gi)=>{
+    const card=document.createElement("div");
+    card.className="group-card"+(gi===0?" open":"");
+    card.innerHTML=`
+      <div class="group-head"><b>${g.title}</b><span class="cnt">${g.items.length} 词 ▾</span></div>
+      <div class="group-body">
+        ${g.items.map(it=>`<div class="wrow"><span class="en">${it.en}</span><span class="zh">${it.zh} ${wordStatus(it.wid)}</span></div>`).join("")}
+      </div>`;
+    card.querySelector(".group-head").onclick=()=>card.classList.toggle("open");
+    box.appendChild(card);
+  });
+}
+
+/* ===================== 总词表（独立浏览流程） ===================== */
+function renderAllWords(){
+  const kw=($("wordSearch").value||"").trim().toLowerCase();
+  const box=$("allWords");
+  let groups=WORDS.map(g=>({...g,items:g.items.filter(it=>!kw||it.en.toLowerCase().includes(kw)||it.zh.toLowerCase().includes(kw))}))
+    .filter(g=>g.items.length>0);
+  const active=navSel.all;
+  const shown=(active==="all")?groups:groups.filter(g=>g.gid===active);
+  const cloud=tagCloudHtml(WORDS, active, g=>g.gid);
+  if(shown.length===0){
+    box.innerHTML=cloud+`<div class="empty">没有匹配「${kw}」的词。</div>`;
+    bindTagCloud(box,"all",renderAllWords); return;
+  }
+  box.innerHTML=cloud+shown.map(g=>`
+    <div class="all-group"><h3>${g.title}（${g.items.length}）</h3>
+      ${g.items.map(it=>`<div class="all-row"><span class="en">${it.en}</span><span class="zh">${it.zh}</span></div>`).join("")}
+    </div>`).join("");
+  bindTagCloud(box,"all",renderAllWords);
+  if(!$("wordSearch").dataset.bound){
+    $("wordSearch").dataset.bound="1";
+    $("wordSearch").oninput=renderAllWords;
+  }
+}
+
+/* ===================== 命令表 / 对比表 ===================== */
+function renderCmd(){
+  const box=$("cmdView");
+  const active=navSel.cmd;
+  const shown=active==="all"?COMMAND:COMMAND.filter((g,i)=>"c"+i===active);
+  box.innerHTML=tagCloudHtml(COMMAND, active, (g,i)=>"c"+i)+shown.map(g=>`
+    <div class="cmd-group"><h3>${g.title}</h3>
+    <table><thead><tr><th style="width:46%">命令</th><th>作用 / 要点</th></tr></thead>
+    <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  bindTagCloud(box,"cmd",renderCmd);
+}
+function renderTable(){
+  const box=$("tableView");
+  const active=navSel.table;
+  const shown=active==="all"?COMPARE:COMPARE.filter((g,i)=>"t"+i===active);
+  box.innerHTML=tagCloudHtml(COMPARE, active, (g,i)=>"t"+i)+shown.map(g=>`
+    <div class="cmp-group"><h3>${g.title}</h3>
+    <table><thead><tr><th style="width:32%">概念 / 命令</th><th>要点区别</th></tr></thead>
+    <tbody>${g.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  bindTagCloud(box,"table",renderTable);
+}
+
+/* ===================== JSON 导出 / 导入 ===================== */
+function exportJSON(){
+  const data={
+    app:"蜗牛刷题系统", version:4, exportedAt:new Date().toISOString(),
+    summary:{ answered:historyCount(), mastered:countMastered(), unmastered:countUnmastered(), exams },
+    questions:QUESTIONS.map((q,i)=>({ id:i, date:q.date, type:q.type, question:q.q, answer:q.opts[q.ans], options:q.opts, record:record[i]||null }))
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`刷题记录_${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("已导出 JSON，把文件发给我即可分析薄弱点");
+}
+$("exportBtn").onclick=exportJSON;
+$("importBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data||!Array.isArray(data.questions)) throw new Error("格式不对");
+      data.questions.forEach(item=>{
+        const id=item.id; if(typeof id!=="number") return;
+        if(!record[id]) record[id]={wrong:0,right:0,streak:0,history:[]};
+        const r=record[id];
+        (item.record&&item.record.history||[]).forEach(h=>{
+          if(h&&h.t&&!r.history.some(x=>x.t===h.t)) r.history.push(h);
+        });
+        r.wrong=r.history.filter(x=>!x.ok).length;
+        r.right=r.history.filter(x=>x.ok).length;
+        let s=0; for(let i=r.history.length-1;i>=0;i--){ if(r.history[i].ok) s++; else break; }
+        r.streak=s;
+      });
+      if(Array.isArray(data.exams)) exams=data.exams;
+      store.set(REC_KEY,record); store.set(EXAM_KEY,exams);
+      refreshStatPill(); toast("记录导入成功");
+    }catch(err){ toast("导入失败："+err.message); }
+    e.target.value="";
+  };
+  reader.readAsText(f);
+};
+
+/* ===================== 事件 ===================== */
+$("startBtn").onclick=()=>{ mode="all"; startBatch(false); };
+$("reshuffleBtn").onclick=()=>{ mode="all"; startBatch(false); };
+$("againBtn").onclick=()=>{ mode="all"; startBatch(false); };
+$("wrongOnlyBtn").onclick=()=>{ mode="wrong"; startBatch(false); };
+$("examBtn").onclick=()=>{ mode="all"; startBatch(true); };
+$("submitBtn").onclick=submit;
+
+function toast(text){ const t=$("toast"); t.textContent=text; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+renderChips(); refreshStatPill();
+</script>
+</body>
+</html>

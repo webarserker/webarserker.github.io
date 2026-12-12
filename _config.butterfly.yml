@@ -13,6 +13,7 @@ menu:
   实时数据: /stats/ || fas fa-chart-line
   分类·标签: /categories/ || fas fa-folder
   文章地图: /links/ || fas fa-link
+  刷题: /quiz/ || fas fa-pencil
   累了看风景: /gallery/ || fas fa-mountain
   留言: https://my.feishu.cn/share/base/shrcnJiNhaSbDWvhsdXm6HY9WXd || fas fa-comment-dots
   关于我: /about/ || fas fa-user
