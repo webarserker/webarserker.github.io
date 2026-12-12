@@ -1540,16 +1540,17 @@ function renderCards(){
         </div>`;
     }
     const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
+    const showWhy=curMode==="choice";
     card.innerHTML=`
       <div class="top"><span class="qno">第 ${idx+1} 题</span><span>${typeTag} <span class="tag">${NOTES[q.date].date}</span></span></div>
       <div class="qtext">${q.q}</div>${body}
       <div class="actions">
         <button type="button" class="linkbtn" data-act="hint" data-id="${q._id}">💡 提示</button>
-        <button type="button" class="linkbtn" data-act="why" data-id="${q._id}">📖 看解析</button>
+        ${showWhy?`<button type="button" class="linkbtn" data-act="why" data-id="${q._id}">📖 看解析</button>`:""}
         <button type="button" class="linkbtn" data-act="ask" data-id="${q._id}">🤖 问豆包（复制题干）</button>
       </div>
       <div class="box" id="hint-${q._id}" style="display:none"><span class="lab">提示</span>${q.hint}</div>
-      <div class="box why" id="why-${q._id}" style="display:none"><span class="lab">解析</span>${whyHtml}</div>`;
+      ${showWhy?`<div class="box why" id="why-${q._id}" style="display:none"><span class="lab">解析</span>${whyHtml}</div>`:""}`;
     wrap.appendChild(card);
   });
   bindCardEvents(); updateMeta();
