@@ -1,13 +1,13 @@
 ---
 layout: false
-title: 蜗牛课堂刷题系统
+title: 鑫少刷题靶场
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蜗牛课堂刷题系统 · v4</title>
+<title>鑫少刷题靶场 · 背词 / 命令 / 易混</title>
 <style>
   :root{
     --bg:#eef3fb; --panel:#ffffff; --panel2:#f3f7fd; --line:#e3eaf4;
@@ -149,6 +149,8 @@ title: 蜗牛课堂刷题系统
   .cloud-tag.all.on{border-color:var(--accent);color:var(--accent);background:rgba(14,165,233,.1)}
   .word-detail{margin-top:12px;text-align:left}
   .word-detail .lab{font-weight:700;margin-bottom:4px}
+  .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
+  .all-row .mem,.wrow .mem{flex-basis:100%;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
 
   .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
   .toast.show{opacity:1}
@@ -181,7 +183,7 @@ title: 蜗牛课堂刷题系统
 <body>
 <div class="wrap">
   <header>
-    <h1>蜗牛课堂刷题系统 <span class="badge">v5 · 刷题 + 背词 + 命令表</span></h1>
+    <h1>鑫少刷题靶场 <span class="badge">v6 · 刷题 + 背词 + 命令表</span></h1>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词共用同一套范围选择；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
@@ -279,8 +281,14 @@ title: 蜗牛课堂刷题系统
     <div id="allWords"></div>
   </section>
 
-  <section id="cmdView" style="display:none"></section>
-  <section id="tableView" style="display:none"></section>
+  <section id="cmdView" style="display:none">
+    <input class="search-box" id="cmdSearch" placeholder="搜索命令 / 中文要点，支持英文和汉语…">
+    <div id="cmdList"></div>
+  </section>
+  <section id="tableView" style="display:none">
+    <input class="search-box" id="tableSearch" placeholder="搜索概念 / 中文要点，支持英文和汉语…">
+    <div id="tableList"></div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -549,6 +557,126 @@ const WORDS = [
     {wid:228,en:"tail",zh:"尾",zhMain:"尾"},
   ]},
 ];
+
+/* ===== 助记字典：词根拆分 / 联想 / 语境口诀（没有条目的词不显示助记块） ===== */
+const MEM = {
+  0:"联想 date（日期）只差一个字母；data 是数据。",
+  1:"联想 data（数据）；date 是日期。",
+  2:"data（数据）+ base（底座）→ 存数据的底座 = 数据库。",
+  4:"admin（管理）+ istor → 管理员，日常缩写 admin。",
+  6:"数据库里的实体：一条记录对应的现实对象。",
+  8:"tempor（时间）+ ary → 临时的；反义 permanent 永久。",
+  9:"pass（通过）+ word（词）→ 通过验证的词 = 密码。",
+  11:"gener（产生）+ ate → 生成；generate a report 生成报表。",
+  13:"serve（服务）+ er（物）→ 提供服务的机器 = 服务器；区别 service（抽象服务）。",
+  16:"inter（之间）+ face（面）→ 人和系统交互的界面 / 接口。",
+  17:"secure 安全的；前缀 in- 表否定，insecure 即不安全。",
+  18:"in（不）+ secure（安全）→ 不安全。",
+  21:"character（字符）+ set（集合）→ 字符集。",
+  25:"SQL 里表示空值，不是 0 也不是空串；判断用 IS NULL。",
+  29:"DDL 建表：CREATE TABLE。",
+  30:"DML 插入：INSERT INTO 表(列) VALUES(值)。",
+  34:"syn（一起）+ tax（排列）→ 语法，SQL 语句的写法规则。",
+  35:"local（本地）+ host（主机）→ 本机，回环地址 127.0.0.1。",
+  37:"con（一起）+ nect（系）→ 连接；connect to 连接到。",
+  38:"access 访问；access denied 访问被拒绝。",
+  41:"exist（存在）+ s → WHERE EXISTS(子查询) 判断存在。",
+  43:"query 查询；SQL = Structured Query Language 结构化查询语言。",
+  44:"DROP TABLE 删除表，DDL 操作不可回滚，慎用。",
+  45:"ALTER TABLE 改表结构；与 change / modify 近义。",
+  47:"operate（操作）+ ion → 操作；DML 数据操纵语言。",
+  50:"DEFAULT 约束给列设缺省值；默认 / 缺省。",
+  55:"decim（小数 / 十分位）+ al → 小数 / 十进制类型，存精确金额。",
+  56:"vari（变化）+ able（能…的）→ 可变的；变量。",
+  62:"in（向上）+ cre（增长）+ ment → 增长；AUTO_INCREMENT 主键自增。",
+  63:"in（不）+ correct（正确）→ 不正确。",
+  64:"column 表的列，对应 row（行）。",
+  66:"key 键：primary key 主键，foreign key 外键。",
+  67:"duplic（双）+ ate → 重复；DISTINCT 用于去重。",
+  72:"primary key 主键，唯一标识一行记录。",
+  74:"constrain（约束）+ t → 约束：主键 / 唯一 / 非空 / 外键 / check。",
+  75:"UNIQUE 约束，该列值唯一、不能重复。",
+  77:"violate（违反）+ d → 违反约束时数据库报错。",
+  79:"外键指向另一表主键，保证引用完整性。",
+  80:"reference 引用；外键 REFERENCES 另一张表。",
+  82:"child 子表（从表），对应 parent 父表（主表）。",
+  83:"RESTRICT：被引用时拒绝删除 / 修改该记录。",
+  85:"DISTINCT 去重，只返回不同的值。",
+  86:"TRIM() 去掉字符串首尾空格。",
+  87:"REPLACE() 替换字符；也泛指替换操作。",
+  89:"CURRENT_DATE 当前日期；current 当前的。",
+  91:"aggregate（聚合）+ d → 聚合的：SUM / COUNT / AVG / MAX / MIN。",
+  95:"in（不）+ valid（有效）→ 无效的。",
+  96:"LIMIT m,n 分页：m 起始行号，n 取出行数。",
+  97:"两列同名造成歧义，需写成 表名.列名 区分。",
+  98:"INNER JOIN 内连接，只保留两表匹配行；outer 外连接。",
+  99:"JOIN 连接表：inner / left / right join。",
+  100:"UNION 合并结果集并去重；UNION ALL 不去重、更快。",
+  103:"sub（子）+ query（查询）→ 子查询，嵌在 WHERE / FROM 里。",
+  104:"alias 别名；如 SELECT u.id FROM user u，u 就是别名。",
+  105:"Virtual Machine 虚拟机；VMware / VirtualBox 里跑的系统。",
+  107:"directory 目录，缩写 dir；ls 查看目录内容。",
+  110:"attribute 属性：文件属性、HTML 标签属性。",
+  115:"source 源，缩写 src；source 目录、报文源地址。",
+  116:"destination 目标，缩写 dest；与 source 相对。",
+  118:"echo 回显：echo hello 打印到屏幕，也可重定向写文件。",
+  121:"binary 二进制；可执行文件、二进制安装包。",
+  124:"time（时间）+ out（耗尽）→ 超时。",
+  126:"route 路由；router 路由器。",
+  130:"LISTENING 端口监听状态，正在等待接入连接。",
+  131:"ESTABLISHED 连接已建立，正在通信。",
+  134:"static 静态；static IP 手动固定，区别动态分配 DHCP。",
+  135:"gateway 网关，主机出网的出口地址。",
+  140:"mask 掩码；子网掩码 netmask。",
+  143:"exploit 漏洞利用，指攻击载荷 / 利用代码。",
+  144:"vulner（伤口）+ able → 有漏洞的、脆弱的。",
+  145:"process 进程；ps 命令查看进程。",
+  146:"encrypt（加密）+ ed → 已加密的；decrypt 解密。",
+  147:"shark 鲨鱼；Wireshark 抓包工具，图标就是鲨鱼。",
+  148:"capture 捕获；抓包即 packet capture。",
+  150:"filter 过滤器，写抓包过滤表达式。",
+  153:"range 范围：IP 范围、端口范围。",
+  156:"Ethernet 以太网，局域网二层协议。",
+  158:"Resolution 解析；ARP 地址解析。",
+  159:"protocol 协议：TCP/IP、HTTP 等。",
+  160:"broad（广）+ cast（投）→ 广播，一对多发送。",
+  161:"request 请求，客户端发出去的报文。",
+  162:"reply 应答，服务器回包；对应 response。",
+  163:"spoof 欺骗；IP / MAC 欺骗即伪造身份。",
+  166:"forward 转发、向前；报文转发到下一跳。",
+  171:"un（不）+ reach（到达）+ able → 不可达。",
+  172:"re（再）+ direct（引导）→ 重定向；HTTP 301 / 302。",
+  174:"flood 洪水；洪泛攻击即刷大量报文淹没目标。",
+  175:"deny 拒绝；Access Denied 拒绝访问。",
+  178:"ack 是 acknowledgement 缩写；TCP 的 ACK 确认应答。",
+  179:"synchronized 同步；TCP 三次握手同步序号。",
+  182:"payload 载荷，报文里真正传输的数据部分。",
+  184:"data + gram（报文）→ 数据报；UDP 无连接数据报。",
+  186:"response 响应，服务器回包；对应 request。",
+  188:"URI 统一资源标识符，URL 是它的子集。",
+  189:"URL 统一资源定位符，就是浏览器里的网址。",
+  192:"User-Agent 简称 UA，标识浏览器 / 客户端身份的请求头。",
+  194:"401 Unauthorized 未授权，需要先登录；区别 403 Forbidden。",
+  195:"403 Forbidden 禁止访问：已登录但权限不足。",
+  197:"encrypt 加密；名词 cipher 密码 / 密码算法。",
+  198:"de（去掉）+ crypt（隐藏）→ 解密。",
+  199:"private 私有的；私钥 private key，对应 public 公钥。",
+  200:"public 公共的；公钥 public key，可公开给对方。",
+  201:"数字签名：私钥签名、公钥验签，防篡改与抵赖。",
+  203:"certificate 证书；HTTPS 的 SSL/TLS 证书，由 CA 签发。",
+  204:"handshake 握手；TLS 握手建立加密通道。",
+  205:"Authority 颁发机构；CA = Certificate Authority 证书中心。",
+  207:"kernel 内核，Linux 内核管理硬件与进程调度。",
+  216:"link 链接；软链接 ln -s。",
+  220:"session 会话，一次登录连接周期。",
+  222:"ancestor 祖先，指目录的上级链。",
+  223:"recurse（回跑）+ ive → 递归；ls -R、cp -r 递归处理目录。",
+  224:"force 强制；rm -f 强制删除、不弹提示。",
+  226:"over（覆盖）+ ride（骑）→ 覆盖、优先于。",
+  227:"head 看文件前几行；对应 tail 看末尾。",
+  228:"tail 看文件末尾；tail -f 实时追踪日志。"
+};
+function memOf(wid){ return MEM[wid]||""; }
 
 const QUESTIONS = [
 /* ==================== 12-07 d17 ==================== */
@@ -1482,9 +1610,11 @@ function wordDetail(w){
   const parts=splitZh(w.zh);
   const main=parts[0]||w.zh;
   const extra=parts.slice(1).join('、');
+  const mem=memOf(w.wid);
   return `<div class="box why word-detail">
     <span class="lab">${w.en} · ${w.gtitle}</span>
     <div>释义：${main}${extra?`　｜　近义 / 对照：${extra}`:''}</div>
+    ${mem?`<div class="mem">💡 助记：${mem}</div>`:''}
   </div>`;
 }
 function startWordTrain(){
@@ -1572,7 +1702,8 @@ function renderWordCard(){
     if(!wFlipped){
       stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="front"><span class="en">${w.en}</span></div><div class="hint">点卡片翻面看答案</div></div>`;
     } else {
-      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="back"><b>${w.zh}</b></div><div class="hint">${w.en}</div></div>`;
+      const mem=memOf(w.wid);
+      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="back"><b>${w.zh}</b>${mem?`<div style="margin-top:8px;font-size:13px;line-height:1.6;opacity:.9">💡 ${mem}</div>`:''}</div><div class="hint">${w.en}</div></div>`;
     }
     $("wFlashCard").onclick=()=>{ wFlipped=!wFlipped; renderWordCard(); };
     nav.innerHTML=`<button type="button" class="btn btn-warn" id="wNoBtn2">😅 忘了</button><button type="button" class="btn btn-primary" id="wYesBtn2">😎 认识</button>`;
@@ -1592,7 +1723,7 @@ function renderWordGroups(){
     card.innerHTML=`
       <div class="group-head"><b>${g.title}</b><span class="cnt">${g.items.length} 词 ▾</span></div>
       <div class="group-body">
-        ${g.items.map(it=>`<div class="wrow"><span class="en">${it.en}</span><span class="zh">${it.zh} ${wordStatus(it.wid)}</span></div>`).join("")}
+        ${g.items.map(it=>`<div class="wrow"><span class="en">${it.en}</span><span class="zh">${it.zh} ${wordStatus(it.wid)}</span>${memOf(it.wid)?`<span class="mem">💡 ${memOf(it.wid)}</span>`:''}</div>`).join("")}
       </div>`;
     card.querySelector(".group-head").onclick=()=>card.classList.toggle("open");
     box.appendChild(card);
@@ -1614,7 +1745,7 @@ function renderAllWords(){
   }
   box.innerHTML=cloud+shown.map(g=>`
     <div class="all-group"><h3>${g.title}（${g.items.length}）</h3>
-      ${g.items.map(it=>`<div class="all-row"><span class="en">${it.en}</span><span class="zh">${it.zh}</span></div>`).join("")}
+      ${g.items.map(it=>`<div class="all-row"><span class="en">${it.en}</span><span class="zh">${it.zh}</span>${memOf(it.wid)?`<span class="mem">💡 ${memOf(it.wid)}</span>`:''}</div>`).join("")}
     </div>`).join("");
   bindTagCloud(box,"all",renderAllWords);
   if(!$("wordSearch").dataset.bound){
@@ -1625,30 +1756,46 @@ function renderAllWords(){
 
 /* ===================== 命令表 / 对比表 ===================== */
 function renderCmd(){
-  const box=$("cmdView");
+  const box=$("cmdList");
+  const kw=($("cmdSearch").value||"").trim().toLowerCase();
   const active=navSel.cmd;
-  const shown=active==="all"?COMMAND:COMMAND.filter((g,i)=>"c"+i===active);
-  box.innerHTML=tagCloudHtml(COMMAND, active, (g,i)=>"c"+i)+shown.map(g=>`
+  const base=active==="all"?COMMAND:COMMAND.filter((g,i)=>"c"+i===active);
+  const groups=base.map(g=>({...g,rows:g.rows.filter(r=>!kw||r[0].toLowerCase().includes(kw)||r[1].toLowerCase().includes(kw))})).filter(g=>g.rows.length>0);
+  const cloud=tagCloudHtml(COMMAND, active, (g,i)=>"c"+i);
+  if(groups.length===0){
+    box.innerHTML=cloud+`<div class="empty">没有匹配「${kw}」的命令。</div>`;
+    bindTagCloud(box,"cmd",renderCmd); return;
+  }
+  box.innerHTML=cloud+groups.map(g=>`
     <div class="cmd-group"><h3>${g.title}</h3>
     <table><thead><tr><th style="width:46%">命令</th><th>作用 / 要点</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
+  if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; $("cmdSearch").oninput=renderCmd; }
 }
 function renderTable(){
-  const box=$("tableView");
+  const box=$("tableList");
+  const kw=($("tableSearch").value||"").trim().toLowerCase();
   const active=navSel.table;
-  const shown=active==="all"?COMPARE:COMPARE.filter((g,i)=>"t"+i===active);
-  box.innerHTML=tagCloudHtml(COMPARE, active, (g,i)=>"t"+i)+shown.map(g=>`
+  const base=active==="all"?COMPARE:COMPARE.filter((g,i)=>"t"+i===active);
+  const groups=base.map(g=>({...g,rows:g.rows.filter(r=>!kw||r[0].toLowerCase().includes(kw)||r[1].toLowerCase().includes(kw))})).filter(g=>g.rows.length>0);
+  const cloud=tagCloudHtml(COMPARE, active, (g,i)=>"t"+i);
+  if(groups.length===0){
+    box.innerHTML=cloud+`<div class="empty">没有匹配「${kw}」的概念。</div>`;
+    bindTagCloud(box,"table",renderTable); return;
+  }
+  box.innerHTML=cloud+groups.map(g=>`
     <div class="cmp-group"><h3>${g.title}</h3>
     <table><thead><tr><th style="width:32%">概念 / 命令</th><th>要点区别</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"table",renderTable);
+  if(!$("tableSearch").dataset.bound){ $("tableSearch").dataset.bound="1"; $("tableSearch").oninput=renderTable; }
 }
 
 /* ===================== JSON 导出 / 导入 ===================== */
 function exportJSON(){
   const data={
-    app:"蜗牛刷题系统", version:4, exportedAt:new Date().toISOString(),
+    app:"鑫少刷题靶场", version:6, exportedAt:new Date().toISOString(),
     summary:{ answered:historyCount(), mastered:countMastered(), unmastered:countUnmastered(), exams },
     questions:QUESTIONS.map((q,i)=>({ id:i, date:q.date, type:q.type, question:q.q, answer:q.opts[q.ans], options:q.opts, record:record[i]||null }))
   };
