@@ -163,6 +163,7 @@ title: 鑫少刷题靶场
   .cmd-group,.cmp-group{overflow-x:auto}
   td:first-child{white-space:normal}
   td code{white-space:normal;word-break:break-word}
+  td code.ex{background:var(--panel);color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6}
   @media (max-width:600px){
     .wrap{padding:0 12px}
     header{padding:20px 0 14px}
@@ -1208,86 +1209,86 @@ const COMPARE = [
 /* ===================== 命令速查表 ===================== */
 const COMMAND = [
   {title:"📦 下载安装 / 进程 / 网络（12-07）", rows:[
-    ["yum -y install 包名","在线安装，自动解决依赖"],
-    ["yum remove 包名","卸载软件"],
-    ["rpm -ivh 包.rpm","离线安装 rpm 包"],
-    ["rpm -qa","列出所有 rpm 安装包"],
-    ["rpm -e --nodeps 包名","卸载且不卸载依赖包"],
-    ["ps -ef / ps aux","查看进程（Unix / BSD 风格）"],
-    ["top","动态进程监控，P 按 CPU、M 按内存排序"],
-    ["pgrep -l 名称","按名称搜索进程"],
-    ["kill -9 PID","强制终止指定进程"],
-    ["命令 &","放入后台运行"],
-    ["jobs -l","查看后台 / 挂起任务"],
-    ["fg 序号","把挂起进程恢复到前台"],
-    ["netstat -anpt","查看端口与对应进程（net-tools）"],
-    ["ss -anp","查看端口与进程（iproute2）"],
-    ["ifconfig / ip addr","查看网卡 IP、MAC"],
-    ["ping -c 1 -w 1 IP","检测网络连通性"],
-    ["traceroute 域名","路由跳转追踪"],
-    ["nslookup 域名","DNS 域名解析"],
-    ["tcpdump -i 网卡","抓包嗅探，-w 存 pcap 文件"],
-    ["ssh-keygen","生成 SSH 公钥 / 私钥对"],
-    ["scp 本地文件 root@IP:/路径","上传文件到服务器"],
-    ["systemctl start/stop/restart/enable/disable 服务","服务启动 / 停止 / 重启 / 自启 / 禁用"],
-    ["tar -zcvf 包.tar.gz *","gzip 打包压缩"],
-    ["tar -zxvf 包.tar.gz -C /opt","解压到指定目录"]
+    ["yum -y install 包名","在线安装，自动解决依赖","yum -y install nginx"],
+    ["yum remove 包名","卸载软件","yum remove nginx"],
+    ["rpm -ivh 包.rpm","离线安装 rpm 包","rpm -ivh jdk-17.rpm"],
+    ["rpm -qa","列出所有 rpm 安装包","rpm -qa | grep mariadb"],
+    ["rpm -e --nodeps 包名","卸载且不卸载依赖包","rpm -e --nodeps httpd"],
+    ["ps -ef / ps aux","查看进程（Unix / BSD 风格）","ps -ef | grep nginx"],
+    ["top","动态进程监控，P 按 CPU、M 按内存排序","top 进入后按 P / M 排序"],
+    ["pgrep -l 名称","按名称搜索进程","pgrep -l sshd"],
+    ["kill -9 PID","强制终止指定进程","kill -9 1234"],
+    ["命令 &","放入后台运行","sleep 300 &"],
+    ["jobs -l","查看后台 / 挂起任务","jobs -l"],
+    ["fg 序号","把挂起进程恢复到前台","fg 1"],
+    ["netstat -anpt","查看端口与对应进程（net-tools）","netstat -anpt | grep :80"],
+    ["ss -anp","查看端口与进程（iproute2）","ss -anp | grep :22"],
+    ["ifconfig / ip addr","查看网卡 IP、MAC","ip addr"],
+    ["ping -c 1 -w 1 IP","检测网络连通性","ping -c 3 192.168.1.1"],
+    ["traceroute 域名","路由跳转追踪","traceroute www.baidu.com"],
+    ["nslookup 域名","DNS 域名解析","nslookup www.baidu.com"],
+    ["tcpdump -i 网卡","抓包嗅探，-w 存 pcap 文件","tcpdump -i eth0 -w http.pcap"],
+    ["ssh-keygen","生成 SSH 公钥 / 私钥对","ssh-keygen -t rsa -b 4096"],
+    ["scp 本地文件 root@IP:/路径","上传文件到服务器","scp ./a.txt root@192.168.1.10:/opt/"],
+    ["systemctl start/stop/restart/enable/disable 服务","服务启动 / 停止 / 重启 / 自启 / 禁用","systemctl restart nginx && systemctl enable nginx"],
+    ["tar -zcvf 包.tar.gz *","gzip 打包压缩","tar -zcvf backup.tar.gz /opt/data"],
+    ["tar -zxvf 包.tar.gz -C /opt","解压到指定目录","tar -zxvf backup.tar.gz -C /opt"]
   ]},
   {title:"🔥 防火墙（12-08）", rows:[
-    ["iptables -t 表 -L","查看规则列表"],
-    ["iptables -A/-I 链","链尾追加 / 链首插入规则"],
-    ["iptables -D 链 序号","删除指定规则"],
-    ["iptables -F 链","清空链中规则"],
-    ["iptables-save > /etc/sysconfig/iptables","把内存规则持久化到配置文件"],
-    ["firewall-cmd --add-port=端口/tcp --permanent","永久放行端口"],
-    ["firewall-cmd --reload","重载防火墙使永久规则生效"],
-    ["firewall-cmd --list-all","查看当前区域配置"],
-    ["DNAT：iptables -t nat -I PREROUTING -p tcp --dport 端口 -d 目的IP -j DNAT --to-destination 内网IP:端口","路由前改目的地址，外网访问内网"],
-    ["SNAT：iptables -t nat -I POSTROUTING -s 内网IP -j SNAT --to-source 公网IP","路由后改源地址，内网访问外网"]
+    ["iptables -t 表 -L","查看规则列表","iptables -t filter -L -n"],
+    ["iptables -A/-I 链","链尾追加 / 链首插入规则","iptables -A INPUT -p tcp --dport 80 -j ACCEPT"],
+    ["iptables -D 链 序号","删除指定规则","iptables -D INPUT 3"],
+    ["iptables -F 链","清空链中规则","iptables -F INPUT"],
+    ["iptables-save > /etc/sysconfig/iptables","把内存规则持久化到配置文件","iptables-save > /etc/sysconfig/iptables"],
+    ["firewall-cmd --add-port=端口/tcp --permanent","永久放行端口","firewall-cmd --add-port=8080/tcp --permanent"],
+    ["firewall-cmd --reload","重载防火墙使永久规则生效","firewall-cmd --reload"],
+    ["firewall-cmd --list-all","查看当前区域配置","firewall-cmd --list-all"],
+    ["DNAT：iptables -t nat -I PREROUTING -p tcp --dport 端口 -d 目的IP -j DNAT --to-destination 内网IP:端口","路由前改目的地址，外网访问内网","iptables -t nat -I PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.20:80"],
+    ["SNAT：iptables -t nat -I POSTROUTING -s 内网IP -j SNAT --to-source 公网IP","路由后改源地址，内网访问外网","iptables -t nat -I POSTROUTING -s 192.168.1.0/24 -j SNAT --to-source 公网IP"]
   ]},
   {title:"🐚 Shell 脚本（12-09）", rows:[
-    ["sh / source / . 脚本","sh 新进程执行；source(.) 当前进程执行"],
-    ["chmod +x 脚本","授权可执行，再用 ./脚本 运行"],
-    ["export 变量","定义全局环境变量"],
-    ["unset 变量","销毁变量"],
-    ["readonly 变量","定义只读变量（不可改、不可 unset）"],
-    ["read -p \"提示\" 变量","从键盘输入赋值"],
-    ["$# / $* / $? / $0 / $$","参数个数 / 全部参数 / 状态码 / 脚本名 / 进程PID"],
-    ["arr=(元素1 元素2)","定义数组"],
-    ["${arr[*]} / ${#arr[@]}","取全部元素 / 元素个数"],
-    ["function 名(){ … }","定义函数，返回值用 $? 获取"],
-    ["break / continue / exit","跳出整个循环 / 进入下次循环 / 退出脚本"]
+    ["sh / source / . 脚本","sh 新进程执行；source(.) 当前进程执行","source ./env.sh"],
+    ["chmod +x 脚本","授权可执行，再用 ./脚本 运行","chmod +x deploy.sh && ./deploy.sh"],
+    ["export 变量","定义全局环境变量","export JAVA_HOME=/opt/jdk17"],
+    ["unset 变量","销毁变量","unset JAVA_HOME"],
+    ["readonly 变量","定义只读变量（不可改、不可 unset）","readonly PI=3.14"],
+    ["read -p \"提示\" 变量","从键盘输入赋值","read -p '输入名字: ' name"],
+    ["$# / $* / $? / $0 / $$","参数个数 / 全部参数 / 状态码 / 脚本名 / 进程PID","脚本内 echo $0 $# $?"],
+    ["arr=(元素1 元素2)","定义数组","arr=(nginx docker mysql)"],
+    ["${arr[*]} / ${#arr[@]}","取全部元素 / 元素个数","echo ${arr[*]} ${#arr[@]}"],
+    ["function 名(){ … }","定义函数，返回值用 $? 获取","hello(){ echo hi; }"],
+    ["break / continue / exit","跳出整个循环 / 进入下次循环 / 退出脚本","for i in {1..5}; do [ $i -eq 3 ] && break; done"]
   ]},
   {title:"⏰ Docker + 定时任务（12-10）", rows:[
-    ["docker pull 镜像:tag","下载镜像"],
-    ["docker images","查看镜像列表"],
-    ["docker rmi 镜像","删除镜像"],
-    ["docker load -i 包.tar","导入离线镜像"],
-    ["docker save -o 包.tar 镜像","导出镜像为 tar"],
-    ["docker run -d --name 名 -v 挂载 -p 端口 镜像","创建并后台运行容器"],
-    ["docker ps / docker ps -a","查看运行中 / 所有容器"],
-    ["docker exec -it 容器 /bin/bash","进入容器内部"],
-    ["docker stop/start/restart/rm 容器","停止 / 启动 / 重启 / 删除容器"],
-    ["at now+1minute","添加一次性任务"],
-    ["atq / atrm 编号","查看 / 删除 at 任务"],
-    ["crontab -e / -l / -r / -u 用户","编辑 / 列出 / 删除 / 指定用户周期任务"],
-    ["*/5 * * * * 命令","每 5 分钟执行一次"]
+    ["docker pull 镜像:tag","下载镜像","docker pull nginx:1.25"],
+    ["docker images","查看镜像列表","docker images"],
+    ["docker rmi 镜像","删除镜像","docker rmi nginx:1.25"],
+    ["docker load -i 包.tar","导入离线镜像","docker load -i nginx.tar"],
+    ["docker save -o 包.tar 镜像","导出镜像为 tar","docker save -o nginx.tar nginx:1.25"],
+    ["docker run -d --name 名 -v 挂载 -p 端口 镜像","创建并后台运行容器","docker run -d --name web -p 8080:80 nginx"],
+    ["docker ps / docker ps -a","查看运行中 / 所有容器","docker ps -a"],
+    ["docker exec -it 容器 /bin/bash","进入容器内部","docker exec -it web /bin/bash"],
+    ["docker stop/start/restart/rm 容器","停止 / 启动 / 重启 / 删除容器","docker restart web && docker rm web"],
+    ["at now+1minute","添加一次性任务","echo 'echo hi' | at now+1 minute"],
+    ["atq / atrm 编号","查看 / 删除 at 任务","atq && atrm 1"],
+    ["crontab -e / -l / -r / -u 用户","编辑 / 列出 / 删除 / 指定用户周期任务","crontab -l"],
+    ["*/5 * * * * 命令","每 5 分钟执行一次","*/5 * * * * /opt/backup.sh"]
   ]},
   {title:"🗄️ MySQL（12-11）", rows:[
-    ["mysql -uroot -p密码 -P端口 -h主机","命令行连接数据库"],
-    ["show databases; / use 库名; / show tables;","查看所有库 / 切换库 / 查看表"],
-    ["create/drop database 库名","创建 / 删除数据库"],
-    ["create table / desc 表 / drop table","建表 / 查看表结构 / 删表"],
-    ["insert into 表(列) values(值)","新增数据"],
-    ["update 表 set 列=值 where 条件","更新数据"],
-    ["delete from 表 where 条件","按条件删除行（DML）"],
-    ["truncate table 表","整表清空（DDL，自增复位）"],
-    ["select 列 from 表 where … order by … limit m,n","查询 / 条件 / 排序 / 分页"],
-    ["like '%A%' / '__A%'","模糊查询：% 任意长度，_ 一个字符"],
-    ["select distinct 列","结果去重"],
-    ["grant 权限 on 库.表 to 用户@'主机'","授权"],
-    ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限"],
-    ["flush privileges;","刷新权限使其生效"]
+    ["mysql -uroot -p密码 -P端口 -h主机","命令行连接数据库","mysql -uroot -p123456 -h127.0.0.1"],
+    ["show databases; / use 库名; / show tables;","查看所有库 / 切换库 / 查看表","use testdb; show tables;"],
+    ["create/drop database 库名","创建 / 删除数据库","create database blog default charset utf8mb4;"],
+    ["create table / desc 表 / drop table","建表 / 查看表结构 / 删表","desc student;"],
+    ["insert into 表(列) values(值)","新增数据","insert into student(name,age) values('Tom',20);"],
+    ["update 表 set 列=值 where 条件","更新数据","update student set age=21 where id=1;"],
+    ["delete from 表 where 条件","按条件删除行（DML）","delete from student where id=9;"],
+    ["truncate table 表","整表清空（DDL，自增复位）","truncate table student;"],
+    ["select 列 from 表 where … order by … limit m,n","查询 / 条件 / 排序 / 分页","select * from student order by id limit 0,10;"],
+    ["like '%A%' / '__A%'","模糊查询：% 任意长度，_ 一个字符","select * from student where name like '%o%';"],
+    ["select distinct 列","结果去重","select distinct major from student;"],
+    ["grant 权限 on 库.表 to 用户@'主机'","授权","grant all on blog.* to 'app'@'%' identified by 'pwd';"],
+    ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限","revoke all on blog.* from 'app'@'%';"],
+    ["flush privileges;","刷新权限使其生效","flush privileges;"]
   ]}
 ];
 
@@ -1760,7 +1761,7 @@ function renderCmd(){
   const kw=($("cmdSearch").value||"").trim().toLowerCase();
   const active=navSel.cmd;
   const base=active==="all"?COMMAND:COMMAND.filter((g,i)=>"c"+i===active);
-  const groups=base.map(g=>({...g,rows:g.rows.filter(r=>!kw||r[0].toLowerCase().includes(kw)||r[1].toLowerCase().includes(kw))})).filter(g=>g.rows.length>0);
+  const groups=base.map(g=>({...g,rows:g.rows.filter(r=>!kw||r[0].toLowerCase().includes(kw)||r[1].toLowerCase().includes(kw)||(r[2]||"").toLowerCase().includes(kw))})).filter(g=>g.rows.length>0);
   const cloud=tagCloudHtml(COMMAND, active, (g,i)=>"c"+i);
   if(groups.length===0){
     box.innerHTML=cloud+`<div class="empty">没有匹配「${kw}」的命令。</div>`;
@@ -1768,8 +1769,8 @@ function renderCmd(){
   }
   box.innerHTML=cloud+groups.map(g=>`
     <div class="cmd-group"><h3>${g.title}</h3>
-    <table><thead><tr><th style="width:46%">命令</th><th>作用 / 要点</th></tr></thead>
-    <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
+    <table><thead><tr><th style="width:28%">命令</th><th style="width:34%">作用 / 要点</th><th>使用示例</th></tr></thead>
+    <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code class="ex">${r[2]||"—"}</code></td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
   if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; $("cmdSearch").oninput=renderCmd; }
 }
