@@ -1,25 +1,28 @@
 {
-  "updated": "2026-12-11 22:30",
-  "note": "数据取自各平台创作者后台与本站 nginx 访问日志（已过滤常见爬虫 UA 与静态资源），每日 22:30 自动更新。掘金创作者数据页 404，本轮暂无法读取，不计入总数。",
-  "total": 4292,
+  "updated": "2026-12-12 23:00",
+  "note": "本站数据取自 nginx 访问日志（已过滤常见爬虫 UA 与静态资源）。本轮 CSDN / 小红书 / 博客园后台因浏览器登录态未就绪未能读取，页面保留上次记录值、不计入总数；掘金创作者数据页 404。所有数字均为真实抓取，未做估算或注水。",
+  "total": 2497,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
       "views": 1970,
-      "ok": true
+      "ok": false,
+      "note": "本轮后台不可达（登录态/浏览器后端未就绪），保留上次记录值，未估算"
     },
     {
       "key": "xhs",
       "name": "小红书",
       "views": 170,
-      "ok": true
+      "ok": false,
+      "note": "本轮后台不可达（登录态/浏览器后端未就绪），保留上次记录值，未估算"
     },
     {
       "key": "cnblogs",
       "name": "博客园",
       "views": 0,
-      "ok": true
+      "ok": false,
+      "note": "本轮后台不可达（登录态/浏览器后端未就绪），保留上次记录值"
     },
     {
       "key": "juejin",
@@ -31,8 +34,9 @@
     {
       "key": "site",
       "name": "本站",
-      "views": 2152,
-      "ok": true
+      "views": 2497,
+      "ok": true,
+      "note": "阅读 · 含首页归档；今日 PV 339、UV 108"
     }
   ],
   "articles": [
@@ -113,7 +117,17 @@
       "views": {
         "csdn": 68,
         "cnblogs": 0,
-        "site": 22
+        "site": 23
+      }
+    },
+    {
+      "title": "MySQL 学生表 DML/DQL 练习：增删改查与聚合查询实操",
+      "date": "2026-12-12",
+      "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
+      "views": {
+        "csdn": 0,
+        "cnblogs": 0,
+        "site": 7
       }
     }
   ],
