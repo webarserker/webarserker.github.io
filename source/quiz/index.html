@@ -10,39 +10,40 @@ title: 鑫少刷题靶场
 <title>鑫少刷题靶场 · 背词 / 命令 / 易混</title>
 <style>
   :root{
-    --bg:#eef3fb; --panel:#ffffff; --panel2:#f3f7fd; --line:#e3eaf4;
-    --txt:#1f2a37; --sub:#64748b; --accent:#0ea5e9; --ok:#10b981; --bad:#ef4444;
-    --warn:#f59e0b; --word:#8b5cf6; --radius:16px;
+    --bg:#f4f8ff; --panel:#ffffff; --panel2:#f4f8fe; --line:#e6edf7;
+    --txt:#17202e; --sub:#5b6b82; --accent:#3b82f6; --accent2:#06b6d4;
+    --ok:#10b981; --bad:#ef4444; --warn:#f59e0b; --word:#8b5cf6; --radius:18px;
+    --shadow:0 2px 14px rgba(30,64,175,.08);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:linear-gradient(180deg,#e8f1fb 0%,#f6f8fc 320px,#f6f8fc 100%);color:var(--txt);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  body{background:linear-gradient(160deg,#eaf4ff 0%,#f2faf5 38%,#f7f2ff 72%,#eef6ff 100%);background-attachment:fixed;color:var(--txt);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .wrap{max-width:880px;margin:0 auto;padding:0 18px}
   header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
-  header h1{font-size:24px;letter-spacing:.5px}
+  header h1{font-size:24px;letter-spacing:.5px;background:linear-gradient(120deg,#2563eb,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--sub);margin-top:6px;font-size:14px}
-  .badge{display:inline-block;background:rgba(14,165,233,.12);color:var(--accent);border:1px solid rgba(14,165,233,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
+  .badge{display:inline-block;background:linear-gradient(120deg,rgba(59,130,246,.12),rgba(6,182,212,.12));color:var(--accent);border:1px solid rgba(59,130,246,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
 
   .tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:var(--panel2);color:var(--sub);border-radius:10px;padding:9px 16px;cursor:pointer;font-size:14px}
-  .tab.on{border-color:var(--accent);color:#fff;background:var(--accent)}
+  .tab{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:12px;padding:9px 16px;cursor:pointer;font-size:14px;box-shadow:var(--shadow);transition:.15s}
+  .tab.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2))}
 
-  .controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0}
+  .controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;box-shadow:var(--shadow)}
   .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;cursor:pointer;user-select:none;font-size:13px;transition:.15s}
+  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;cursor:pointer;user-select:none;font-size:13px;transition:.15s}
   .chip b{display:block;font-size:13px}
   .chip span{color:var(--sub);font-size:12px}
-  .chip.on{border-color:var(--accent);background:rgba(14,165,233,.12);color:var(--txt)}
+  .chip.on{border-color:var(--accent);background:linear-gradient(120deg,rgba(59,130,246,.1),rgba(6,182,212,.1));color:var(--txt);box-shadow:0 2px 8px rgba(59,130,246,.15)}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   select,button{font-family:inherit;font-size:14px}
-  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-  .btn{border:none;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600;transition:.15s}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{filter:brightness(1.08)}
-  .btn-ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+  select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:var(--shadow)}
+  .btn{border:none;border-radius:12px;padding:10px 18px;cursor:pointer;font-weight:600;transition:.15s}
+  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.25)}
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:var(--shadow)}
   .btn-ghost:hover{border-color:var(--accent)}
   .btn-warn{background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.4)}
-  .btn-exam{background:linear-gradient(135deg,#f87171,#c084fc);color:#fff}
+  .btn-exam{background:linear-gradient(120deg,#fb7185,#a855f7);color:#fff;box-shadow:0 4px 14px rgba(168,85,247,.25)}
   .stat-pill{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
   .stat-pill b{color:var(--accent)}
 
@@ -50,15 +51,15 @@ title: 鑫少刷题靶场
   .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
 
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
   .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
   .qno{color:var(--accent);font-weight:700;font-size:14px;white-space:nowrap}
   .tag{color:var(--sub);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}
   .type-word{color:var(--word);border-color:rgba(192,132,252,.4)}
   .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
   .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.12s}
-  .opt:hover{border-color:var(--accent)}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px 13px;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--accent);background:var(--panel);transform:translateY(-1px)}
   .opt .k{font-weight:700;color:var(--sub);width:20px;flex:none}
   .opt.correct{border-color:var(--ok);background:rgba(16,185,129,.1)}
   .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.08)}
@@ -74,7 +75,7 @@ title: 鑫少刷题靶场
   textarea:focus{outline:none;border-color:var(--accent)}
   .selfeval{display:flex;gap:10px;margin-top:10px}
 
-  .result{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;margin-top:10px}
+  .result{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;margin-top:10px;box-shadow:var(--shadow)}
   .result .score{font-size:34px;font-weight:800;color:var(--accent)}
   .result .sub{color:var(--sub);margin:8px 0 18px}
   .result .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -86,7 +87,7 @@ title: 鑫少刷题靶场
   .history h3{font-size:15px;margin-bottom:10px}
   .history table{font-size:13px}
 
-  .cmp-group,.cmd-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .cmp-group,.cmd-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
   .cmp-group h3,.cmd-group h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
@@ -96,12 +97,12 @@ title: 鑫少刷题靶场
 
   /* 词汇翻面卡 */
   .flash{max-width:560px;margin:24px auto}
-  .flash-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:.2s}
+  .flash-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
   .flash-card .front{font-size:22px;font-weight:700;color:var(--word)}
   .flash-card .back{font-size:17px;color:var(--txt)}
   .flash-card .hint{color:var(--sub);font-size:13px;margin-top:10px}
   .flash-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
-  .flash-mode.on{border-color:var(--accent);color:var(--accent);background:rgba(14,165,233,.12)}
+  .flash-mode.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.12)}
   .btn,.chip,.opt,.linkbtn,.flash-mode{cursor:pointer}
   .flash-progress{color:var(--sub);font-size:13px;text-align:center;margin-bottom:12px}
 
@@ -119,7 +120,7 @@ title: 鑫少刷题靶场
   .word-feedback.ok{color:var(--ok)} .word-feedback.bad{color:var(--bad)}
   .word-nav{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
   .group-list{margin-top:20px;display:flex;flex-direction:column;gap:12px}
-  .group-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .group-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
   .group-head b{font-size:14.5px}
   .group-head .cnt{color:var(--sub);font-size:12px}
@@ -133,7 +134,7 @@ title: 鑫少刷题靶场
   .st-learning{color:var(--warn);background:rgba(245,158,11,.12)}
   /* ===== 总词表 ===== */
   .search-box{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;margin-bottom:16px}
-  .all-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .all-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
   .all-group h3{padding:14px 16px;font-size:14.5px;color:var(--accent)}
   .all-group .all-row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px dashed var(--line);font-size:13.5px;flex-wrap:wrap}
   .all-row .en{font-weight:600}
@@ -146,7 +147,7 @@ title: 鑫少刷题靶场
   .cloud-tag:hover{opacity:1;transform:translateY(-1px)}
   .cloud-tag.on{outline:2px solid var(--txt);opacity:1}
   .cloud-tag.all{background:var(--panel2);color:var(--txt);border:1px solid var(--line);opacity:1}
-  .cloud-tag.all.on{border-color:var(--accent);color:var(--accent);background:rgba(14,165,233,.1)}
+  .cloud-tag.all.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.1)}
   .word-detail{margin-top:12px;text-align:left}
   .word-detail .lab{font-weight:700;margin-bottom:4px}
   .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
@@ -180,7 +181,7 @@ title: 鑫少刷题靶场
     .flash-card .front{font-size:19px}
     .opt{padding:10px 11px}
   }
-  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.18);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
+  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
@@ -190,7 +191,7 @@ title: 鑫少刷题靶场
 <div class="wrap">
   <header>
     <h1>鑫少刷题靶场 <span class="badge">v6 · 刷题 + 背词 + 命令表</span></h1>
-    <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词共用同一套范围选择；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
+    <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
 
