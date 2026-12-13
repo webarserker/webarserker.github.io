@@ -1,13 +1,13 @@
 ---
 layout: false
-title: 鑫少刷题靶场
+title: 尖峰刷题系统
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>鑫少刷题靶场 · 背词 / 命令 / 易混</title>
+<title>尖峰刷题系统 · 背词 / 命令 / 易混</title>
 <style>
   :root{
     --bg:#f4f8ff; --panel:#ffffff; --panel2:#f4f8fe; --line:#e6edf7;
@@ -206,7 +206,7 @@ title: 鑫少刷题靶场
 <body>
 <div class="wrap">
   <header>
-    <h1>鑫少刷题靶场 <span class="badge">v7 · 刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1>尖峰刷题系统 <span class="badge">v7 · 刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
@@ -2095,7 +2095,7 @@ function renderTable(){
 /* ===================== JSON 导出 / 导入 ===================== */
 function exportJSON(){
   const data={
-    app:"鑫少刷题靶场", version:6, exportedAt:new Date().toISOString(),
+    app:"尖峰刷题系统", version:6, exportedAt:new Date().toISOString(),
     summary:{ answered:historyCount(), mastered:countMastered(), unmastered:countUnmastered(), exams },
     questions:QUESTIONS.map((q,i)=>({ id:i, date:q.date, type:q.type, question:q.q, answer:q.opts[q.ans], options:q.opts, record:record[i]||null }))
   };
