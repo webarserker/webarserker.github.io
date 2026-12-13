@@ -258,17 +258,14 @@ title: 尖峰刷题系统
   }
 
   /* ===== 透明骑龙飞行挂件 ===== */
-  .mascot .avatar-wrap{position:relative;width:150px;animation:flyRide 9s ease-in-out infinite}
-  .mascot .avatar{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(168,85,247,.28));transition:transform .35s ease-out,filter .35s ease-out;will-change:transform}
+  .mascot .avatar-wrap{position:relative;width:150px;animation:flyRide 12s ease-in-out infinite}
+  .mascot .avatar{width:100%;height:auto;display:block;border-radius:18px;object-fit:cover;background:#cfe6f5;filter:drop-shadow(0 8px 14px rgba(168,85,247,.28));transition:transform .35s ease-out,filter .35s ease-out;will-change:transform}
   @keyframes flyRide{
-    0%{transform:translate(0,0) rotate(-2deg)}
-    16%{transform:translate(10px,-15px) rotate(2.5deg)}
-    28%{transform:translate(5px,-7px) rotate(.5deg)}
-    46%{transform:translate(-11px,-22px) rotate(-3deg)}
-    58%{transform:translate(-5px,-5px) rotate(1deg)}
-    74%{transform:translate(9px,-12px) rotate(3deg)}
-    88%{transform:translate(2px,-3px) rotate(-.5deg)}
-    100%{transform:translate(0,0) rotate(-2deg)}
+    0%{transform:translate(0,0) rotate(-1.5deg)}
+    25%{transform:translate(6px,-18px) rotate(2deg)}
+    50%{transform:translate(0,-6px) rotate(0deg)}
+    75%{transform:translate(-6px,-20px) rotate(-2deg)}
+    100%{transform:translate(0,0) rotate(-1.5deg)}
   }
   @media(max-width:640px){.mascot{left:12px;bottom:12px;gap:8px}.mascot .avatar-wrap{width:88px}.mascot .say{display:none}}
   .mascot .say{background:#fff;border:1.5px solid #f6d3ea;border-radius:16px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--sub);box-shadow:0 8px 20px rgba(196,132,247,.20);white-space:nowrap;transition:opacity .3s ease}
@@ -291,7 +288,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.13</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.14</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -604,7 +601,7 @@ title: 尖峰刷题系统
 <div class="mascot">
   <div class="say">今天也是最稳的大佬！</div>
   <div class="avatar-wrap">
-  <img class="avatar" id="mascotChar" src="assets/ride/ride_anim.webp" alt="粉色装甲龙载着骑手翱翔云海">
+  <video class="avatar" id="mascotChar" src="assets/ride/ride_loop.mp4" autoplay loop muted playsinline webkit-playsinline aria-label="粉色装甲龙载着骑手翱翔云海"></video>
   </div>
 </div>
 
