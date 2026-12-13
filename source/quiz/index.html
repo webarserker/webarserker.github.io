@@ -900,9 +900,16 @@ function refreshVoices(){ if(ttsOK){ ttsVoices = speechSynthesis.getVoices()||[]
 if(ttsOK){ refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; }
 function ttsLocalOK(){ return ttsOK && ttsVoices.length>0; }
 let audioPlayer = null;
+function stopSpeaking(){
+  if(ttsOK){ try{ speechSynthesis.cancel(); }catch(e){} }
+  if(audioPlayer){
+    try{ audioPlayer.pause(); audioPlayer.currentTime=0; audioPlayer.src=""; }catch(e){}
+    audioPlayer=null;
+  }
+}
 function playOnlineTTS(text){
   try{
-    if(audioPlayer){ audioPlayer.pause(); }
+    if(audioPlayer){ try{ audioPlayer.pause(); audioPlayer.currentTime=0; }catch(e){} }
     const url="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(text)+"&type=2";
     audioPlayer=new Audio(url);
     audioPlayer.onerror=()=>toast("在线发音不可用：检查网络，或安装 TTS 朗读插件");
@@ -2025,8 +2032,8 @@ function renderWordCard(){
     nav.prepend(pv);
   }
 }
-function prevWord(){ if(wIdx>0){ wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
-function nextWord(){ wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
+function prevWord(){ if(wIdx>0){ stopSpeaking(); wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
+function nextWord(){ stopSpeaking(); wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
 
 function renderWordGroups(){
   const box=$("wordGroups"); box.innerHTML="";
