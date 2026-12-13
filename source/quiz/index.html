@@ -168,9 +168,6 @@ title: 鑫少刷题靶场
   .syl b{color:var(--word)}
   .word-example{margin-top:8px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto}
   .word-example .ex-desc{color:#94a3b8;font-family:inherit;font-size:12px;margin-top:4px}
-  .goto-cmd{display:inline-flex;align-items:center;gap:4px;margin-top:8px;color:var(--accent);font-size:13px;cursor:pointer;background:none;border:none;padding:0;text-decoration:underline}
-  tr.hl td{background:rgba(59,130,246,.16)!important}
-  @keyframes hlFade{0%{background:rgba(59,130,246,.32)}100%{background:transparent}}
   .all-row .mem,.wrow .mem{flex-basis:100%;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
 
   .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
@@ -204,9 +201,6 @@ title: 鑫少刷题靶场
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
-  .back-card{position:fixed;left:16px;bottom:26px;z-index:98;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 15px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,.28)}
-  .back-card:hover{filter:brightness(1.08)}
-  @media(max-width:640px){.back-card{left:14px;bottom:18px;padding:10px 13px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -391,7 +385,6 @@ title: 鑫少刷题靶场
 
 <div class="toast" id="toast"></div>
 <button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
-<button type="button" class="back-card" id="backCardBtn" style="display:none">← 返回背词</button>
 
 <script>
 const NOTES = {
@@ -911,44 +904,6 @@ function speakWord(text){
     speechSynthesis.speak(u);
   }catch(e){ toast("语音朗读暂时不可用"); }
 }
-/* 在命令大全中检索该词，并高亮匹配行 */
-function escReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
-function cmdCandidates(w){
-  const en=w.en.toLowerCase().split(/[-/=]/)[0].trim();
-  const zh=(w.zhMain||w.zh||"").split(/[,，/]/)[0].trim();
-  return {en, zh};
-}
-function cmdRowScore(kw,r){
-  const c0=(r[0]||"").toLowerCase(), c1=(r[1]||"").toLowerCase(), c2=(r[2]||"").toLowerCase();
-  let score=0;
-  if(kw.en){
-    const exact=/\s/.test(kw.en);
-    const inCmd=exact?((c0+" "+c2).includes(kw.en)):new RegExp("\\b"+escReg(kw.en)+"\\b").test(c0+" "+c2);
-    if(inCmd) score+=2; else if(new RegExp("\\b"+escReg(kw.en)+"\\b").test(c1)) score+=1;
-  }
-  if(kw.zh && kw.zh.length>=2){
-    if(c0.includes(kw.zh)||c2.includes(kw.zh)) score+=2;
-    else if(c1.includes(kw.zh)) score+=1;
-  }
-  return score;
-}
-function cmdMatchKeyword(w){
-  const kw=cmdCandidates(w);
-  let best=0;
-  COMMAND.forEach(g=>g.rows.forEach(r=>{ best=Math.max(best,cmdRowScore(kw,r)); }));
-  return best>0?kw:null;
-}
-let pendingHl="";
-function gotoCmdSearch(wid){
-  const w=wordAll().find(x=>x.wid===wid); if(!w) return;
-  const kw=cmdMatchKeyword(w); if(!kw) return;
-  const box=$("cmdSearch"); if(box){ box.value=""; }
-  backToCard=true;
-  pendingHl=kw;
-  switchView("cmd");
-  pendingHl="";
-}
-
 const QUESTIONS = [
 /* ==================== 12-07 d17 ==================== */
 {date:"d17", type:"tech", q:"以下哪种软件安装方式能够自动解决软件依赖问题？",
@@ -1608,7 +1563,6 @@ let examMode = false;
 let wSelected = new Set(WORDS.map(g=>g.gid));  // 背词范围：词单元，独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {};
 let wMode = "choiceZh";
-let backToCard = false;
 const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
@@ -1643,7 +1597,6 @@ function switchView(v){
   if(v==="table") renderTable();
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
-  refreshBackBtn(v);
 }
 $("tabQuiz").onclick=()=>switchView("quiz");
 $("tabCard").onclick=()=>switchView("card");
@@ -1651,11 +1604,6 @@ $("tabAll").onclick=()=>switchView("all");
 $("tabCmd").onclick=()=>switchView("cmd");
 $("tabTable").onclick=()=>switchView("table");
 $("tabNet").onclick=()=>switchView("net");
-function refreshBackBtn(v){
-  const btn=$("backCardBtn");
-  btn.style.display=(backToCard&&["cmd","net","table"].includes(v))?"block":"none";
-}
-$("backCardBtn").onclick=()=>{ backToCard=false; switchView("card"); };
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); }
 
@@ -1905,14 +1853,12 @@ function wordDetail(w){
   const mem=memOf(w.wid);
   const note=noteOf(w.wid);
   const ex=exampleOf(w.wid);
-  const kw=cmdMatchKeyword(w);
   return `<div class="box why word-detail">
     <span class="lab">${w.en} · ${w.gtitle}</span>
     <div>释义：${main}${extra?`　｜　近义 / 对照：${extra}`:''}</div>
     ${mem?`<div class="mem">💡 助记：${mem}</div>`:''}
     ${note?`<div class="note">📌 用法：${note}</div>`:''}
     ${ex?`<div class="word-example">${ex.code}<div class="ex-desc">▸ ${ex.desc}</div></div>`:''}
-    ${kw?`<button type="button" class="goto-cmd" onclick="gotoCmdSearch(${w.wid})">🔍 在命令大全中查看「${kw.en||kw.zh}」</button>`:''}
   </div>`;
 }
 function wGids(){ return [...wSelected].sort().join(","); }
@@ -2048,7 +1994,15 @@ function renderWordCard(){
     $("wYesBtn2").onclick=()=>{ wAnswered[w.wid]=true; recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
     $("wNoBtn2").onclick=()=>{ wAnswered[w.wid]=false; recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
   }
+  if(wIdx>0){
+    const pv=document.createElement("button");
+    pv.type="button"; pv.className="btn btn-ghost"; pv.id="wPrevBtn";
+    pv.textContent="← 上一条";
+    pv.onclick=prevWord;
+    nav.prepend(pv);
+  }
 }
+function prevWord(){ if(wIdx>0){ wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
 function nextWord(){ wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
 
 function renderWordGroups(){
@@ -2117,20 +2071,6 @@ function renderCmd(){
     <table><thead><tr><th style="width:28%">命令</th><th style="width:34%">作用 / 要点</th><th>使用示例</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code class="ex">${r[2]||"—"}</code></td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
-  if(pendingHl){
-    let first=null, marked=0;
-    box.querySelectorAll("tbody tr").forEach(tr=>{
-      if(marked>=2) return;
-      const cells=[...tr.querySelectorAll("td")].map(td=>td.textContent);
-      if(cmdRowScore(pendingHl,cells)>0){
-        tr.classList.add("hl");
-        if(!first) first=tr;
-        marked++;
-        setTimeout(()=>tr.classList.remove("hl"),2600);
-      }
-    });
-    if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
-  }
   if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; bindSearchClear("cmdSearch","cmdSearchClear",renderCmd); }
 }
 function renderTable(){
