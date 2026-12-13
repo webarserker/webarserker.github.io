@@ -214,13 +214,31 @@ title: 尖峰刷题系统
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
+
+  /* ===== 二次元氛围装饰层 ===== */
+  #bgDeco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .deco-item{position:absolute;opacity:.15;animation:decoFloat var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform}
+  .deco-item .emo{display:block;filter:drop-shadow(0 2px 6px rgba(192,132,252,.25))}
+  @keyframes decoFloat{
+    0%{transform:translateY(0) rotate(-6deg)}
+    100%{transform:translateY(-20px) rotate(8deg)}
+  }
+  .petal{position:absolute;top:-6%;opacity:.28;animation:petalFall linear var(--dur,12s) var(--delay,0s) infinite;will-change:transform}
+  @keyframes petalFall{
+    0%{transform:translateY(-6vh) translateX(0) rotate(0deg)}
+    100%{transform:translateY(112vh) translateX(4vw) rotate(320deg)}
+  }
+  .jp{display:block;font-size:12px;font-weight:600;letter-spacing:3px;color:var(--sub);margin-top:4px}
+  .h-deco{margin-right:8px;opacity:.9}
 </style>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
+<div id="bgDeco"></div>
 <div class="wrap">
   <header>
-    <h1>尖峰刷题系统 <span class="badge">v0.9.0</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.1</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
@@ -611,6 +629,31 @@ title: 尖峰刷题系统
   addEventListener('touchstart',e=>{ if(e.touches[0]) setPos(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
   addEventListener('touchend',()=>{mouse.x=null;mouse.y=null;});
   resize(); step();
+})();
+
+(function(){
+  const deco=document.getElementById('bgDeco'); if(!deco) return;
+  const EMO=['✨','🌟','🎵','🫧','💜','🍥','🍙','⚔️','🌀','💫','🍀','🎀'];
+  const N=Math.max(8,Math.min(16,Math.floor(innerWidth/110)));
+  for(let i=0;i<N;i++){
+    const el=document.createElement('div'); el.className='deco-item';
+    el.style.left=(Math.random()*94)+'%';
+    el.style.top=(Math.random()*86)+'%';
+    el.style.setProperty('--dur',(5+Math.random()*6)+'s');
+    el.style.setProperty('--delay',(-Math.random()*6)+'s');
+    const s=16+Math.random()*18;
+    el.innerHTML=`<span class="emo" style="font-size:${s}px">${EMO[i%EMO.length]}</span>`;
+    deco.appendChild(el);
+  }
+  const PET=Math.max(5,Math.min(10,Math.floor(innerWidth/150)));
+  for(let i=0;i<PET;i++){
+    const p=document.createElement('div'); p.className='petal';
+    p.style.left=(Math.random()*100)+'%';
+    p.style.setProperty('--dur',(9+Math.random()*8)+'s');
+    p.style.setProperty('--delay',(-Math.random()*10)+'s');
+    p.innerHTML=`<span style="font-size:${12+Math.random()*10}px">🌸</span>`;
+    deco.appendChild(p);
+  }
 })();
 
 const NOTES = {
