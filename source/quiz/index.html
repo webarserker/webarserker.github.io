@@ -1591,7 +1591,7 @@ let examMode = false;
 
 /* ---------- 背单词状态（独立出题系统，与刷题互不影响） ---------- */
 let wSelected = new Set(WORDS.map(g=>g.gid));  // 背词范围：词单元，独立于刷题
-let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {};
+let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {}, wAutoSpeak = false;
 let wMode = "choiceZh";
 const WORD_PROG_KEY="sn_word_progress_v1";
 
@@ -1915,6 +1915,7 @@ function startWordTrain(forceReset){
     }
   }
   if(!restored){ wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false; }
+  wAutoSpeak=false;
   renderWordGroups();
   renderWordCard();
   saveWordProgress();
@@ -1922,7 +1923,7 @@ function startWordTrain(forceReset){
 function bindWordModes(){
   document.querySelectorAll("#wordModes .word-mode").forEach(btn=>{
     btn.onclick=()=>{
-      wMode=btn.dataset.wm; wIdx=0; wAnswered={}; wFlipped=false;
+      wMode=btn.dataset.wm; wIdx=0; wAnswered={}; wFlipped=false; wAutoSpeak=false;
       document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
       renderWordCard(); saveWordProgress();
     };
@@ -2031,9 +2032,14 @@ function renderWordCard(){
     pv.onclick=prevWord;
     nav.prepend(pv);
   }
+  if(wAutoSpeak){
+    wAutoSpeak=false;
+    const speakW=w;
+    setTimeout(()=>speakWord(speakW.en),120);
+  }
 }
-function prevWord(){ if(wIdx>0){ stopSpeaking(); wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
-function nextWord(){ stopSpeaking(); wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
+function prevWord(){ if(wIdx>0){ stopSpeaking(); wAutoSpeak=true; wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
+function nextWord(){ stopSpeaking(); wAutoSpeak=true; wIdx++; wFlipped=false; renderWordCard(); saveWordProgress(); }
 
 function renderWordGroups(){
   const box=$("wordGroups"); box.innerHTML="";
