@@ -133,7 +133,12 @@ title: 鑫少刷题靶场
   .st-mastered{color:var(--ok);background:rgba(16,185,129,.12)}
   .st-learning{color:var(--warn);background:rgba(245,158,11,.12)}
   /* ===== 总词表 ===== */
-  .search-box{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;margin-bottom:16px}
+  .search-wrap{position:relative;margin-bottom:16px}
+  .search-wrap .search-box{margin-bottom:0;padding-right:44px}
+  .search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:var(--line);color:var(--sub);font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+  .search-clear.show{display:flex}
+  .search-clear:hover{background:var(--accent);color:#fff}
+  .search-box{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit}
   .all-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
   .all-group h3{padding:14px 16px;font-size:14.5px;color:var(--accent)}
   .all-group .all-row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px dashed var(--line);font-size:13.5px;flex-wrap:wrap}
@@ -285,16 +290,16 @@ title: 鑫少刷题靶场
   </section>
 
   <section id="allView" style="display:none">
-    <input class="search-box" id="wordSearch" placeholder="搜索英文 / 中文，浏览全部词汇…">
+    <div class="search-wrap"><input class="search-box" id="wordSearch" placeholder="搜索英文 / 中文，浏览全部词汇…"><button type="button" class="search-clear" id="wordSearchClear" aria-label="清空搜索">×</button></div>
     <div id="allWords"></div>
   </section>
 
   <section id="cmdView" style="display:none">
-    <input class="search-box" id="cmdSearch" placeholder="搜索命令 / 中文要点，支持英文和汉语…">
+    <div class="search-wrap"><input class="search-box" id="cmdSearch" placeholder="搜索命令 / 中文要点，支持英文和汉语…"><button type="button" class="search-clear" id="cmdSearchClear" aria-label="清空搜索">×</button></div>
     <div id="cmdList"></div>
   </section>
   <section id="tableView" style="display:none">
-    <input class="search-box" id="tableSearch" placeholder="搜索概念 / 中文要点，支持英文和汉语…">
+    <div class="search-wrap"><input class="search-box" id="tableSearch" placeholder="搜索概念 / 中文要点，支持英文和汉语…"><button type="button" class="search-clear" id="tableSearchClear" aria-label="清空搜索">×</button></div>
     <div id="tableList"></div>
   </section>
 </div>
@@ -1783,6 +1788,10 @@ function renderWordCard(){
         $("wNextBtn").onclick=nextWord;
       };
     });
+    if(answered){
+      nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
+      $("wNextBtn").onclick=nextWord;
+    }
   } else if(wMode==="dict"){
     stage.innerHTML=`
       <div class="word-question"><span class="en">${w.en}</span></div>
@@ -1801,6 +1810,12 @@ function renderWordCard(){
     const evalSelf=(ok)=>{ wAnswered[w.wid]=ok; recordAnswer(wRecordKey(w),ok,"dict"); nextWord(); };
     $("wOkBtn").onclick=()=>evalSelf(true);
     $("wNoBtn").onclick=()=>evalSelf(false);
+    if(answered){
+      $("wRef").style.display="block";
+      $("wEval").style.display="none";
+      nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
+      $("wNextBtn").onclick=nextWord;
+    }
   } else {
     if(!wFlipped){
       stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="front"><span class="en">${w.en}</span></div><div class="hint">点卡片翻面看答案</div></div>`;
@@ -1834,6 +1849,14 @@ function renderWordGroups(){
 }
 
 /* ===================== 总词表（独立浏览流程） ===================== */
+function bindSearchClear(inputId, clearId, rerender){
+  const inp=$(inputId), btn=$(clearId);
+  if(!inp||!btn) return;
+  const sync=()=>btn.classList.toggle("show", (inp.value||"").trim().length>0);
+  inp.addEventListener("input", ()=>{ sync(); rerender(); });
+  btn.addEventListener("click", ()=>{ inp.value=""; sync(); rerender(); inp.focus(); });
+  sync();
+}
 function renderAllWords(){
   const kw=($("wordSearch").value||"").trim().toLowerCase();
   const box=$("allWords");
@@ -1853,7 +1876,7 @@ function renderAllWords(){
   bindTagCloud(box,"all",renderAllWords);
   if(!$("wordSearch").dataset.bound){
     $("wordSearch").dataset.bound="1";
-    $("wordSearch").oninput=renderAllWords;
+    bindSearchClear("wordSearch","wordSearchClear",renderAllWords);
   }
 }
 
@@ -1874,7 +1897,7 @@ function renderCmd(){
     <table><thead><tr><th style="width:28%">命令</th><th style="width:34%">作用 / 要点</th><th>使用示例</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code class="ex">${r[2]||"—"}</code></td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
-  if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; $("cmdSearch").oninput=renderCmd; }
+  if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; bindSearchClear("cmdSearch","cmdSearchClear",renderCmd); }
 }
 function renderTable(){
   const box=$("tableList");
@@ -1892,7 +1915,7 @@ function renderTable(){
     <table><thead><tr><th style="width:32%">概念 / 命令</th><th>要点区别</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"table",renderTable);
-  if(!$("tableSearch").dataset.bound){ $("tableSearch").dataset.bound="1"; $("tableSearch").oninput=renderTable; }
+  if(!$("tableSearch").dataset.bound){ $("tableSearch").dataset.bound="1"; bindSearchClear("tableSearch","tableSearchClear",renderTable); }
 }
 
 /* ===================== JSON 导出 / 导入 ===================== */
