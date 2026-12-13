@@ -67,6 +67,9 @@ title: 尖峰刷题系统
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
   .linkbtn{background:none;border:none;color:var(--sub);cursor:pointer;font-size:13px;text-decoration:underline;padding:0}
   .linkbtn:hover{color:var(--accent)}
+  .fav-btn{background:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;color:var(--sub);cursor:pointer}
+  .fav-btn.on{border-color:#f59e0b;color:#d97706;background:rgba(245,158,11,.14)}
+  .btn.on{border-color:#f59e0b;color:#d97706;background:rgba(245,158,11,.14)}
   .box{margin-top:12px;border-left:3px solid var(--warn);background:rgba(245,158,11,.08);border-radius:0 10px 10px 0;padding:11px 13px;font-size:13.5px;color:#92400e}
   .box.why{border-left-color:var(--ok);background:rgba(16,185,129,.08);color:#065f46}
   .box .lab{font-weight:700;display:block;margin-bottom:4px}
@@ -251,6 +254,7 @@ title: 尖峰刷题系统
         <button type="button" class="btn btn-primary" id="startBtn">开始出题</button>
         <button type="button" class="btn btn-ghost" id="reshuffleBtn" style="display:none">换一批新题</button>
         <button type="button" class="btn btn-warn" id="wrongOnlyBtn" style="display:none">只刷未掌握</button>
+        <button type="button" class="btn btn-ghost" id="favOnlyBtn" style="display:none">⭐ 只看收藏</button>
         <button type="button" class="btn btn-exam" id="examBtn">🎯 综合大考（全范围 20 题）</button>
       </div>
       <div class="row" style="margin-top:14px">
@@ -292,6 +296,7 @@ title: 尖峰刷题系统
         <button type="button" class="word-mode" data-wm="dict">✍️ 默写</button>
         <button type="button" class="word-mode" data-wm="flash">🃏 翻面卡</button>
         <button type="button" class="word-mode" id="wWrongBtn">❌ 只刷错题</button>
+        <button type="button" class="word-mode" id="wFavBtn">⭐ 只看收藏</button>
         <button type="button" class="linkbtn" id="wResetBtn" style="margin-left:auto">↺ 清空本轮进度</button>
       </div>
     </section>
@@ -317,6 +322,7 @@ title: 尖峰刷题系统
       <button type="button" class="word-mode" id="cQuizBtn">🎯 刷命令题</button>
       <button type="button" class="word-mode" id="cModeZh" title="给命令选作用">⌨️ 命令 → 作用</button>
       <button type="button" class="word-mode" id="cModeCmd" title="给作用选命令">📖 作用 → 命令</button>
+      <button type="button" class="word-mode" id="cFavBtn">⭐ 只看收藏（0）</button>
       <button type="button" class="word-mode" id="cWrongBtn" style="margin-left:auto">❌ 只刷错题（0）</button>
     </div>
     <div id="cQuizStage" style="display:none">
@@ -336,6 +342,7 @@ title: 尖峰刷题系统
     <div class="word-modes">
       <button type="button" class="word-mode on" id="nBrowseBtn">📚 知识浏览</button>
       <button type="button" class="word-mode" id="nQuizBtn">🎯 刷网络题</button>
+      <button type="button" class="word-mode" id="nFavBtn">⭐ 只看收藏（0）</button>
       <button type="button" class="word-mode" id="nWrongBtn" style="margin-left:auto">❌ 只刷错题（0）</button>
     </div>
     <div id="nQuizStage" style="display:none">
@@ -498,6 +505,7 @@ title: 尖峰刷题系统
       <div class="chips" id="errChips"></div>
       <div class="word-modes" id="errModes">
         <button type="button" class="word-mode" id="errWrongBtn">❌ 只刷错题</button>
+        <button type="button" class="word-mode" id="errFavBtn">⭐ 只看收藏</button>
         <button type="button" class="linkbtn" id="errResetBtn" style="margin-left:auto">↺ 清空本轮进度</button>
       </div>
     </section>
@@ -1791,6 +1799,20 @@ function refreshStatPill(){
   $("statWrong").textContent = countUnmastered();
 }
 
+/* ---------- 手动收藏（重点标记，独立于错题） ---------- */
+const FAV_KEY="sn_fav_v1";
+let fav = store.get(FAV_KEY, {});
+function isFav(k){ return !!fav[k]; }
+function toggleFav(k){ fav[k]=!fav[k]; if(!fav[k]) delete fav[k]; store.set(FAV_KEY,fav); return !!fav[k]; }
+function favCount(prefix){ return Object.keys(fav).filter(k=>k.startsWith(prefix)).length; }
+function makeFavBtn(key, onToggle){
+  const b=document.createElement("button");
+  b.type="button"; b.className="fav-btn"+(isFav(key)?" on":"");
+  b.title="收藏重点"; b.textContent=isFav(key)?"⭐ 已收藏":"☆ 收藏";
+  b.onclick=(e)=>{ e.stopPropagation(); const on=toggleFav(key); b.classList.toggle("on",on); b.textContent=on?"⭐ 已收藏":"☆ 收藏"; if(onToggle) onToggle(on); };
+  return b;
+}
+
 /* ===================== 状态 ===================== */
 let selected = new Set(Object.keys(NOTES));   // 刷题范围：日期单元
 let batch = [];
@@ -1799,12 +1821,14 @@ let dictSelf = {};
 let mode = "all";
 let curMode = "choice";
 let examMode = false;
+let qFavOnly = false;
 
 /* ---------- 背单词状态（独立出题系统，与刷题互不影响） ---------- */
 let wSelected = new Set([WORDS[0].gid]);  // 背词范围：默认只练第一组，勾选独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {}, wAutoSpeak = false;
 let wMode = "choiceZh";
 let wWrongOnly = false;
+let wFavOnly = false;
 const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
@@ -1893,6 +1917,7 @@ function poolQuestions(){
     if(type==="word") pool=pool.filter(q=>q.type==="word");
   }
   if(mode==="wrong") pool=pool.filter(q=>isUnmastered(q._id));
+  if(qFavOnly) pool=pool.filter(q=>isFav("q_"+q._id));
   // 未掌握优先：learning/new 排前，按答错次数降序
   pool.sort((a,b)=>{
     const ma=masteryOf(a._id), mb=masteryOf(b._id);
@@ -1923,6 +1948,7 @@ function startBatch(isExam){
   $("examBanner").style.display=examMode?"block":"none";
   $("reshuffleBtn").style.display="";
   $("wrongOnlyBtn").style.display=countUnmastered()?"":"none";
+  syncFavOnlyBtn();
   renderCards();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1959,6 +1985,7 @@ function renderCards(){
         <button type="button" class="linkbtn" data-act="hint" data-id="${q._id}">💡 提示</button>
         ${showWhy?`<button type="button" class="linkbtn" data-act="why" data-id="${q._id}">📖 看解析</button>`:""}
         <button type="button" class="linkbtn" data-act="ask" data-id="${q._id}">🤖 问豆包（复制题干）</button>
+        <button type="button" class="linkbtn ${isFav("q_"+q._id)?"":"fav-off"}" data-act="fav" data-id="${q._id}">${isFav("q_"+q._id)?"⭐ 已收藏":"☆ 收藏"}</button>
       </div>
       <div class="box" id="hint-${q._id}" style="display:none"><span class="lab">提示</span>${q.hint}</div>
       ${showWhy?`<div class="box why" id="why-${q._id}" style="display:none"><span class="lab">解析</span>${whyHtml}</div>`:""}`;
@@ -1983,6 +2010,13 @@ function bindCardEvents(){
       if(act==="hint"||act==="why"){ const box=$(act+"-"+id); box.style.display=box.style.display==="none"?"block":"none"; }
       else if(act==="ask"){ askDoubao(id); }
       else if(act==="reveal"){ $("ref-"+id).style.display="block"; $("eval-"+id).style.display="flex"; }
+      else if(act==="fav"){
+        const on=toggleFav("q_"+id);
+        el.textContent=on?"⭐ 已收藏":"☆ 收藏";
+        el.classList.toggle("fav-off",!on);
+        syncFavOnlyBtn();
+        if(qFavOnly) startBatch(false);
+      }
     };
   });
   document.querySelectorAll("[data-eval]").forEach(el=>{
@@ -1996,6 +2030,13 @@ function bindCardEvents(){
   });
 }
 
+function syncFavOnlyBtn(){
+  const b=$("favOnlyBtn"); if(!b) return;
+  const n=favCount("q_");
+  b.style.display=n?"":"none";
+  b.classList.toggle("on",qFavOnly);
+  b.textContent=`⭐ 只看收藏（${n}）`;
+}
 function updateMeta(){
   const done=Object.keys(answers).length+Object.keys(dictSelf).length, total=batch.length;
   let correct=0;
@@ -2074,6 +2115,7 @@ function wWrongCount(){
 function wordPool(){
   let p=wordAll().filter(w=>wSelected.has(w.gid));
   if(wWrongOnly) p=p.filter(w=>isUnmastered(wRecordKey(w)));
+  if(wFavOnly) p=p.filter(w=>isFav(wRecordKey(w)));
   return shuffle(p);
 }
 function wRecordKey(w){ return "w_"+w.wid; }
@@ -2118,7 +2160,7 @@ function wordDetail(w){
 }
 function wGids(){ return [...wSelected].sort().join(","); }
 function saveWordProgress(){
-  store.set(WORD_PROG_KEY, { gids:wGids(), mode:wMode, wrong:wWrongOnly, pool:wPool.map(w=>w.wid), idx:wIdx, answered:wAnswered });
+  store.set(WORD_PROG_KEY, { gids:wGids(), mode:wMode, wrong:wWrongOnly, fav:wFavOnly, pool:wPool.map(w=>w.wid), idx:wIdx, answered:wAnswered });
 }
 function clearWordProgress(){
   store.set(WORD_PROG_KEY, null);
@@ -2136,6 +2178,7 @@ function startWordTrain(forceReset){
       wAnswered=saved.answered||{};
       wMode=saved.mode||wMode;
       wWrongOnly=!!saved.wrong;
+      wFavOnly=!!saved.fav;
       wFlipped=false; restored=true;
       document.querySelectorAll("#wordModes .word-mode[data-wm]").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
     }
@@ -2143,6 +2186,7 @@ function startWordTrain(forceReset){
   if(!restored){ wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false; }
   wAutoSpeak=false;
   syncWrongBtn();
+  syncFavBtn();
   renderWordGroups();
   renderWordCard();
   saveWordProgress();
@@ -2151,6 +2195,12 @@ function syncWrongBtn(){
   const wb=$("wWrongBtn"); if(!wb) return;
   wb.classList.toggle("on",wWrongOnly);
   wb.textContent=`❌ 只刷错题（${wWrongCount()}）`;
+}
+function wFavCount(){ return wordAll().filter(w=>wSelected.has(w.gid) && isFav(wRecordKey(w))).length; }
+function syncFavBtn(){
+  const fb=$("wFavBtn"); if(!fb) return;
+  fb.classList.toggle("on",wFavOnly);
+  fb.textContent=`⭐ 只看收藏（${wFavCount()}）`;
 }
 function bindWordModes(){
   document.querySelectorAll("#wordModes .word-mode[data-wm]").forEach(btn=>{
@@ -2165,6 +2215,13 @@ function bindWordModes(){
     if(!wWrongOnly && wWrongCount()===0){ toast("当前范围还没有错题，先正常刷一轮再来收错题～"); return; }
     wWrongOnly=!wWrongOnly;
     syncWrongBtn();
+    startWordTrain(true);
+  };
+  const fb=$("wFavBtn");
+  if(fb) fb.onclick=()=>{
+    if(!wFavOnly && wFavCount()===0){ toast("还没有收藏的单词，点卡片上的 ☆ 先标记重点～"); return; }
+    wFavOnly=!wFavOnly;
+    syncFavBtn();
     startWordTrain(true);
   };
   const rb=$("wResetBtn"); if(rb) rb.onclick=()=>{ clearWordProgress(); };
@@ -2269,9 +2326,10 @@ function renderWordCard(){
     $("wNoBtn2").onclick=()=>{ wAnswered[w.wid]=false; recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
   }
   addWordPrev(nav);
+  nav.appendChild(makeFavBtn(wRecordKey(w), ()=>{ syncFavBtn(); if(wFavOnly) startWordTrain(true); }));
   const qBox=stage.querySelector(".word-question");
   if(qBox){ qBox.style.cursor="pointer"; qBox.onclick=()=>speakWord(w.en); }
-  syncWrongBtn();
+  syncWrongBtn(); syncFavBtn();
   if(wAutoSpeak){
     wAutoSpeak=false;
     const speakW=w;
@@ -2310,7 +2368,7 @@ function renderWordGroups(){
 /* ===================== 常见报错（独立记忆流程） ===================== */
 const ERR_PROG_KEY="sn_err_progress_v1";
 let eSelected = new Set(ERRORS.map(g=>g.gid));
-let ePool=[], eIdx=0, eFlipped=false, eAnswered={}, eWrongOnly=false;
+let ePool=[], eIdx=0, eFlipped=false, eAnswered={}, eWrongOnly=false, eFavOnly=false;
 
 function errAll(){ return ERRORS.flatMap(g=>g.items.map(it=>({...it,gid:g.gid,gtitle:g.title}))); }
 function errKey(w){ return "e_"+w.eid; }
@@ -2318,14 +2376,21 @@ function errWrongCount(){ return errAll().filter(w=>eSelected.has(w.gid)&&isUnma
 function errPool(){
   let p=errAll().filter(w=>eSelected.has(w.gid));
   if(eWrongOnly) p=p.filter(w=>isUnmastered(errKey(w)));
+  if(eFavOnly) p=p.filter(w=>isFav(errKey(w)));
   return shuffle(p);
 }
 function eGids(){ return [...eSelected].sort().join(","); }
-function saveErrProgress(){ store.set(ERR_PROG_KEY,{gids:eGids(),wrong:eWrongOnly,pool:ePool.map(w=>w.eid),idx:eIdx,answered:eAnswered}); }
+function saveErrProgress(){ store.set(ERR_PROG_KEY,{gids:eGids(),wrong:eWrongOnly,fav:eFavOnly,pool:ePool.map(w=>w.eid),idx:eIdx,answered:eAnswered}); }
 function syncErrWrongBtn(){
   const b=$("errWrongBtn"); if(!b) return;
   b.classList.toggle("on",eWrongOnly);
   b.textContent=`❌ 只刷错题（${errWrongCount()}）`;
+}
+function errFavCount(){ return errAll().filter(w=>eSelected.has(w.gid)&&isFav(errKey(w))).length; }
+function syncErrFavBtn(){
+  const b=$("errFavBtn"); if(!b) return;
+  b.classList.toggle("on",eFavOnly);
+  b.textContent=`⭐ 只看收藏（${errFavCount()}）`;
 }
 function renderErrChips(){
   const box=$("errChips"); box.innerHTML="";
@@ -2347,6 +2412,7 @@ function startErrTrain(forceReset){
       eIdx=Math.min(saved.idx||0,ePool.length-1);
       eAnswered=saved.answered||{};
       eWrongOnly=!!saved.wrong;
+      eFavOnly=!!saved.fav;
       eFlipped=false; restored=true;
     }
   }
@@ -2356,8 +2422,13 @@ function startErrTrain(forceReset){
     if(!eWrongOnly && errWrongCount()===0){ toast("当前分类还没有错题，先记一轮再来收错题～"); return; }
     eWrongOnly=!eWrongOnly; syncErrWrongBtn(); startErrTrain(true);
   };
+  const fb=$("errFavBtn");
+  if(fb) fb.onclick=()=>{
+    if(!eFavOnly && errFavCount()===0){ toast("还没有收藏的报错，点卡片上的 ☆ 先标记重点～"); return; }
+    eFavOnly=!eFavOnly; syncErrFavBtn(); startErrTrain(true);
+  };
   const rb=$("errResetBtn"); if(rb) rb.onclick=()=>{ store.set(ERR_PROG_KEY,null); startErrTrain(true); };
-  syncErrWrongBtn(); renderErrChips(); renderErrCard(); saveErrProgress();
+  syncErrWrongBtn(); syncErrFavBtn(); renderErrChips(); renderErrCard(); saveErrProgress();
 }
 function renderErrCard(){
   const stage=$("errStage"), nav=$("errNav"), prog=$("errProgress");
@@ -2398,7 +2469,8 @@ function renderErrCard(){
     const pv=document.createElement("button"); pv.type="button"; pv.className="btn btn-ghost"; pv.id="errPrevBtn";
     pv.textContent="← 上一条"; pv.onclick=errPrev; nav.prepend(pv);
   }
-  syncErrWrongBtn();
+  nav.appendChild(makeFavBtn(errKey(w), ()=>{ syncErrFavBtn(); if(eFavOnly) startErrTrain(true); }));
+  syncErrWrongBtn(); syncErrFavBtn();
 }
 function errNext(){ eFlipped=false; eIdx++; renderErrCard(); saveErrProgress(); }
 function errPrev(){ if(eIdx>0){ eFlipped=false; eIdx--; renderErrCard(); saveErrProgress(); } }
@@ -2437,7 +2509,7 @@ function renderAllWords(){
 
 /* ===================== 命令表 / 对比表 ===================== */
 /* ===================== 命令速查刷题 ===================== */
-let cPool=[], cIdx=0, cAnswered={}, cMode="cmd2zh", cWrongOnly=false, cView="browse";
+let cPool=[], cIdx=0, cAnswered={}, cMode="cmd2zh", cWrongOnly=false, cFavOnly=false, cView="browse";
 function cmdAll(){
   let cid=0;
   return COMMAND.flatMap(g=>g.rows.map(r=>({cid:cid++, cmd:r[0], desc:r[1], example:r[2]||"", gtitle:g.title})));
@@ -2447,12 +2519,19 @@ function cmdWrongCount(){ return cmdAll().filter(w=>isUnmastered(cmdKey(w))).len
 function cmdPool(){
   let p=cmdAll();
   if(cWrongOnly) p=p.filter(w=>isUnmastered(cmdKey(w)));
+  if(cFavOnly) p=p.filter(w=>isFav(cmdKey(w)));
   return shuffle(p);
 }
 function syncCWrongBtn(){
   const b=$("cWrongBtn"); if(!b) return;
   b.classList.toggle("on",cWrongOnly);
   b.textContent=`❌ 只刷错题（${cmdWrongCount()}）`;
+}
+function cmdFavCount(){ return cmdAll().filter(w=>isFav(cmdKey(w))).length; }
+function syncCFavBtn(){
+  const b=$("cFavBtn"); if(!b) return;
+  b.classList.toggle("on",cFavOnly);
+  b.textContent=`⭐ 只看收藏（${cmdFavCount()}）`;
 }
 function buildCmdOptions(item,dir){
   const label=dir==="cmd2zh"?x=>x.desc:x=>x.cmd;
@@ -2482,7 +2561,7 @@ function syncCmdMode(){
 }
 function renderCmdQuiz(){
   const stage=$("cStage"), nav=$("cNav"), prog=$("cProgress");
-  syncCWrongBtn();
+  syncCWrongBtn(); syncCFavBtn();
   if(cPool.length===0){
     prog.textContent="";
     stage.innerHTML=`<div class="empty">${cWrongOnly?"🎉 命令错题都掌握啦，关掉「只刷错题」继续刷吧。":"还没有命令题目。"}</div>`;
@@ -2543,6 +2622,7 @@ function renderCmdQuiz(){
     pv.textContent="← 上一条"; pv.onclick=()=>{ if(cIdx>0){ cIdx--; renderCmdQuiz(); } };
     nav.prepend(pv);
   }
+  nav.appendChild(makeFavBtn(cmdKey(w), ()=>{ syncCFavBtn(); if(cFavOnly) startCmdQuiz(); }));
 }
 function bindCmdQuiz(){
   $("cBrowseBtn").onclick=()=>setCmdView("browse");
@@ -2553,22 +2633,33 @@ function bindCmdQuiz(){
     if(!cWrongOnly && cmdWrongCount()===0){ toast("还没有命令错题，先刷一轮再来收错题～"); return; }
     cWrongOnly=!cWrongOnly; syncCWrongBtn(); if(cView==="quiz") startCmdQuiz();
   };
+  $("cFavBtn").onclick=()=>{
+    if(!cFavOnly && cmdFavCount()===0){ toast("还没有收藏的命令，点卡片上的 ☆ 先标记～"); return; }
+    cFavOnly=!cFavOnly; syncCFavBtn(); if(cView==="quiz") startCmdQuiz();
+  };
   syncCmdMode();
 }
 
 /* ===================== 网络基础刷题 ===================== */
-let nPool=[], nIdx=0, nAnswered={}, nWrongOnly=false, nView="browse";
+let nPool=[], nIdx=0, nAnswered={}, nWrongOnly=false, nFavOnly=false, nView="browse";
 function netKey(q){ return "n_"+q.nid; }
 function netWrongCount(){ return NET_Q.filter(q=>isUnmastered(netKey(q))).length; }
 function netPool(){
   let p=NET_Q.slice();
   if(nWrongOnly) p=p.filter(q=>isUnmastered(netKey(q)));
+  if(nFavOnly) p=p.filter(q=>isFav(netKey(q)));
   return shuffle(p);
 }
 function syncNWrongBtn(){
   const b=$("nWrongBtn"); if(!b) return;
   b.classList.toggle("on",nWrongOnly);
   b.textContent=`❌ 只刷错题（${netWrongCount()}）`;
+}
+function netFavCount(){ return NET_Q.filter(q=>isFav(netKey(q))).length; }
+function syncNFavBtn(){
+  const b=$("nFavBtn"); if(!b) return;
+  b.classList.toggle("on",nFavOnly);
+  b.textContent=`⭐ 只看收藏（${netFavCount()}）`;
 }
 function startNetQuiz(){ nPool=netPool(); nIdx=0; nAnswered={}; renderNetQuiz(); }
 function setNetView(mode){
@@ -2581,7 +2672,7 @@ function setNetView(mode){
 }
 function renderNetQuiz(){
   const stage=$("nStage"), nav=$("nNav"), prog=$("nProgress");
-  syncNWrongBtn();
+  syncNWrongBtn(); syncNFavBtn();
   if(nPool.length===0){
     prog.textContent="";
     stage.innerHTML=`<div class="empty">${nWrongOnly?"🎉 网络错题都掌握啦，关掉「只刷错题」继续刷吧。":"还没有网络题目。"}</div>`;
@@ -2636,6 +2727,7 @@ function renderNetQuiz(){
     pv.textContent="← 上一条"; pv.onclick=()=>{ if(nIdx>0){ nIdx--; renderNetQuiz(); } };
     nav.prepend(pv);
   }
+  nav.appendChild(makeFavBtn(netKey(q), ()=>{ syncNFavBtn(); if(nFavOnly) startNetQuiz(); }));
 }
 function bindNetQuiz(){
   $("nBrowseBtn").onclick=()=>setNetView("browse");
@@ -2643,6 +2735,10 @@ function bindNetQuiz(){
   $("nWrongBtn").onclick=()=>{
     if(!nWrongOnly && netWrongCount()===0){ toast("还没有网络错题，先刷一轮再来收错题～"); return; }
     nWrongOnly=!nWrongOnly; syncNWrongBtn(); if(nView==="quiz") startNetQuiz();
+  };
+  $("nFavBtn").onclick=()=>{
+    if(!nFavOnly && netFavCount()===0){ toast("还没有收藏的网络题，点卡片上的 ☆ 先标记～"); return; }
+    nFavOnly=!nFavOnly; syncNFavBtn(); if(nView==="quiz") startNetQuiz();
   };
 }
 function renderCmd(){
@@ -2731,6 +2827,10 @@ $("startBtn").onclick=()=>{ mode="all"; startBatch(false); };
 $("reshuffleBtn").onclick=()=>{ mode="all"; startBatch(false); };
 $("againBtn").onclick=()=>{ mode="all"; startBatch(false); };
 $("wrongOnlyBtn").onclick=()=>{ mode="wrong"; startBatch(false); };
+$("favOnlyBtn").onclick=()=>{
+  if(!qFavOnly && favCount("q_")===0){ toast("还没有收藏的题目，点题卡里的 ☆ 先标记重点～"); return; }
+  qFavOnly=!qFavOnly; syncFavOnlyBtn(); startBatch(false);
+};
 $("examBtn").onclick=()=>{ mode="all"; startBatch(true); };
 $("submitBtn").onclick=submit;
 
