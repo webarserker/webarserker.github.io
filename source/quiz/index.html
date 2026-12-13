@@ -2135,6 +2135,21 @@ function buildOptions(word, dir){
   return {opts, ans:opts.indexOf(correct)};
 }
 function splitZh(zh){ return String(zh).split('/').map(s=>s.trim()).filter(Boolean); }
+function normCn(s){
+  return String(s).toLowerCase().replace(/[\s，,。.;；、/（）()“”"‘’'·\-=:：]/g,"").trim();
+}
+function answerCandidates(w){
+  const set=new Set();
+  [w.zhMain,w.zh].filter(Boolean).forEach(t=>{
+    String(t).split(/[/,，;；、]/).map(s=>s.trim()).filter(Boolean).forEach(x=>set.add(normCn(x)));
+  });
+  return [...set].filter(Boolean);
+}
+function checkDictAnswer(input,w){
+  const t=normCn(input);
+  if(!t) return false;
+  return answerCandidates(w).some(c=>c===t); // 严格全等：服务 ≠ 服务器
+}
 function wordTitle(w){
   const syl=sylOf(w);
   const safe=w.en.replace(/'/g,"\\'");
@@ -2291,8 +2306,8 @@ function renderWordCard(){
   } else if(wMode==="dict"){
     stage.innerHTML=`
       <div class="word-question">${wordTitle(w)}</div>
-      <div class="word-sub">默写中文意思，写完再对照自评</div>
-      <input class="word-input" id="wInput" placeholder="输入中文释义…">
+      <div class="word-sub">默写中文意思，写完点对照（严格比对，意思不等就算错）</div>
+      <input class="word-input" id="wInput" placeholder="输入中文释义…" autocomplete="off">
       <div class="word-feedback" id="wFb"></div>
       <div class="actions" style="justify-content:center">
         <button type="button" class="linkbtn" id="wRevealBtn">📖 对照参考答案</button>
@@ -2302,7 +2317,17 @@ function renderWordCard(){
         <button type="button" class="btn btn-primary" id="wOkBtn">✅ 记住了</button>
         <button type="button" class="btn btn-warn" id="wNoBtn">❌ 还不会</button>
       </div>`;
-    $("wRevealBtn").onclick=()=>{ $("wRef").style.display="block"; $("wEval").style.display="flex"; };
+    const reveal=()=>{
+      const input=$("wInput").value;
+      const ok=checkDictAnswer(input,w);
+      wAnswered[w.wid]=ok; recordAnswer(wRecordKey(w),ok,"dict"); saveWordProgress();
+      const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
+      fb.textContent=ok?"✅ 意思正确！":"❌ 还差一点，参考答案："+(splitZh(w.zhMain)[0]||w.zh);
+      $("wRef").style.display="block"; $("wEval").style.display="flex";
+      $("wInput").disabled=true;
+    };
+    $("wRevealBtn").onclick=reveal;
+    $("wInput").addEventListener("keydown",e=>{ if(e.key==="Enter") reveal(); });
     const evalSelf=(ok)=>{ wAnswered[w.wid]=ok; recordAnswer(wRecordKey(w),ok,"dict"); nextWord(); };
     $("wOkBtn").onclick=()=>evalSelf(true);
     $("wNoBtn").onclick=()=>evalSelf(false);
