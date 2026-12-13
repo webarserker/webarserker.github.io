@@ -244,8 +244,6 @@ title: 尖峰刷题系统
   .btn-primary,.btn-exam,.tab.on,.word-mode.on{position:relative;overflow:hidden}
   .btn-primary::after,.btn-exam::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.38),transparent);border-radius:inherit;pointer-events:none}
   .mascot{position:fixed;left:18px;bottom:22px;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;animation:mascotFloat 5s ease-in-out infinite}
-  .mascot .face{font-size:34px;filter:drop-shadow(0 4px 10px rgba(192,132,252,.3))}
-  .mascot .say{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;color:var(--sub);box-shadow:var(--shadow-soft);white-space:nowrap}
   @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
   /* ===== 答对撒花弹幕 ===== */
@@ -257,10 +255,18 @@ title: 尖峰刷题系统
     100%{transform:translate(var(--fx,0),var(--fy,-160px)) rotate(var(--fr,320deg)) scale(1);opacity:0}
   }
 
-  /* ===== 原创小机器人吉祥物（非任何 IP） ===== */
-  .mascot .bot{width:62px;height:62px;filter:drop-shadow(0 6px 12px rgba(168,85,247,.32))}
-  .mascot .bot .bob-eye{animation:botBlink 3.6s ease-in-out infinite}
-  @keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+  /* ===== 原创忍者小队吉祥物（非任何 IP） ===== */
+  .mascot .dancer{width:88px;height:100px;filter:drop-shadow(0 10px 16px rgba(168,85,247,.32));animation:charIn .35s ease}
+  .mascot .dancer .dance{transform-origin:36px 78px;animation:danceHop 1.1s ease-in-out infinite}
+  .mascot .dancer .arm-l{transform-origin:25px 58px;animation:armSwingL 1.1s ease-in-out infinite}
+  .mascot .dancer .arm-r{transform-origin:47px 58px;animation:armSwingR 1.1s ease-in-out infinite}
+  .mascot .dancer .blink{transform-origin:center;animation:charBlink 3.8s ease-in-out infinite}
+  @keyframes charIn{from{opacity:0;transform:scale(.78) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes danceHop{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-7px) rotate(5deg)}}
+  @keyframes armSwingL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(24deg)}}
+  @keyframes armSwingR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-24deg)}}
+  @keyframes charBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+  .mascot .say{background:#fff;border:1.5px solid #f6d3ea;border-radius:16px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--sub);box-shadow:0 8px 20px rgba(196,132,247,.20);white-space:nowrap}
 
   /* ===== 原创聚焦能量光环（几何刻度，非任何作品符号） ===== */
   .eye-ring{position:fixed;right:26px;top:84px;width:104px;height:104px;z-index:1;pointer-events:none;opacity:.5;animation:ringBreath 4.5s ease-in-out infinite}
@@ -280,7 +286,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.3</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.5</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -591,24 +597,8 @@ title: 尖峰刷题系统
 <button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
 <div class="eye-ring" aria-hidden="true"><div class="ring-outer"></div><div class="ring-mid"></div><div class="ring-core"></div></div>
 <div class="mascot">
-  <div class="say">一起加油哦～</div>
-  <svg class="bot" viewBox="0 0 64 64" aria-hidden="true">
-    <line x1="32" y1="7" x2="32" y2="15" stroke="#a855f7" stroke-width="2"/>
-    <circle cx="32" cy="5.5" r="2.6" fill="#f472b6"/>
-    <circle cx="13" cy="30" r="5" fill="#c4a7f7"/>
-    <circle cx="51" cy="30" r="5" fill="#c4a7f7"/>
-    <circle cx="32" cy="30" r="18" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
-    <g class="bob-eye">
-      <circle cx="25" cy="28" r="4" fill="#fff"/>
-      <circle cx="39" cy="28" r="4" fill="#fff"/>
-      <circle cx="25" cy="28.5" r="2" fill="#7c3aed"/>
-      <circle cx="39" cy="28.5" r="2" fill="#7c3aed"/>
-      <circle cx="26" cy="27" r=".8" fill="#fff"/>
-      <circle cx="40" cy="27" r=".8" fill="#fff"/>
-    </g>
-    <path d="M27 37 Q32 41 37 37" stroke="#a855f7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <rect x="22" y="48" width="20" height="11" rx="5" fill="#ddd6fe" stroke="#a855f7" stroke-width="2"/>
-  </svg>
+  <div class="say" id="mascotSay">加油哦～你可以的！</div>
+  <div id="mascotChar"></div>
 </div>
 
 <script>
@@ -745,6 +735,61 @@ function burst(x, y){
     setTimeout(()=>el.remove(),1900);
   }
 }
+
+/* ===== 原创忍者小队：轮换跳舞（非任何 IP） ===== */
+(function(){
+  const box=document.getElementById('mascotChar'), say=document.getElementById('mascotSay');
+  if(!box) return;
+  const TEAM=[
+    {band:'#8b5cf6', suit:'#5b4b8a', hair:'#7c3aed', eye:'#6d28d9', msg:'集中注意力！'},
+    {band:'#22d3ee', suit:'#3b6e8f', hair:'#0e7490', eye:'#0e7490', msg:'这题稳了～'},
+    {band:'#f472b6', suit:'#9d4b7a', hair:'#db2777', eye:'#be185d', msg:'加油别走神！'},
+    {band:'#eab308', suit:'#8a6d3b', hair:'#a16207', eye:'#854d0e', msg:'下一题冲！'}
+  ];
+  function shuriken(cx,cy,s){
+    return `<path d="M ${cx} ${cy-s} L ${cx+1.7} ${cy-1.7} L ${cx+s} ${cy} L ${cx+1.7} ${cy+1.7} L ${cx} ${cy+s} L ${cx-1.7} ${cy+1.7} L ${cx-s} ${cy} L ${cx-1.7} ${cy-1.7} Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width=".8"/>`;
+  }
+  function svg(c){
+    return `<svg class="dancer" viewBox="0 0 72 84" aria-hidden="true">
+      <g class="dance">
+        <!-- 手臂 -->
+        <g class="arm-l"><line x1="25" y1="58" x2="17" y2="50" stroke="${c.suit}" stroke-width="3.6" stroke-linecap="round"/><circle cx="16" cy="48" r="3" fill="#fff6ef" stroke="#e7c6f5" stroke-width="1"/></g>
+        <g class="arm-r"><line x1="47" y1="58" x2="55" y2="50" stroke="${c.suit}" stroke-width="3.6" stroke-linecap="round"/><circle cx="56" cy="48" r="3" fill="#fff6ef" stroke="#e7c6f5" stroke-width="1"/></g>
+        <!-- 背心 -->
+        <path d="M26 54 L46 54 L50 75 L22 75 Z" fill="${c.suit}" stroke="${c.suit}" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M30 55 L36 61 L42 55 Z" fill="#ffffff" opacity=".85"/>
+        ${shuriken(20,67,4)}
+        <!-- 脸 -->
+        <circle cx="36" cy="33" r="15" fill="#fff6ef" stroke="#e7c6f5" stroke-width="1.6"/>
+        <!-- 鬓角头发 -->
+        <circle cx="21" cy="34" r="2.6" fill="${c.hair}"/>
+        <circle cx="51" cy="34" r="2.6" fill="${c.hair}"/>
+        <!-- 头巾（无任何徽记） -->
+        <path d="M21 31 Q21 17 36 17 Q51 17 51 31 L51 27 Q36 22 21 27 Z" fill="${c.band}"/>
+        <circle cx="52.5" cy="25" r="3" fill="${c.band}"/>
+        <path d="M55 24 L62 19 L59 29 Z" fill="${c.band}"/>
+        <!-- 眉眼 -->
+        <line x1="27" y1="29" x2="32" y2="29" stroke="${c.eye}" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="40" y1="29" x2="45" y2="29" stroke="${c.eye}" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="blink">
+          <circle cx="29.5" cy="33" r="3.6" fill="#fff"/>
+          <circle cx="42.5" cy="33" r="3.6" fill="#fff"/>
+          <circle cx="30" cy="33.5" r="2.2" fill="${c.eye}"/>
+          <circle cx="42" cy="33.5" r="2.2" fill="${c.eye}"/>
+          <circle cx="30.8" cy="32.4" r=".8" fill="#fff"/>
+          <circle cx="42.8" cy="32.4" r=".8" fill="#fff"/>
+        </g>
+        <ellipse cx="27" cy="38" rx="2.6" ry="1.6" fill="#fb8fb8" opacity=".5"/>
+        <ellipse cx="45" cy="38" rx="2.6" ry="1.6" fill="#fb8fb8" opacity=".5"/>
+        <path d="M33 40 Q36 42.5 39 40" stroke="#e05f8f" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  }
+  let i=0;
+  function render(){ box.innerHTML=svg(TEAM[i]); say.textContent=TEAM[i].msg; }
+  render();
+  setInterval(()=>{ i=(i+1)%TEAM.length; render(); },3600);
+})();
 
 const NOTES = {
   d17:{date:"2026-12-07", title:"Linux 下载安装 + 进程 + 网络命令"},
