@@ -2595,6 +2595,7 @@ function syncCmdMode(){
 }
 function renderCmdQuiz(){
   const stage=$("cStage"), nav=$("cNav"), prog=$("cProgress");
+  nav.innerHTML="";
   syncCWrongBtn(); syncCFavBtn();
   if(cPool.length===0){
     prog.textContent="";
@@ -2706,6 +2707,7 @@ function setNetView(mode){
 }
 function renderNetQuiz(){
   const stage=$("nStage"), nav=$("nNav"), prog=$("nProgress");
+  nav.innerHTML="";
   syncNWrongBtn(); syncNFavBtn();
   if(nPool.length===0){
     prog.textContent="";
