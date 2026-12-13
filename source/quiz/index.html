@@ -312,7 +312,19 @@ title: 尖峰刷题系统
   </section>
 
   <section id="cmdView" style="display:none">
-    <div class="search-wrap"><input class="search-box" id="cmdSearch" placeholder="搜索命令 / 中文要点，支持英文和汉语…"><button type="button" class="search-clear" id="cmdSearchClear" aria-label="清空搜索">×</button></div>
+    <div class="word-modes">
+      <button type="button" class="word-mode on" id="cBrowseBtn">📋 表格浏览</button>
+      <button type="button" class="word-mode" id="cQuizBtn">🎯 刷命令题</button>
+      <button type="button" class="word-mode" id="cModeZh" title="给命令选作用">⌨️ 命令 → 作用</button>
+      <button type="button" class="word-mode" id="cModeCmd" title="给作用选命令">📖 作用 → 命令</button>
+      <button type="button" class="word-mode" id="cWrongBtn" style="margin-left:auto">❌ 只刷错题（0）</button>
+    </div>
+    <div id="cQuizStage" style="display:none">
+      <div class="flash-progress" id="cProgress"></div>
+      <div id="cStage"></div>
+      <div class="word-nav" id="cNav"></div>
+    </div>
+    <div class="search-wrap" id="cSearchWrap"><input class="search-box" id="cmdSearch" placeholder="搜索命令 / 中文要点，支持英文和汉语…"><button type="button" class="search-clear" id="cmdSearchClear" aria-label="清空搜索">×</button></div>
     <div id="cmdList"></div>
   </section>
   <section id="tableView" style="display:none">
@@ -1706,7 +1718,7 @@ function switchView(v){
   $("tableView").style.display = v==="table"?"block":"none";
   $("netView").style.display = v==="net"?"block":"none";
   $("errView").style.display = v==="err"?"block":"none";
-  if(v==="cmd") renderCmd();
+  if(v==="cmd"){ bindCmdQuiz(); if(cView==="browse") renderCmd(); else startCmdQuiz(); }
   if(v==="table") renderTable();
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
@@ -2290,6 +2302,120 @@ function renderAllWords(){
 }
 
 /* ===================== 命令表 / 对比表 ===================== */
+/* ===================== 命令速查刷题 ===================== */
+let cPool=[], cIdx=0, cAnswered={}, cMode="cmd2zh", cWrongOnly=false, cView="browse";
+function cmdAll(){
+  let cid=0;
+  return COMMAND.flatMap(g=>g.rows.map(r=>({cid:cid++, cmd:r[0], desc:r[1], example:r[2]||"", gtitle:g.title})));
+}
+function cmdKey(w){ return "c_"+w.cid; }
+function cmdWrongCount(){ return cmdAll().filter(w=>isUnmastered(cmdKey(w))).length; }
+function cmdPool(){
+  let p=cmdAll();
+  if(cWrongOnly) p=p.filter(w=>isUnmastered(cmdKey(w)));
+  return shuffle(p);
+}
+function syncCWrongBtn(){
+  const b=$("cWrongBtn"); if(!b) return;
+  b.classList.toggle("on",cWrongOnly);
+  b.textContent=`❌ 只刷错题（${cmdWrongCount()}）`;
+}
+function buildCmdOptions(item,dir){
+  const label=dir==="cmd2zh"?x=>x.desc:x=>x.cmd;
+  const correct=label(item);
+  const pool=shuffle(cmdAll().filter(x=>x.cid!==item.cid));
+  const seen=new Set([correct]); const others=[];
+  for(const x of pool){ const v=label(x); if(v&&!seen.has(v)){seen.add(v);others.push(v);if(others.length===3)break;} }
+  const opts=shuffle([correct,...others]);
+  return {opts,ans:opts.indexOf(correct)};
+}
+function startCmdQuiz(){
+  cPool=cmdPool(); cIdx=0; cAnswered={};
+  renderCmdQuiz();
+}
+function setCmdView(mode){
+  cView=mode;
+  $("cBrowseBtn").classList.toggle("on",mode==="browse");
+  $("cQuizBtn").classList.toggle("on",mode==="quiz");
+  $("cQuizStage").style.display=mode==="quiz"?"block":"none";
+  $("cSearchWrap").style.display=mode==="browse"?"block":"none";
+  $("cmdList").style.display=mode==="browse"?"block":"none";
+  if(mode==="browse") renderCmd(); else startCmdQuiz();
+}
+function syncCmdMode(){
+  $("cModeZh").classList.toggle("on",cMode==="cmd2zh");
+  $("cModeCmd").classList.toggle("on",cMode==="zh2cmd");
+}
+function renderCmdQuiz(){
+  const stage=$("cStage"), nav=$("cNav"), prog=$("cProgress");
+  syncCWrongBtn();
+  if(cPool.length===0){
+    prog.textContent="";
+    stage.innerHTML=`<div class="empty">${cWrongOnly?"🎉 命令错题都掌握啦，关掉「只刷错题」继续刷吧。":"还没有命令题目。"}</div>`;
+    nav.innerHTML=""; return;
+  }
+  if(cIdx>=cPool.length){
+    prog.textContent="全部过完";
+    stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 命令这一轮刷完啦！</div></div>`;
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="cAgainBtn">🔁 再来一轮</button>`;
+    $("cAgainBtn").onclick=()=>startCmdQuiz();
+    return;
+  }
+  const w=cPool[cIdx];
+  prog.textContent=`${cIdx+1} / ${cPool.length} · ${w.gtitle}`;
+  const answered=cAnswered[w.cid]!==undefined;
+  const dir=cMode;
+  const label=dir==="cmd2zh"?x=>x.desc:x=>x.cmd;
+  const correct=label(w);
+  const {opts,ans}=buildCmdOptions(w,dir);
+  const qText=dir==="cmd2zh"?`<code class="err-code">${w.cmd}</code>`:`<span>${w.desc}</span>`;
+  const sub=dir==="cmd2zh"?"这条命令的作用是？":"对应的命令是？";
+  const optsHtml=opts.map((op,k)=>{
+    let mark="";
+    if(answered){
+      const rec=cAnswered[w.cid];
+      const pick=(rec&&typeof rec==="object")?rec.pick:null;
+      if(op===opts[ans]) mark="correct";
+      else if(pick&&op===pick) mark="wrong";
+    }
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+  }).join("");
+  stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="cFb"></div><div id="cDetail"></div>`;
+  stage.querySelectorAll(".opt").forEach(el=>{
+    el.onclick=()=>{
+      if(answered) return;
+      const k=parseInt(el.dataset.k); const ok=k===ans;
+      cAnswered[w.cid]={pick:opts[k],ok};
+      recordAnswer(cmdKey(w),ok,"cmd-"+dir);
+      const fb=$("cFb"); fb.className="word-feedback "+(ok?"ok":"bad");
+      fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
+      $("cDetail").innerHTML=`<div class="box why"><div>💻 命令：<code>${w.cmd}</code></div><div>📌 作用：${w.desc}</div>${w.example?`<div>🧪 示例：<code class="ex">${w.example}</code></div>`:""}</div>`;
+      stage.querySelectorAll(".opt").forEach(x=>{
+        const xt=x.querySelector("span:last-child").textContent;
+        if(xt===opts[ans]) x.classList.add("correct");
+        else if(xt===opts[k]) x.classList.add("wrong");
+        x.classList.add("disabled");
+      });
+      nav.innerHTML=`<button type="button" class="btn btn-primary" id="cNextBtn">下一条 →</button>`;
+      $("cNextBtn").onclick=()=>{ cIdx++; renderCmdQuiz(); };
+    };
+  });
+  if(answered){
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="cNextBtn">下一条 →</button>`;
+    $("cNextBtn").onclick=()=>{ cIdx++; renderCmdQuiz(); };
+  }
+}
+function bindCmdQuiz(){
+  $("cBrowseBtn").onclick=()=>setCmdView("browse");
+  $("cQuizBtn").onclick=()=>setCmdView("quiz");
+  $("cModeZh").onclick=()=>{ cMode="cmd2zh"; syncCmdMode(); if(cView==="quiz") startCmdQuiz(); };
+  $("cModeCmd").onclick=()=>{ cMode="zh2cmd"; syncCmdMode(); if(cView==="quiz") startCmdQuiz(); };
+  $("cWrongBtn").onclick=()=>{
+    if(!cWrongOnly && cmdWrongCount()===0){ toast("还没有命令错题，先刷一轮再来收错题～"); return; }
+    cWrongOnly=!cWrongOnly; syncCWrongBtn(); if(cView==="quiz") startCmdQuiz();
+  };
+  syncCmdMode();
+}
 function renderCmd(){
   const box=$("cmdList");
   const kw=($("cmdSearch").value||"").trim().toLowerCase();
