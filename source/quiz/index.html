@@ -1770,7 +1770,11 @@ function masteryOf(id){
   if(r.streak>=2 && r.right>=2) return "mastered";
   return "learning";
 }
-function isUnmastered(id){ return !!record[id] && masteryOf(id)!=="mastered"; }
+function isUnmastered(id){
+  const r = record[id];
+  if(!r || !r.history || !r.history.length) return false;
+  return !r.history[r.history.length-1].ok; // 最近一次答错才算错题，答对即出队
+}
 function recordAnswer(id, ok, mode){
   let r = record[id] || {wrong:0,right:0,streak:0,history:[]};
   r.history.push({t:new Date().toISOString(), ok, mode});
@@ -2170,13 +2174,14 @@ function renderWordCard(){
   if(wPool.length===0){
     prog.textContent="";
     stage.innerHTML=`<div class="empty">${wWrongOnly?"🎉 错题都掌握啦，关掉「只刷错题」继续背新词吧。":"所选范围没有词汇，请在上方勾选词汇单元。"}</div>`;
-    nav.innerHTML=""; return;
+    nav.innerHTML=""; syncWrongBtn(); return;
   }
   if(wIdx>=wPool.length){
     prog.textContent="全部过完";
     stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 这一轮背完啦！</div></div>`;
     nav.innerHTML=`<button type="button" class="btn btn-primary" id="wAgainBtn">🔁 再来一轮</button>`;
     $("wAgainBtn").onclick=()=>startWordTrain(true);
+    syncWrongBtn();
     return;
   }
   const w=wPool[wIdx];
