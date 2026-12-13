@@ -1592,7 +1592,7 @@ let curMode = "choice";
 let examMode = false;
 
 /* ---------- 背单词状态（独立出题系统，与刷题互不影响） ---------- */
-let wSelected = new Set(WORDS.map(g=>g.gid));  // 背词范围：词单元，独立于刷题
+let wSelected = new Set([WORDS[0].gid]);  // 背词范围：默认只练第一组，勾选独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {}, wAutoSpeak = false;
 let wMode = "choiceZh";
 const WORD_PROG_KEY="sn_word_progress_v1";
@@ -1659,7 +1659,7 @@ function renderChips(){
     });
   }
 }
-function toggleWordSel(key){ wSelected.has(key)?wSelected.delete(key):wSelected.add(key); saveWordProgress(); renderChips(); renderWordGroups(); }
+function toggleWordSel(key){ wSelected.has(key)?wSelected.delete(key):wSelected.add(key); renderChips(); startWordTrain(true); }
 
 function shuffle(arr){
   const a=arr.slice();
