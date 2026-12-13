@@ -2383,9 +2383,14 @@ function renderErrCard(){
     yes.onclick=()=>self(true); no.onclick=()=>self(false);
     nav.appendChild(no); nav.appendChild(yes);
   }
+  if(eIdx>0){
+    const pv=document.createElement("button"); pv.type="button"; pv.className="btn btn-ghost"; pv.id="errPrevBtn";
+    pv.textContent="← 上一条"; pv.onclick=errPrev; nav.prepend(pv);
+  }
   syncErrWrongBtn();
 }
 function errNext(){ eFlipped=false; eIdx++; renderErrCard(); saveErrProgress(); }
+function errPrev(){ if(eIdx>0){ eFlipped=false; eIdx--; renderErrCard(); saveErrProgress(); } }
 
 /* ===================== 总词表（独立浏览流程） ===================== */
 function bindSearchClear(inputId, clearId, rerender){
@@ -2522,6 +2527,11 @@ function renderCmdQuiz(){
     nav.innerHTML=`<button type="button" class="btn btn-primary" id="cNextBtn">下一条 →</button>`;
     $("cNextBtn").onclick=()=>{ cIdx++; renderCmdQuiz(); };
   }
+  if(cIdx>0){
+    const pv=document.createElement("button"); pv.type="button"; pv.className="btn btn-ghost"; pv.id="cPrevBtn";
+    pv.textContent="← 上一条"; pv.onclick=()=>{ if(cIdx>0){ cIdx--; renderCmdQuiz(); } };
+    nav.prepend(pv);
+  }
 }
 function bindCmdQuiz(){
   $("cBrowseBtn").onclick=()=>setCmdView("browse");
@@ -2609,6 +2619,11 @@ function renderNetQuiz(){
   if(answered){
     nav.innerHTML=`<button type="button" class="btn btn-primary" id="nNextBtn">下一条 →</button>`;
     $("nNextBtn").onclick=()=>{ nIdx++; renderNetQuiz(); };
+  }
+  if(nIdx>0){
+    const pv=document.createElement("button"); pv.type="button"; pv.className="btn btn-ghost"; pv.id="nPrevBtn";
+    pv.textContent="← 上一条"; pv.onclick=()=>{ if(nIdx>0){ nIdx--; renderNetQuiz(); } };
+    nav.prepend(pv);
   }
 }
 function bindNetQuiz(){
