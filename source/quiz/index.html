@@ -247,14 +247,40 @@ title: 尖峰刷题系统
   .mascot .face{font-size:34px;filter:drop-shadow(0 4px 10px rgba(192,132,252,.3))}
   .mascot .say{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;color:var(--sub);box-shadow:var(--shadow-soft);white-space:nowrap}
   @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* ===== 答对撒花弹幕 ===== */
+  #fxLayer{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+  .fx-bit{position:absolute;will-change:transform,opacity;animation:fxFly var(--ft,1.15s) cubic-bezier(.2,.7,.3,1) var(--fd,0s) forwards}
+  @keyframes fxFly{
+    0%{transform:translate(0,0) rotate(0deg) scale(.7);opacity:1}
+    60%{opacity:1}
+    100%{transform:translate(var(--fx,0),var(--fy,-160px)) rotate(var(--fr,320deg)) scale(1);opacity:0}
+  }
+
+  /* ===== 原创小机器人吉祥物（非任何 IP） ===== */
+  .mascot .bot{width:62px;height:62px;filter:drop-shadow(0 6px 12px rgba(168,85,247,.32))}
+  .mascot .bot .bob-eye{animation:botBlink 3.6s ease-in-out infinite}
+  @keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+
+  /* ===== 原创聚焦能量光环（几何刻度，非任何作品符号） ===== */
+  .eye-ring{position:fixed;right:26px;top:84px;width:104px;height:104px;z-index:1;pointer-events:none;opacity:.5;animation:ringBreath 4.5s ease-in-out infinite}
+  .eye-ring .ring-outer{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(168,85,247,.45);animation:ringSpin 16s linear infinite}
+  .eye-ring .ring-mid{position:absolute;inset:16px;border-radius:50%;border:1.5px solid rgba(244,114,182,.4);animation:ringSpin 10s linear infinite reverse}
+  .eye-ring .ring-core{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.9),rgba(196,132,247,.55) 55%,rgba(244,114,182,.25));box-shadow:0 0 18px rgba(196,132,247,.55);animation:ringCore 2.6s ease-in-out infinite}
+  .eye-ring .ring-core::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#7c3aed;transform:translate(-50%,-50%)}
+  @keyframes ringSpin{to{transform:rotate(360deg)}}
+  @keyframes ringBreath{0%,100%{opacity:.32}50%{opacity:.6}}
+  @keyframes ringCore{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+  @media(max-width:640px){.eye-ring{width:72px;height:72px;right:12px;top:70px}}
 </style>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
 <div id="bgDeco"></div>
+<div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.2</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.3</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -563,7 +589,27 @@ title: 尖峰刷题系统
 
 <div class="toast" id="toast"></div>
 <button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
-<div class="mascot"><div class="say">一起加油哦～</div><div class="face">👾</div></div>
+<div class="eye-ring" aria-hidden="true"><div class="ring-outer"></div><div class="ring-mid"></div><div class="ring-core"></div></div>
+<div class="mascot">
+  <div class="say">一起加油哦～</div>
+  <svg class="bot" viewBox="0 0 64 64" aria-hidden="true">
+    <line x1="32" y1="7" x2="32" y2="15" stroke="#a855f7" stroke-width="2"/>
+    <circle cx="32" cy="5.5" r="2.6" fill="#f472b6"/>
+    <circle cx="13" cy="30" r="5" fill="#c4a7f7"/>
+    <circle cx="51" cy="30" r="5" fill="#c4a7f7"/>
+    <circle cx="32" cy="30" r="18" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
+    <g class="bob-eye">
+      <circle cx="25" cy="28" r="4" fill="#fff"/>
+      <circle cx="39" cy="28" r="4" fill="#fff"/>
+      <circle cx="25" cy="28.5" r="2" fill="#7c3aed"/>
+      <circle cx="39" cy="28.5" r="2" fill="#7c3aed"/>
+      <circle cx="26" cy="27" r=".8" fill="#fff"/>
+      <circle cx="40" cy="27" r=".8" fill="#fff"/>
+    </g>
+    <path d="M27 37 Q32 41 37 37" stroke="#a855f7" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="22" y="48" width="20" height="11" rx="5" fill="#ddd6fe" stroke="#a855f7" stroke-width="2"/>
+  </svg>
+</div>
 
 <script>
 (function(){
@@ -674,6 +720,31 @@ title: 尖峰刷题系统
     deco.appendChild(p);
   }
 })();
+
+/* 答对撒花弹幕：从点击位置迸发彩片与星星 */
+function burst(x, y){
+  const layer=document.getElementById('fxLayer'); if(!layer) return;
+  const bits=['✨','🌟','💖','🎉','💫','⭐','🫧','🍬'];
+  const colors=['#f472b6','#7cc7ff','#c4a7f7','#ffd66b','#86e8c9'];
+  const n=18;
+  const cx=x!=null?x:innerWidth/2, cy=y!=null?y:innerHeight*.35;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div'); el.className='fx-bit';
+    const emoji=Math.random()<.55;
+    el.style.left=cx+'px'; el.style.top=cy+'px';
+    const ang=Math.random()*Math.PI*2;
+    const dist=70+Math.random()*130;
+    el.style.setProperty('--fx',Math.cos(ang)*dist+'px');
+    el.style.setProperty('--fy',(Math.sin(ang)*dist-130)+'px');
+    el.style.setProperty('--fr',(Math.random()*360-180)+'deg');
+    el.style.setProperty('--ft',(1+Math.random()*.55)+'s');
+    el.style.setProperty('--fd',(Math.random()*.15)+'s');
+    el.style.fontSize=(13+Math.random()*10)+'px';
+    el.innerHTML=emoji?bits[i%bits.length]:`<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${colors[i%colors.length]}"></span>`;
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),1900);
+  }
+}
 
 const NOTES = {
   d17:{date:"2026-12-07", title:"Linux 下载安装 + 进程 + 网络命令"},
@@ -2149,11 +2220,12 @@ function renderCards(){
 
 function bindCardEvents(){
   document.querySelectorAll(".opt").forEach(el=>{
-    el.onclick=()=>{
+    el.onclick=(e)=>{
       const id=el.dataset.id, k=parseInt(el.dataset.k);
       if(answers[id]!==undefined) return;
       answers[id]=k;
-      if(!examMode){ recordAnswer(id, k===QUESTIONS[id].ans, "choice"); renderCards(); }
+      const ok=k===QUESTIONS[id].ans;
+      if(!examMode){ recordAnswer(id, ok, "choice"); if(ok) burst(e.clientX,e.clientY); renderCards(); }
       else updateMeta();
     };
   });
@@ -2173,10 +2245,12 @@ function bindCardEvents(){
     };
   });
   document.querySelectorAll("[data-eval]").forEach(el=>{
-    el.onclick=()=>{
+    el.onclick=(e)=>{
       const id=el.dataset.id, val=el.dataset.eval;
       dictSelf[id]=val;
-      recordAnswer(id, val==="ok", "dictation");
+      const ok=val==="ok";
+      recordAnswer(id, ok, "dictation");
+      if(ok) burst(e.clientX,e.clientY);
       const ta=$("ta-"+id); if(ta) ta.disabled=true;
       renderCards();
     };
@@ -2431,12 +2505,13 @@ function renderWordCard(){
     }).join("");
     stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
     stage.querySelectorAll(".opt").forEach(el=>{
-      el.onclick=()=>{
+      el.onclick=(e)=>{
         if(answered) return;
         const k=parseInt(el.dataset.k); const ok=k===ans;
         wAnswered[w.wid]={pick:opts[k], ok};
         recordAnswer(wRecordKey(w),ok,"word-"+dir);
         saveWordProgress();
+        if(ok) burst(e.clientX,e.clientY);
         const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
         fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
         $("wDetail").innerHTML=wordDetail(w);
@@ -2449,6 +2524,7 @@ function renderWordCard(){
         nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
         $("wNextBtn").onclick=nextWord;
         addWordPrev(nav);
+        nav.appendChild(makeFavBtn(wRecordKey(w), ()=>{ syncFavBtn(); if(wFavOnly) startWordTrain(true); }));
       };
     });
     if(answered){
@@ -2474,6 +2550,7 @@ function renderWordCard(){
       const input=$("wInput").value;
       const ok=checkDictAnswer(input,w);
       wAnswered[w.wid]=ok; recordAnswer(wRecordKey(w),ok,"dict"); saveWordProgress();
+      if(ok) burst();
       const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
       fb.textContent=ok?"✅ 意思正确！":"❌ 还差一点，参考答案："+(splitZh(w.zhMain)[0]||w.zh);
       $("wRef").style.display="block"; $("wEval").style.display="flex";
@@ -2500,7 +2577,7 @@ function renderWordCard(){
     }
     $("wFlashCard").onclick=()=>{ wFlipped=!wFlipped; renderWordCard(); };
     nav.innerHTML=`<button type="button" class="btn btn-warn" id="wNoBtn2">😅 忘了</button><button type="button" class="btn btn-primary" id="wYesBtn2">😎 认识</button>`;
-    $("wYesBtn2").onclick=()=>{ wAnswered[w.wid]=true; recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
+    $("wYesBtn2").onclick=()=>{ wAnswered[w.wid]=true; recordAnswer(wRecordKey(w),true,"flash"); burst(); nextWord(); };
     $("wNoBtn2").onclick=()=>{ wAnswered[w.wid]=false; recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
   }
   addWordPrev(nav);
@@ -2639,7 +2716,7 @@ function renderErrCard(){
   } else {
     const yes=document.createElement("button"); yes.type="button"; yes.className="btn btn-primary"; yes.textContent="😎 认识";
     const no=document.createElement("button"); no.type="button"; no.className="btn btn-warn"; no.textContent="😅 还不会";
-    const self=(ok)=>{ eAnswered[w.eid]=ok; recordAnswer(errKey(w),ok,"err"); errNext(); };
+    const self=(ok)=>{ eAnswered[w.eid]=ok; recordAnswer(errKey(w),ok,"err"); if(ok) burst(); errNext(); };
     yes.onclick=()=>self(true); no.onclick=()=>self(false);
     nav.appendChild(no); nav.appendChild(yes);
   }
@@ -2774,11 +2851,12 @@ function renderCmdQuiz(){
   }).join("");
   stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="cFb"></div><div id="cDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
-    el.onclick=()=>{
+    el.onclick=(e)=>{
       if(answered) return;
       const k=parseInt(el.dataset.k); const ok=k===ans;
       cAnswered[w.cid]={pick:opts[k],ok};
       recordAnswer(cmdKey(w),ok,"cmd-"+dir);
+      if(ok) burst(e.clientX,e.clientY);
       const fb=$("cFb"); fb.className="word-feedback "+(ok?"ok":"bad");
       fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
       $("cDetail").innerHTML=`<div class="box why"><div>💻 命令：<code>${w.cmd}</code></div><div>📌 作用：${w.desc}</div>${w.example?`<div>🧪 示例：<code class="ex">${w.example}</code></div>`:""}</div>`;
@@ -2790,6 +2868,7 @@ function renderCmdQuiz(){
       });
       nav.innerHTML=`<button type="button" class="btn btn-primary" id="cNextBtn">下一条 →</button>`;
       $("cNextBtn").onclick=()=>{ cIdx++; renderCmdQuiz(); };
+      nav.appendChild(makeFavBtn(cmdKey(w), ()=>{ syncCFavBtn(); if(cFavOnly) startCmdQuiz(); }));
     };
   });
   if(answered){
@@ -2880,11 +2959,12 @@ function renderNetQuiz(){
   }).join("");
   stage.innerHTML=`<div class="word-question">${q.q}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="nFb"></div><div id="nDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
-    el.onclick=()=>{
+    el.onclick=(e)=>{
       if(answered) return;
       const k=parseInt(el.dataset.k); const ok=k===q.ans;
       nAnswered[q.nid]={pick:k,ok};
       recordAnswer(netKey(q),ok,"net");
+      if(ok) burst(e.clientX,e.clientY);
       const fb=$("nFb"); fb.className="word-feedback "+(ok?"ok":"bad");
       fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+q.opts[q.ans];
       $("nDetail").innerHTML=`<div class="box why">📌 ${q.note}</div>`;
@@ -2896,6 +2976,7 @@ function renderNetQuiz(){
       });
       nav.innerHTML=`<button type="button" class="btn btn-primary" id="nNextBtn">下一条 →</button>`;
       $("nNextBtn").onclick=()=>{ nIdx++; renderNetQuiz(); };
+      nav.appendChild(makeFavBtn(netKey(q), ()=>{ syncNFavBtn(); if(nFavOnly) startNetQuiz(); }));
     };
   });
   if(answered){
