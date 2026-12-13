@@ -217,11 +217,11 @@ title: 尖峰刷题系统
   <div class="tabs">
     <button type="button" class="tab on" id="tabQuiz">📝 刷题</button>
     <button type="button" class="tab" id="tabCard">📖 背单词</button>
+    <button type="button" class="tab" id="tabErr">🐞 常见报错</button>
     <button type="button" class="tab" id="tabAll">📚 总词表</button>
     <button type="button" class="tab" id="tabCmd">⌨️ 命令速查</button>
     <button type="button" class="tab" id="tabTable">⚖️ 易混对比</button>
     <button type="button" class="tab" id="tabNet">🌐 网络基础</button>
-    <button type="button" class="tab" id="tabErr">🐞 常见报错</button>
   </div>
 
   <section id="quizView">
@@ -1692,8 +1692,11 @@ function bindTagCloud(box, selKey, rerender){
 const $ = id => document.getElementById(id);
 
 /* ===================== 视图切换 ===================== */
+const VIEW_KEY="sn_view_v1";
+const VIEW_LIST=["quiz","card","err","all","cmd","table","net"];
 function switchView(v){
-  ["quiz","card","all","cmd","table","net","err"].forEach(x=>{
+  if(!VIEW_LIST.includes(v)) v="quiz";
+  VIEW_LIST.forEach(x=>{
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
@@ -1708,6 +1711,7 @@ function switchView(v){
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
   if(v==="err") startErrTrain();
+  store.set(VIEW_KEY,v);
 }
 $("tabQuiz").onclick=()=>switchView("quiz");
 $("tabCard").onclick=()=>switchView("card");
@@ -2249,6 +2253,7 @@ function renderErrCard(){
     yes.onclick=()=>self(true); no.onclick=()=>self(false);
     nav.appendChild(no); nav.appendChild(yes);
   }
+  syncErrWrongBtn();
 }
 function errNext(){ eFlipped=false; eIdx++; renderErrCard(); saveErrProgress(); }
 
@@ -2381,6 +2386,7 @@ window.addEventListener("scroll",()=>{ toTopBtn.classList.toggle("show", window.
 toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 
 renderChips(); refreshStatPill();
+switchView(store.get(VIEW_KEY,"quiz"));
 </script>
 </body>
 </html>
