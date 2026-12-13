@@ -893,16 +893,39 @@ function sylOf(w){
   return groups.length>1?groups:[];
 }
 function exampleOf(wid){ return EXAMPLE[wid]||null; }
-/* 英文语音朗读（浏览器 TTS，无能力时静默降级） */
+/* 单词朗读：本地浏览器语音优先，有道在线发音兜底 */
 const ttsOK = ('speechSynthesis' in window);
-function speakWord(text){
-  if(!ttsOK){ toast("当前浏览器不支持网页朗读；可开启系统朗读，或装一款 TTS 朗读插件"); return; }
+let ttsVoices = [];
+function refreshVoices(){ if(ttsOK){ ttsVoices = speechSynthesis.getVoices()||[]; } }
+if(ttsOK){ refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; }
+function ttsLocalOK(){ return ttsOK && ttsVoices.length>0; }
+let audioPlayer = null;
+function playOnlineTTS(text){
   try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang="en-US"; u.rate=0.9;
-    speechSynthesis.speak(u);
+    if(audioPlayer){ audioPlayer.pause(); }
+    const url="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(text)+"&type=2";
+    audioPlayer=new Audio(url);
+    audioPlayer.onerror=()=>toast("在线发音不可用：检查网络，或安装 TTS 朗读插件");
+    audioPlayer.play().catch(()=>toast("发音被浏览器拦截，点一下页面后再试"));
   }catch(e){ toast("语音朗读暂时不可用"); }
+}
+function speakWord(text){
+  if(!text) return;
+  if(ttsLocalOK()){
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang="en-US"; u.rate=0.9;
+      const v=ttsVoices.find(x=>/en[-_]US/i.test(x.lang))||ttsVoices.find(x=>/^en/i.test(x.lang))||ttsVoices[0];
+      if(v) u.voice=v;
+      let settled=false;
+      u.onend=()=>{ settled=true; };
+      u.onerror=()=>{ if(!settled) playOnlineTTS(text); };
+      speechSynthesis.speak(u);
+      return;
+    }catch(e){ /* 落到在线兜底 */ }
+  }
+  playOnlineTTS(text);
 }
 const QUESTIONS = [
 /* ==================== 12-07 d17 ==================== */
@@ -1842,8 +1865,8 @@ function wordTitle(w){
   const syl=sylOf(w);
   const safe=w.en.replace(/'/g,"\\'");
   const sylHtml=syl.length?`<div class="syl-row">${syl.map(s=>`<span class="syl"><b>${s}</b></span>`).join("")}</div>`:"";
-  const btnCls=ttsOK?"speak-btn":"speak-btn disabled";
-  const tip=ttsOK?"朗读单词":"当前浏览器不支持朗读";
+  const btnCls="speak-btn";
+  const tip="朗读单词（本地语音 / 在线发音）";
   return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="${btnCls}" title="${tip}" onclick="speakWord('${safe}')">🔊</button></span>${sylHtml}`;
 }
 function wordDetail(w){
