@@ -161,6 +161,8 @@ title: 鑫少刷题靶场
   .word-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
   .speak-btn{border:1px solid var(--line);background:var(--panel2);color:var(--accent);border-radius:10px;width:32px;height:32px;cursor:pointer;font-size:15px;flex:0 0 auto}
   .speak-btn:hover{background:var(--accent);color:#fff}
+  .speak-btn.disabled{opacity:.4;cursor:not-allowed}
+  .speak-btn.disabled:hover{background:var(--panel2);color:var(--accent)}
   .syl-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
   .syl{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;color:var(--sub)}
   .syl b{color:var(--word)}
@@ -202,12 +204,15 @@ title: 鑫少刷题靶场
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
+  .back-card{position:fixed;left:16px;bottom:26px;z-index:98;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 15px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,.28)}
+  .back-card:hover{filter:brightness(1.08)}
+  @media(max-width:640px){.back-card{left:14px;bottom:18px;padding:10px 13px;font-size:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>鑫少刷题靶场 <span class="badge">v6 · 刷题 + 背词 + 命令表</span></h1>
+    <h1>鑫少刷题靶场 <span class="badge">v7 · 刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
@@ -218,6 +223,7 @@ title: 鑫少刷题靶场
     <button type="button" class="tab" id="tabAll">📚 总词表</button>
     <button type="button" class="tab" id="tabCmd">⌨️ 命令速查</button>
     <button type="button" class="tab" id="tabTable">⚖️ 易混对比</button>
+    <button type="button" class="tab" id="tabNet">🌐 网络基础</button>
   </div>
 
   <section id="quizView">
@@ -314,10 +320,78 @@ title: 鑫少刷题靶场
     <div class="search-wrap"><input class="search-box" id="tableSearch" placeholder="搜索概念 / 中文要点，支持英文和汉语…"><button type="button" class="search-clear" id="tableSearchClear" aria-label="清空搜索">×</button></div>
     <div id="tableList"></div>
   </section>
+
+  <section id="netView" style="display:none">
+    <div class="cmd-group">
+      <h3>⑦ OSI 七层参考模型（从上到下，7 → 1）</h3>
+      <table>
+        <thead><tr><th style="width:16%">层</th><th style="width:20%">名称</th><th>作用</th><th>典型协议 / 设备</th></tr></thead>
+        <tbody>
+          <tr><td>7 应用层</td><td>Application</td><td>为应用程序提供网络接口，直接面向用户程序</td><td>HTTP、HTTPS、FTP、DNS、SSH、SMTP；浏览器 / 客户端</td></tr>
+          <tr><td>6 表示层</td><td>Presentation</td><td>数据格式转换、编码、加密解密、压缩</td><td>JPEG、ASCII、SSL/TLS、加密编码</td></tr>
+          <tr><td>5 会话层</td><td>Session</td><td>建立、维护、断开通信会话，管理对话同步</td><td>会话控制、RPC</td></tr>
+          <tr><td>4 传输层</td><td>Transport</td><td>端到端传输、可靠 / 不可靠、流量控制、分段重组，靠端口区分进程</td><td>TCP、UDP；端口号</td></tr>
+          <tr><td>3 网络层</td><td>Network</td><td>路由选择、IP 寻址、分组转发，决定走哪条路</td><td>IP、ICMP、OSPF；路由器、三层交换机</td></tr>
+          <tr><td>2 数据链路层</td><td>Data Link</td><td>帧封装、MAC 寻址、差错检测，相邻节点间传输</td><td>Ethernet、ARP、PPP；交换机、网桥、网卡 MAC</td></tr>
+          <tr><td>1 物理层</td><td>Physical</td><td>比特流传输，定义电气 / 光 / 机械介质标准</td><td>网线、光纤、集线器、中继器</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>④ TCP/IP 四层模型（从上到下）</h3>
+      <table>
+        <thead><tr><th style="width:22%">TCP/IP 层</th><th style="width:26%">对应 OSI</th><th>典型协议 / 设备</th></tr></thead>
+        <tbody>
+          <tr><td>应用层</td><td>应用层 + 表示层 + 会话层</td><td>HTTP、HTTPS、DNS、FTP、SSH、SMTP</td></tr>
+          <tr><td>传输层</td><td>传输层（一一对应）</td><td>TCP、UDP；端口</td></tr>
+          <tr><td>网际层（网络层）</td><td>网络层（一一对应）</td><td>IP、ICMP、路由协议；路由器</td></tr>
+          <tr><td>网络接口层（链路层）</td><td>数据链路层 + 物理层</td><td>Ethernet、MAC、网线 / 光纤、交换机、集线器</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🔁 两套模型怎么对应（速记）</h3>
+      <table>
+        <thead><tr><th>TCP/IP</th><th>OSI 七层</th></tr></thead>
+        <tbody>
+          <tr><td>应用层</td><td>应用层 ＋ 表示层 ＋ 会话层（三层合并成一层）</td></tr>
+          <tr><td>传输层</td><td>传输层（不变）</td></tr>
+          <tr><td>网际层</td><td>网络层（不变）</td></tr>
+          <tr><td>网络接口层</td><td>数据链路层 ＋ 物理层（两层合并成一层）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>⚖️ 核心区别</h3>
+      <table>
+        <tbody>
+          <tr><td>来源</td><td>OSI 是理论参考模型，先有模型后有协议，划分细致，主要用于教学与理解；TCP/IP 是互联网实际在用的协议栈，先有协议后归纳成模型，工程落地用它。</td></tr>
+          <tr><td>分层</td><td>OSI 把表示、会话独立成层，物理与链路分开；TCP/IP 把表示、会话并入应用层，物理与链路合并为网络接口层，层数更少、更贴近实际。</td></tr>
+          <tr><td>记忆口诀</td><td>OSI 自下而上：<code>物 · 数 · 网 · 传 · 会 · 表 · 应</code>；TCP/IP 自下而上：<code>网络接口 · 网际 · 传输 · 应用</code>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>📌 常考点</h3>
+      <table>
+        <tbody>
+          <tr><td>TCP</td><td>面向连接、可靠传输（三次握手建立、四次挥手断开），有确认重传、流量控制，用于网页 / 文件等对可靠性要求高的场景。</td></tr>
+          <tr><td>UDP</td><td>无连接、不保证可靠、开销小、延迟低，用于视频直播、DNS、语音等实时场景。</td></tr>
+          <tr><td>IP 层</td><td>负责逻辑寻址（IP 地址）与路由转发，不保证可靠送达。</td></tr>
+          <tr><td>端口</td><td>属于传输层，用来区分同一台主机上的不同应用进程（如 80 HTTP、22 SSH、3306 MySQL）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
 <button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
+<button type="button" class="back-card" id="backCardBtn" style="display:none">← 返回背词</button>
 
 <script>
 const NOTES = {
@@ -827,34 +901,49 @@ function sylOf(w){
 }
 function exampleOf(wid){ return EXAMPLE[wid]||null; }
 /* 英文语音朗读（浏览器 TTS，无能力时静默降级） */
+const ttsOK = ('speechSynthesis' in window);
 function speakWord(text){
-  if(!('speechSynthesis' in window)) return;
+  if(!ttsOK){ toast("当前浏览器不支持网页朗读；可开启系统朗读，或装一款 TTS 朗读插件"); return; }
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     u.lang="en-US"; u.rate=0.9;
     speechSynthesis.speak(u);
-  }catch(e){}
+  }catch(e){ toast("语音朗读暂时不可用"); }
 }
 /* 在命令大全中检索该词，并高亮匹配行 */
+function escReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
 function cmdCandidates(w){
   const en=w.en.toLowerCase().split(/[-/=]/)[0].trim();
   const zh=(w.zhMain||w.zh||"").split(/[,，/]/)[0].trim();
   return {en, zh};
 }
+function cmdRowScore(kw,r){
+  const c0=(r[0]||"").toLowerCase(), c1=(r[1]||"").toLowerCase(), c2=(r[2]||"").toLowerCase();
+  let score=0;
+  if(kw.en){
+    const exact=/\s/.test(kw.en);
+    const inCmd=exact?((c0+" "+c2).includes(kw.en)):new RegExp("\\b"+escReg(kw.en)+"\\b").test(c0+" "+c2);
+    if(inCmd) score+=2; else if(new RegExp("\\b"+escReg(kw.en)+"\\b").test(c1)) score+=1;
+  }
+  if(kw.zh && kw.zh.length>=2){
+    if(c0.includes(kw.zh)||c2.includes(kw.zh)) score+=2;
+    else if(c1.includes(kw.zh)) score+=1;
+  }
+  return score;
+}
 function cmdMatchKeyword(w){
-  const {en,zh}=cmdCandidates(w);
-  const hit=COMMAND.some(g=>g.rows.some(r=>r.some(c=>{
-    const t=(c||"").toLowerCase();
-    return (en&&t.includes(en))||(zh&&t.includes(zh));
-  })));
-  return hit?{en,zh}:null;
+  const kw=cmdCandidates(w);
+  let best=0;
+  COMMAND.forEach(g=>g.rows.forEach(r=>{ best=Math.max(best,cmdRowScore(kw,r)); }));
+  return best>0?kw:null;
 }
 let pendingHl="";
 function gotoCmdSearch(wid){
   const w=wordAll().find(x=>x.wid===wid); if(!w) return;
   const kw=cmdMatchKeyword(w); if(!kw) return;
   const box=$("cmdSearch"); if(box){ box.value=""; }
+  backToCard=true;
   pendingHl=kw;
   switchView("cmd");
   pendingHl="";
@@ -1519,6 +1608,7 @@ let examMode = false;
 let wSelected = new Set(WORDS.map(g=>g.gid));  // 背词范围：词单元，独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {};
 let wMode = "choiceZh";
+let backToCard = false;
 const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
@@ -1540,7 +1630,7 @@ const $ = id => document.getElementById(id);
 
 /* ===================== 视图切换 ===================== */
 function switchView(v){
-  ["quiz","card","all","cmd","table"].forEach(x=>{
+  ["quiz","card","all","cmd","table","net"].forEach(x=>{
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
@@ -1548,16 +1638,24 @@ function switchView(v){
   $("allView").style.display = v==="all"?"block":"none";
   $("cmdView").style.display = v==="cmd"?"block":"none";
   $("tableView").style.display = v==="table"?"block":"none";
+  $("netView").style.display = v==="net"?"block":"none";
   if(v==="cmd") renderCmd();
   if(v==="table") renderTable();
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
+  refreshBackBtn(v);
 }
 $("tabQuiz").onclick=()=>switchView("quiz");
 $("tabCard").onclick=()=>switchView("card");
 $("tabAll").onclick=()=>switchView("all");
 $("tabCmd").onclick=()=>switchView("cmd");
 $("tabTable").onclick=()=>switchView("table");
+$("tabNet").onclick=()=>switchView("net");
+function refreshBackBtn(v){
+  const btn=$("backCardBtn");
+  btn.style.display=(backToCard&&["cmd","net","table"].includes(v))?"block":"none";
+}
+$("backCardBtn").onclick=()=>{ backToCard=false; switchView("card"); };
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); }
 
@@ -1796,7 +1894,9 @@ function wordTitle(w){
   const syl=sylOf(w);
   const safe=w.en.replace(/'/g,"\\'");
   const sylHtml=syl.length?`<div class="syl-row">${syl.map(s=>`<span class="syl"><b>${s}</b></span>`).join("")}</div>`:"";
-  return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="speak-btn" title="朗读单词" onclick="speakWord('${safe}')">🔊</button></span>${sylHtml}`;
+  const btnCls=ttsOK?"speak-btn":"speak-btn disabled";
+  const tip=ttsOK?"朗读单词":"当前浏览器不支持朗读";
+  return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="${btnCls}" title="${tip}" onclick="speakWord('${safe}')">🔊</button></span>${sylHtml}`;
 }
 function wordDetail(w){
   const parts=splitZh(w.zh);
@@ -1879,23 +1979,29 @@ function renderWordCard(){
     const sub = dir==="zh" ? "这个单词的中文意思是？" : "对应的英文是？";
     let optsHtml=opts.map((op,k)=>{
       let mark="";
-      if(answered){ if(k===ans) mark="correct"; else if(k===wAnswered[w.wid]) mark="wrong"; }
+      if(answered){
+        const rec=wAnswered[w.wid];
+        const pick=(rec&&typeof rec==="object")?rec.pick:null;
+        if(op===opts[ans]) mark="correct";
+        else if(pick&&op===pick) mark="wrong";
+      }
       return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
     }).join("");
     stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
     stage.querySelectorAll(".opt").forEach(el=>{
       el.onclick=()=>{
         if(answered) return;
-        const k=parseInt(el.dataset.k); wAnswered[w.wid]=k;
-        const ok=k===ans; recordAnswer(wRecordKey(w),ok,"word-"+dir);
+        const k=parseInt(el.dataset.k); const ok=k===ans;
+        wAnswered[w.wid]={pick:opts[k], ok};
+        recordAnswer(wRecordKey(w),ok,"word-"+dir);
         saveWordProgress();
         const fb=$("wFb"); fb.className="word-feedback "+(ok?"ok":"bad");
         fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+opts[ans];
         $("wDetail").innerHTML=wordDetail(w);
         stage.querySelectorAll(".opt").forEach(x=>{
-          const xk=parseInt(x.dataset.k);
-          if(xk===ans) x.classList.add("correct");
-          else if(xk===k) x.classList.add("wrong");
+          const xt=x.querySelector("span:last-child").textContent;
+          if(xt===opts[ans]) x.classList.add("correct");
+          else if(xt===opts[k]) x.classList.add("wrong");
           x.classList.add("disabled");
         });
         nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
@@ -2012,13 +2118,14 @@ function renderCmd(){
     <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code class="ex">${r[2]||"—"}</code></td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
   if(pendingHl){
-    let first=null;
+    let first=null, marked=0;
     box.querySelectorAll("tbody tr").forEach(tr=>{
-      const t=tr.innerText.toLowerCase();
-      const hit=(pendingHl.en&&t.includes(pendingHl.en))||(pendingHl.zh&&t.includes(pendingHl.zh));
-      if(hit){
+      if(marked>=2) return;
+      const cells=[...tr.querySelectorAll("td")].map(td=>td.textContent);
+      if(cmdRowScore(pendingHl,cells)>0){
         tr.classList.add("hl");
         if(!first) first=tr;
+        marked++;
         setTimeout(()=>tr.classList.remove("hl"),2600);
       }
     });
