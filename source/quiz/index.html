@@ -157,6 +157,18 @@ title: 鑫少刷题靶场
   .word-detail .lab{font-weight:700;margin-bottom:4px}
   .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
   .word-detail .note{margin-top:6px;color:#1d4ed8;font-size:13px;line-height:1.6;padding-left:8px;border-left:3px solid #bfdbfe}
+  /* 单词分段 / 朗读 / 例句 / 命令跳转 */
+  .word-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .speak-btn{border:1px solid var(--line);background:var(--panel2);color:var(--accent);border-radius:10px;width:32px;height:32px;cursor:pointer;font-size:15px;flex:0 0 auto}
+  .speak-btn:hover{background:var(--accent);color:#fff}
+  .syl-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .syl{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;color:var(--sub)}
+  .syl b{color:var(--word)}
+  .word-example{margin-top:8px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto}
+  .word-example .ex-desc{color:#94a3b8;font-family:inherit;font-size:12px;margin-top:4px}
+  .goto-cmd{display:inline-flex;align-items:center;gap:4px;margin-top:8px;color:var(--accent);font-size:13px;cursor:pointer;background:none;border:none;padding:0;text-decoration:underline}
+  tr.hl td{background:rgba(59,130,246,.16)!important}
+  @keyframes hlFade{0%{background:rgba(59,130,246,.32)}100%{background:transparent}}
   .all-row .mem,.wrow .mem{flex-basis:100%;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
 
   .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
@@ -755,6 +767,98 @@ const NOTE = {
 };
 function memOf(wid){ return MEM[wid]||""; }
 function noteOf(wid){ return NOTE[wid]||""; }
+
+/* 🔤 长单词词根 / 音节分段（· 分隔；未配的纯字母词由算法兜底） */
+const SYL = {
+  2:"data·base", 4:"Ad·min·is·tra·tor", 7:"Rela·tion·ship", 8:"tem·po·rary",
+  9:"pass·word", 11:"gen·er·ate", 16:"inter·face", 18:"in·se·cure", 22:"af·fect·ed",
+  24:"se·lect·ed", 35:"local·host", 46:"ma·nip·u·la·tion", 47:"op·er·a·tion",
+  51:"char·ac·ter", 53:"in·for·ma·tion", 56:"vari·able", 62:"in·cre·ment",
+  63:"in·cor·rect", 67:"du·pli·cate", 74:"con·straint", 77:"vi·o·lat·ed",
+  80:"ref·er·ence", 83:"re·strict", 85:"dis·tinct", 88:"in·ter·val",
+  91:"ag·gre·gat·ed", 94:"con·tains", 97:"am·big·u·ous", 101:"state·ment",
+  103:"sub·query", 107:"di·rec·to·ry", 110:"at·tri·bute", 116:"des·ti·na·tion",
+  139:"au·then·ti·cat·ed", 142:"se·cu·ri·ty", 144:"vul·ner·a·ble", 146:"en·crypt·ed",
+  156:"Eth·er·net", 158:"Res·o·lu·tion", 159:"pro·to·col", 160:"broad·cast",
+  168:"neigh·bors", 169:"frag·ment", 171:"un·reach·able", 172:"re·di·rect",
+  176:"sim·u·la·tion", 177:"trans·mis·sion", 178:"ac·knowl·edge·ment",
+  179:"syn·chro·nized", 184:"da·ta·gram", 186:"re·sponse", 192:"User·Agent",
+  194:"un·au·thor·ized", 195:"For·bid·den", 196:"In·ter·nal",
+  203:"cer·tif·i·cate", 204:"hand·shake", 205:"Au·thor·i·ty", 222:"an·ces·tors",
+  223:"re·cur·sive", 226:"over·ride"
+};
+/* 💻 命令 / SQL 语境例句：code 为语句，desc 为说明 */
+const EXAMPLE = {
+  29:{code:"CREATE TABLE student(id INT, name VARCHAR(20));",desc:"建表（DDL）"},
+  30:{code:"INSERT INTO student(name,age) VALUES('Tom',20);",desc:"插入一行数据"},
+  44:{code:"DROP TABLE student;",desc:"删除表，不可回滚，慎用"},
+  45:{code:"ALTER TABLE student ADD COLUMN email VARCHAR(50);",desc:"给表加列"},
+  85:{code:"SELECT DISTINCT dept FROM emp;",desc:"去重，只返回不同值"},
+  86:{code:"SELECT TRIM('  hello  ');",desc:"去掉字符串首尾空格"},
+  87:{code:"SELECT REPLACE(name,'a','o');",desc:"把字符 a 替换成 o"},
+  96:{code:"SELECT * FROM emp LIMIT 10;",desc:"只取前 10 行"},
+  98:{code:"SELECT * FROM a INNER JOIN b ON a.id=b.aid;",desc:"内连接两表"},
+  100:{code:"SELECT dept FROM a UNION SELECT dept FROM b;",desc:"合并结果集并去重"},
+  103:{code:"SELECT * FROM emp WHERE dept IN (SELECT did FROM dept);",desc:"嵌套子查询"},
+  107:{code:"ls /home/user/docs",desc:"查看目录下内容"},
+  113:{code:"rm -f old.log",desc:"删除文件，不弹提示"},
+  115:{code:"source ./env.sh",desc:"在当前进程加载脚本变量"},
+  118:{code:"echo \"hello\" > note.txt",desc:"回显，也可重定向写文件"},
+  134:{code:"ip addr add 192.168.1.10/24 dev eth0",desc:"手动配置静态 IP"},
+  135:{code:"ip route add default via 192.168.1.1",desc:"设置默认网关"},
+  145:{code:"ps -ef | grep nginx",desc:"按名称查看进程"},
+  150:{code:"tcpdump -i eth0 port 80",desc:"抓包过滤条件"},
+  166:{code:"iptables -A FORWARD -j ACCEPT",desc:"报文转发规则"},
+  172:{code:"iptables -t nat -A PREROUTING -j DNAT --to-destination 192.168.1.20:80",desc:"目的地址重定向"},
+  207:{code:"uname -r",desc:"查看 Linux 内核版本"},
+  216:{code:"ln -s /opt/app app",desc:"创建软链接"},
+  223:{code:"ls -R /home/user",desc:"递归列出所有子目录"},
+  224:{code:"rm -rf /tmp/cache",desc:"强制递归删除，务必慎用"},
+  227:{code:"head -n 20 access.log",desc:"看文件前 20 行"},
+  228:{code:"tail -f access.log",desc:"实时追踪日志末尾"}
+};
+function sylOf(w){
+  if(SYL[w.wid]) return SYL[w.wid].split("·").map(s=>s.trim());
+  const plain=w.en.replace(/[^a-zA-Z]/g,"");
+  if(plain.length<8) return [];
+  // 算法兜底：按元音集群粗分
+  const groups=plain.match(/[^aeiou]*[aeiou]+[^aeiou]*/gi)||[plain];
+  return groups.length>1?groups:[];
+}
+function exampleOf(wid){ return EXAMPLE[wid]||null; }
+/* 英文语音朗读（浏览器 TTS，无能力时静默降级） */
+function speakWord(text){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=0.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* 在命令大全中检索该词，并高亮匹配行 */
+function cmdCandidates(w){
+  const en=w.en.toLowerCase().split(/[-/=]/)[0].trim();
+  const zh=(w.zhMain||w.zh||"").split(/[,，/]/)[0].trim();
+  return {en, zh};
+}
+function cmdMatchKeyword(w){
+  const {en,zh}=cmdCandidates(w);
+  const hit=COMMAND.some(g=>g.rows.some(r=>r.some(c=>{
+    const t=(c||"").toLowerCase();
+    return (en&&t.includes(en))||(zh&&t.includes(zh));
+  })));
+  return hit?{en,zh}:null;
+}
+let pendingHl="";
+function gotoCmdSearch(wid){
+  const w=wordAll().find(x=>x.wid===wid); if(!w) return;
+  const kw=cmdMatchKeyword(w); if(!kw) return;
+  const box=$("cmdSearch"); if(box){ box.value=""; }
+  pendingHl=kw;
+  switchView("cmd");
+  pendingHl="";
+}
 
 const QUESTIONS = [
 /* ==================== 12-07 d17 ==================== */
@@ -1688,17 +1792,27 @@ function buildOptions(word, dir){
   return {opts, ans:opts.indexOf(correct)};
 }
 function splitZh(zh){ return String(zh).split('/').map(s=>s.trim()).filter(Boolean); }
+function wordTitle(w){
+  const syl=sylOf(w);
+  const safe=w.en.replace(/'/g,"\\'");
+  const sylHtml=syl.length?`<div class="syl-row">${syl.map(s=>`<span class="syl"><b>${s}</b></span>`).join("")}</div>`:"";
+  return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="speak-btn" title="朗读单词" onclick="speakWord('${safe}')">🔊</button></span>${sylHtml}`;
+}
 function wordDetail(w){
   const parts=splitZh(w.zh);
   const main=parts[0]||w.zh;
   const extra=parts.slice(1).join('、');
   const mem=memOf(w.wid);
   const note=noteOf(w.wid);
+  const ex=exampleOf(w.wid);
+  const kw=cmdMatchKeyword(w);
   return `<div class="box why word-detail">
     <span class="lab">${w.en} · ${w.gtitle}</span>
     <div>释义：${main}${extra?`　｜　近义 / 对照：${extra}`:''}</div>
     ${mem?`<div class="mem">💡 助记：${mem}</div>`:''}
     ${note?`<div class="note">📌 用法：${note}</div>`:''}
+    ${ex?`<div class="word-example">${ex.code}<div class="ex-desc">▸ ${ex.desc}</div></div>`:''}
+    ${kw?`<button type="button" class="goto-cmd" onclick="gotoCmdSearch(${w.wid})">🔍 在命令大全中查看「${kw.en||kw.zh}」</button>`:''}
   </div>`;
 }
 function wGids(){ return [...wSelected].sort().join(","); }
@@ -1761,7 +1875,7 @@ function renderWordCard(){
   if(wMode==="choiceZh" || wMode==="choiceEn"){
     const dir = wMode==="choiceZh" ? "zh" : "en";
     const {opts,ans}=buildOptions(w,dir);
-    const qText = dir==="zh" ? `<span class="en">${w.en}</span>` : w.zh;
+    const qText = dir==="zh" ? wordTitle(w) : w.zh;
     const sub = dir==="zh" ? "这个单词的中文意思是？" : "对应的英文是？";
     let optsHtml=opts.map((op,k)=>{
       let mark="";
@@ -1794,7 +1908,7 @@ function renderWordCard(){
     }
   } else if(wMode==="dict"){
     stage.innerHTML=`
-      <div class="word-question"><span class="en">${w.en}</span></div>
+      <div class="word-question">${wordTitle(w)}</div>
       <div class="word-sub">默写中文意思，写完再对照自评</div>
       <input class="word-input" id="wInput" placeholder="输入中文释义…">
       <div class="word-feedback" id="wFb"></div>
@@ -1818,7 +1932,7 @@ function renderWordCard(){
     }
   } else {
     if(!wFlipped){
-      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="front"><span class="en">${w.en}</span></div><div class="hint">点卡片翻面看答案</div></div>`;
+      stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="front">${wordTitle(w)}</div><div class="hint">点卡片翻面看答案</div></div>`;
     } else {
       const mem=memOf(w.wid);
       stage.innerHTML=`<div class="flash-card" id="wFlashCard"><div class="back"><b>${w.zh}</b>${mem?`<div style="margin-top:8px;font-size:13px;line-height:1.6;opacity:.9">💡 ${mem}</div>`:''}</div><div class="hint">${w.en}</div></div>`;
@@ -1897,6 +2011,19 @@ function renderCmd(){
     <table><thead><tr><th style="width:28%">命令</th><th style="width:34%">作用 / 要点</th><th>使用示例</th></tr></thead>
     <tbody>${g.rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td><code class="ex">${r[2]||"—"}</code></td></tr>`).join("")}</tbody></table></div>`).join("");
   bindTagCloud(box,"cmd",renderCmd);
+  if(pendingHl){
+    let first=null;
+    box.querySelectorAll("tbody tr").forEach(tr=>{
+      const t=tr.innerText.toLowerCase();
+      const hit=(pendingHl.en&&t.includes(pendingHl.en))||(pendingHl.zh&&t.includes(pendingHl.zh));
+      if(hit){
+        tr.classList.add("hl");
+        if(!first) first=tr;
+        setTimeout(()=>tr.classList.remove("hl"),2600);
+      }
+    });
+    if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+  }
   if(!$("cmdSearch").dataset.bound){ $("cmdSearch").dataset.bound="1"; bindSearchClear("cmdSearch","cmdSearchClear",renderCmd); }
 }
 function renderTable(){
