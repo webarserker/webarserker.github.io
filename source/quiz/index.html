@@ -10,42 +10,42 @@ title: 尖峰刷题系统
 <title>尖峰刷题系统 · 背词 / 命令 / 易混</title>
 <style>
   :root{
-    --bg:#eef3ff; --panel:rgba(255,255,255,.74); --panel2:rgba(255,255,255,.5); --line:rgba(186,204,238,.6);
-    --txt:#1e2a44; --sub:#5d6d8c; --accent:#3b82f6; --accent2:#8b5cf6;
-    --ok:#10b981; --bad:#ef4444; --warn:#f59e0b; --word:#8b5cf6; --radius:18px;
-    --shadow:0 10px 30px rgba(80,110,200,.14);
-    --shadow-soft:0 3px 12px rgba(80,110,200,.10);
-    --glow:0 8px 24px rgba(99,102,241,.28);
+    --bg:#fff5fa; --panel:rgba(255,255,255,.82); --panel2:rgba(255,255,255,.55); --line:#f1d9ec;
+    --txt:#3a2b4a; --sub:#8a7699; --accent:#7c9cff; --accent2:#c084fc;
+    --ok:#34d399; --bad:#fb7185; --warn:#fbbf24; --word:#f472b6; --radius:22px;
+    --shadow:0 12px 32px rgba(196,132,247,.16);
+    --shadow-soft:0 4px 14px rgba(196,132,247,.12);
+    --glow:0 8px 24px rgba(192,132,252,.3);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{position:relative;background:linear-gradient(160deg,#e6f0ff 0%,#f2ecff 46%,#e8fbf4 100%);background-attachment:fixed;color:var(--txt);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:100vh}
+  body{position:relative;background:linear-gradient(160deg,#fdeef7 0%,#eaf3ff 48%,#ecfbf3 100%);background-attachment:fixed;color:var(--txt);font-family:"Baloo 2","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:100vh}
   #bgCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
   header{padding:32px 0 18px;border-bottom:1px solid var(--line)}
-  header h1{font-size:26px;font-weight:800;letter-spacing:.5px;background:linear-gradient(120deg,#2563eb,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header h1{font-size:27px;font-weight:800;letter-spacing:.5px;background:linear-gradient(120deg,#f472b6,#8b5cf6 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--sub);margin-top:6px;font-size:14px}
-  .badge{display:inline-block;background:linear-gradient(120deg,rgba(59,130,246,.12),rgba(139,92,246,.12));color:var(--accent);border:1px solid rgba(59,130,246,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px;font-weight:600}
+  .badge{display:inline-block;background:linear-gradient(120deg,rgba(244,114,182,.12),rgba(192,132,252,.12));color:#a855f7;border:1px solid rgba(244,114,182,.3);border-radius:999px;padding:3px 12px;font-size:12px;margin-left:6px;font-weight:700}
 
   .tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);color:var(--sub);border-radius:12px;padding:9px 16px;cursor:pointer;font-size:14px;box-shadow:var(--shadow-soft);transition:.18s}
-  .tab:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--txt)}
-  .tab.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 6px 16px rgba(99,102,241,.3)}
+  .tab{border:1.5px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);color:var(--sub);border-radius:15px;padding:10px 17px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-soft);transition:.18s}
+  .tab:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--txt)}
+  .tab.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(192,132,252,.32)}
 
   .controls{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;box-shadow:var(--shadow)}
   .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-  .chip{border:1px solid var(--line);background:var(--panel2);backdrop-filter:blur(8px);border-radius:12px;padding:10px 12px;cursor:pointer;user-select:none;font-size:13px;transition:.16s}
+  .chip{border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(8px);border-radius:15px;padding:10px 13px;cursor:pointer;user-select:none;font-size:13px;transition:.16s}
   .chip:hover{transform:translateY(-1px);border-color:var(--accent)}
   .chip b{display:block;font-size:13px}
   .chip span{color:var(--sub);font-size:12px}
-  .chip.on{border-color:var(--accent);background:linear-gradient(120deg,rgba(59,130,246,.12),rgba(139,92,246,.12));color:var(--txt);box-shadow:0 3px 10px rgba(59,130,246,.18)}
+  .chip.on{border-color:var(--accent2);background:linear-gradient(120deg,rgba(244,114,182,.12),rgba(192,132,252,.12));color:var(--txt);box-shadow:0 3px 10px rgba(192,132,252,.2)}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   select,button{font-family:inherit;font-size:14px}
   select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:var(--shadow-soft)}
   select option{background:#ffffff;color:var(--txt)}
-  .btn{border:none;border-radius:12px;padding:10px 18px;cursor:pointer;font-weight:600;transition:.16s}
-  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 16px rgba(99,102,241,.3)}
-  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 22px rgba(99,102,241,.4)}
+  .btn{border:none;border-radius:15px;padding:11px 20px;cursor:pointer;font-weight:700;transition:.16s}
+  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 16px rgba(192,132,252,.32)}
+  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 8px 22px rgba(192,132,252,.42)}
   .btn-ghost{background:var(--panel2);backdrop-filter:blur(8px);color:var(--txt);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
   .btn-ghost:hover{border-color:var(--accent);transform:translateY(-1px)}
   .btn-warn{background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.4)}
@@ -64,9 +64,9 @@ title: 尖峰刷题系统
   .type-word{color:var(--word);border-color:rgba(192,132,252,.4)}
   .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
   .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel2);backdrop-filter:blur(6px);border-radius:12px;padding:11px 13px;cursor:pointer;transition:.14s}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.14s}
   .opt:hover{border-color:var(--accent);background:var(--panel);transform:translateY(-1px);box-shadow:var(--shadow-soft)}
-  .opt .k{font-weight:700;color:var(--sub);width:20px;flex:none}
+  .opt .k{font-weight:800;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
   .opt.correct{border-color:var(--ok);background:rgba(16,185,129,.1)}
   .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.08)}
   .opt.disabled{cursor:default}
@@ -115,7 +115,7 @@ title: 尖峰刷题系统
   .err-code .speak-btn{margin-left:6px}
   .scene{margin-top:12px;font-size:14px;line-height:1.7;color:var(--sub);text-align:left;background:var(--panel2);border-radius:10px;padding:10px 12px}
   .flash-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
-  .flash-mode.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.12)}
+  .flash-mode.on{border-color:var(--accent2);color:var(--accent2);background:rgba(192,132,252,.12)}
   .btn,.chip,.opt,.linkbtn,.flash-mode{cursor:pointer}
   .flash-progress{color:var(--sub);font-size:13px;text-align:center;margin-bottom:12px}
 
@@ -165,7 +165,7 @@ title: 尖峰刷题系统
   .cloud-tag:hover{opacity:1;transform:translateY(-1px)}
   .cloud-tag.on{outline:2px solid var(--txt);opacity:1}
   .cloud-tag.all{background:var(--panel2);color:var(--txt);border:1px solid var(--line);opacity:1}
-  .cloud-tag.all.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.1)}
+  .cloud-tag.all.on{border-color:var(--accent2);color:var(--accent2);background:rgba(192,132,252,.1)}
   .word-detail{margin-top:12px;text-align:left}
   .word-detail .lab{font-weight:700;margin-bottom:4px}
   .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
@@ -210,7 +210,7 @@ title: 尖峰刷题系统
     .flash-card .front{font-size:19px}
     .opt{padding:10px 11px}
   }
-  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,.18);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
+  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(192,132,252,.22);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
@@ -220,9 +220,9 @@ title: 尖峰刷题系统
 <canvas id="bgCanvas"></canvas>
 <div class="wrap">
   <header>
-    <h1>尖峰刷题系统 <span class="badge">v0.8.0</span> <span class="badge" style="color:#7c3aed;border-color:rgba(139,92,246,.3);background:linear-gradient(120deg,rgba(139,92,246,.12),rgba(59,130,246,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1>尖峰刷题系统 <span class="badge">v0.9.0</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
-    <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#2563eb;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
+    <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
   </header>
 
   <div class="tabs">
@@ -534,51 +534,82 @@ title: 尖峰刷题系统
   const cv=document.getElementById('bgCanvas'); if(!cv) return;
   const ctx=cv.getContext('2d');
   let W=0,H=0,DPR=1,pts=[];
-  const mouse={x:null,y:null,r:130};
-  const COLORS=['#3b82f6','#8b5cf6','#6366f1','#0ea5e9'];
+  const mouse={x:null,y:null,r:150};
+  const COLORS=['#f9a8d4','#7cc7ff','#c4a7f7','#ffd66b','#86e8c9'];
   function resize(){
     DPR=Math.min(window.devicePixelRatio||1,2);
     W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR;
     cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px';
-    const n=Math.max(24,Math.min(70,Math.floor(innerWidth*innerHeight/18000)));
+    const n=Math.max(26,Math.min(72,Math.floor(innerWidth*innerHeight/17000)));
     pts=Array.from({length:n},()=>({
       x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-.5)*.35*DPR,vy:(Math.random()-.5)*.35*DPR,
-      r:(Math.random()*2+1.4)*DPR,
-      c:COLORS[Math.floor(Math.random()*COLORS.length)]
+      vx:(Math.random()-.5)*.3*DPR,vy:(Math.random()-.5)*.3*DPR,
+      r:(Math.random()*2.2+1.6)*DPR,
+      c:COLORS[Math.floor(Math.random()*COLORS.length)],
+      orbit:Math.random()*Math.PI*2
     }));
   }
   function step(){
     ctx.clearRect(0,0,W,H);
     const link=120*DPR;
+    const R=mouse.r*DPR;
     for(const p of pts){
-      p.x+=p.vx; p.y+=p.vy;
+      if(mouse.x!=null){
+        const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy)||1;
+        if(d<R){
+          const t=1-d/R;                       // 越靠近跟随越强
+          const ease=.16+t*.20;                // 实时插值跟随光标
+          p.x+=dx*ease; p.y+=dy*ease;
+          p.orbit+=.05;
+          p.x+=(-dy/d)*Math.cos(p.orbit)*t*.35*DPR;  // 轻环绕避免叠成一点
+          p.y+=(dx/d)*Math.cos(p.orbit)*t*.35*DPR;
+        }else{
+          p.x+=p.vx; p.y+=p.vy;
+        }
+      }else{
+        p.x+=p.vx; p.y+=p.vy;
+      }
       if(p.x<0||p.x>W) p.vx*=-1;
       if(p.y<0||p.y>H) p.vy*=-1;
-      if(mouse.x!=null){
-        const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
-        const R=mouse.r*DPR;
-        if(d<R && d>1){ const f=(1-d/R)*.015*DPR; p.x+=dx/d*f*8; p.y+=dy/d*f*8; }
-      }
     }
+    // 粒子间连线
     for(let i=0;i<pts.length;i++){
       for(let j=i+1;j<pts.length;j++){
         const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
         if(d<link){
-          ctx.strokeStyle=`rgba(99,102,241,${.12*(1-d/link)})`;
+          ctx.strokeStyle=`rgba(192,132,252,${.13*(1-d/link)})`;
           ctx.lineWidth=DPR; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         }
       }
     }
+    // 光标与附近粒子连线
+    if(mouse.x!=null){
+      for(const p of pts){
+        const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);
+        if(d<R){
+          ctx.strokeStyle=`rgba(244,114,182,${.25*(1-d/R)})`;
+          ctx.lineWidth=DPR; ctx.beginPath(); ctx.moveTo(mouse.x,mouse.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+        }
+      }
+      // 光标柔光斑
+      const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,R*.7);
+      g.addColorStop(0,'rgba(244,114,182,.16)');
+      g.addColorStop(1,'rgba(244,114,182,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(mouse.x,mouse.y,R*.7,0,Math.PI*2); ctx.fill();
+    }
     for(const p of pts){
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=p.c+'55'; ctx.fill();
+      ctx.fillStyle=p.c+'b3'; ctx.fill();
     }
     requestAnimationFrame(step);
   }
+  function setPos(x,y){ mouse.x=x*DPR; mouse.y=y*DPR; }
   addEventListener('resize',resize);
-  addEventListener('mousemove',e=>{mouse.x=e.clientX*DPR;mouse.y=e.clientY*DPR;});
+  addEventListener('mousemove',e=>setPos(e.clientX,e.clientY));
   addEventListener('mouseleave',()=>{mouse.x=null;mouse.y=null;});
+  addEventListener('touchmove',e=>{ if(e.touches[0]) setPos(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  addEventListener('touchstart',e=>{ if(e.touches[0]) setPos(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  addEventListener('touchend',()=>{mouse.x=null;mouse.y=null;});
   resize(); step();
 })();
 
@@ -1893,7 +1924,7 @@ const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
 const navSel = {all:"all", cmd:"all", table:"all"};
-const TAG_COLORS=["#8b7ec8","#7a6f63","#6aa884","#c084fc","#5ec8a9","#6379c9","#7fb3d9","#e0a96d","#5f9ea0","#94a3b8","#d98c8c","#6aa5c8"];
+const TAG_COLORS=["#a78bfa","#f472b6","#60a5fa","#34d399","#8b5cf6","#38bdf8","#f59e0b","#fb923c","#10b981","#ec4899","#7dd3fc","#fb7185"];
 function tagColor(i){ return TAG_COLORS[i%TAG_COLORS.length]; }
 function tagCloudHtml(groups, activeKey, keyOf){
   let h=`<div class="tag-cloud"><button class="cloud-tag all ${activeKey==="all"?"on":""}" data-key="all">📚 全部（${groups.length}）</button>`;
