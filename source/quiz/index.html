@@ -898,7 +898,6 @@ const ttsOK = ('speechSynthesis' in window);
 let ttsVoices = [];
 function refreshVoices(){ if(ttsOK){ ttsVoices = speechSynthesis.getVoices()||[]; } }
 if(ttsOK){ refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; }
-function ttsLocalOK(){ return ttsOK && ttsVoices.length>0; }
 let audioPlayer = null;
 function stopSpeaking(){
   if(ttsOK){ try{ speechSynthesis.cancel(); }catch(e){} }
@@ -918,16 +917,19 @@ function playOnlineTTS(text){
 }
 function speakWord(text){
   if(!text) return;
-  if(ttsLocalOK()){
+  const hasEn = ttsVoices.some(x=>/^en/i.test(x.lang));
+  const useLocal = ttsOK && ttsVoices.length>0 && hasEn;
+  if(useLocal){
     try{
       speechSynthesis.cancel();
       const u=new SpeechSynthesisUtterance(text);
       u.lang="en-US"; u.rate=0.9;
-      const v=ttsVoices.find(x=>/en[-_]US/i.test(x.lang))||ttsVoices.find(x=>/^en/i.test(x.lang))||ttsVoices[0];
+      const v=ttsVoices.find(x=>/en[-_]US/i.test(x.lang))||ttsVoices.find(x=>/^en/i.test(x.lang));
       if(v) u.voice=v;
       let settled=false;
-      u.onend=()=>{ settled=true; };
-      u.onerror=()=>{ if(!settled) playOnlineTTS(text); };
+      const timer=setTimeout(()=>{ if(!settled) playOnlineTTS(text); },1500);
+      u.onend=()=>{ settled=true; clearTimeout(timer); };
+      u.onerror=()=>{ clearTimeout(timer); if(!settled) playOnlineTTS(text); };
       speechSynthesis.speak(u);
       return;
     }catch(e){ /* 落到在线兜底 */ }
@@ -2035,7 +2037,7 @@ function renderWordCard(){
   if(wAutoSpeak){
     wAutoSpeak=false;
     const speakW=w;
-    setTimeout(()=>speakWord(speakW.en),120);
+    setTimeout(()=>speakWord(speakW.en),60);
   }
 }
 function prevWord(){ if(wIdx>0){ stopSpeaking(); wAutoSpeak=true; wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
