@@ -333,6 +333,17 @@ title: 尖峰刷题系统
   </section>
 
   <section id="netView" style="display:none">
+    <div class="word-modes">
+      <button type="button" class="word-mode on" id="nBrowseBtn">📚 知识浏览</button>
+      <button type="button" class="word-mode" id="nQuizBtn">🎯 刷网络题</button>
+      <button type="button" class="word-mode" id="nWrongBtn" style="margin-left:auto">❌ 只刷错题（0）</button>
+    </div>
+    <div id="nQuizStage" style="display:none">
+      <div class="flash-progress" id="nProgress"></div>
+      <div id="nStage"></div>
+      <div class="word-nav" id="nNav"></div>
+    </div>
+    <div id="nBrowse">
     <div class="cmd-group">
       <h3>⑦ OSI 七层参考模型（从上到下，7 → 1）</h3>
       <table>
@@ -396,6 +407,88 @@ title: 尖峰刷题系统
           <tr><td>端口</td><td>属于传输层，用来区分同一台主机上的不同应用进程（如 80 HTTP、22 SSH、3306 MySQL）。</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🔌 常见协议与默认端口</h3>
+      <table>
+        <thead><tr><th style="width:18%">端口</th><th style="width:22%">协议</th><th>作用 / 说明</th></tr></thead>
+        <tbody>
+          <tr><td>80</td><td>HTTP</td><td>超文本传输，明文访问网页</td></tr>
+          <tr><td>443</td><td>HTTPS</td><td>加密的 HTTP，TLS/SSL 加密传输</td></tr>
+          <tr><td>22</td><td>SSH</td><td>远程登录与加密命令通道，也用于 scp 传文件</td></tr>
+          <tr><td>21 / 20</td><td>FTP</td><td>文件传输，21 控制连接、20 数据连接</td></tr>
+          <tr><td>53</td><td>DNS</td><td>域名解析：域名 ↔ IP 地址互相转换</td></tr>
+          <tr><td>25 / 110</td><td>SMTP / POP3</td><td>25 发邮件，110 收邮件；143/993 为 IMAP</td></tr>
+          <tr><td>3306</td><td>MySQL</td><td>数据库服务默认端口</td></tr>
+          <tr><td>8080</td><td>HTTP 备用</td><td>常用作 Web 代理 / 后端服务端口</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🧩 常见网络设备工作层次</h3>
+      <table>
+        <thead><tr><th style="width:22%">设备</th><th style="width:20%">工作层次</th><th>依据地址 / 作用</th></tr></thead>
+        <tbody>
+          <tr><td>集线器 Hub</td><td>物理层</td><td>比特信号广播转发，不分 collision domain</td></tr>
+          <tr><td>交换机 Switch</td><td>数据链路层</td><td>依据 MAC 地址转发帧，隔离冲突域</td></tr>
+          <tr><td>路由器 Router</td><td>网络层</td><td>依据 IP 地址路由选路，隔离广播域，连接不同网络</td></tr>
+          <tr><td>网桥 Bridge</td><td>数据链路层</td><td>连接两个局域网段，按 MAC 转发</td></tr>
+          <tr><td>网关 Gateway</td><td>网络层为主</td><td>跨网络出口，本机离开当前网段的下一跳地址</td></tr>
+          <tr><td>防火墙 Firewall</td><td>多层</td><td>按规则过滤进出数据包（filter / nat 表）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>⚖️ TCP 与 UDP 对比</h3>
+      <table>
+        <thead><tr><th style="width:18%">对比项</th><th>TCP</th><th>UDP</th></tr></thead>
+        <tbody>
+          <tr><td>连接</td><td>面向连接（三次握手建立）</td><td>无连接，直接发数据包</td></tr>
+          <tr><td>可靠性</td><td>可靠：确认、重传、排序、流量 / 拥塞控制</td><td>不保证可靠，不重传、不排序</td></tr>
+          <tr><td>开销 / 速度</td><td>首部较大，开销高，速度相对慢</td><td>首部小，开销低，延迟低、速度快</td></tr>
+          <tr><td>通信方式</td><td>点对点，一对一</td><td>支持一对一、一对多、多播广播</td></tr>
+          <tr><td>典型场景</td><td>网页、文件传输、邮件、远程登录等要求准确的场景</td><td>视频直播、语音通话、DNS、游戏实时帧等容忍少量丢包的场景</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🤝 TCP 三次握手与四次挥手</h3>
+      <table>
+        <tbody>
+          <tr><td>三次握手（建立连接）</td><td>① 客户端发 SYN；② 服务端回 SYN+ACK；③ 客户端回 ACK。双方确认收发能力正常，连接建立。</td></tr>
+          <tr><td>四次挥手（断开连接）</td><td>① 主动方发 FIN；② 被动方回 ACK；③ 被动方处理完后发 FIN；④ 主动方回 ACK，连接释放。两次方向各需确认，因此是四次。</td></tr>
+          <tr><td>状态机要点</td><td>SYN_SENT / SYN_RECV / ESTABLISHED；断开时 FIN_WAIT / TIME_WAIT / CLOSE_WAIT。TIME_WAIT 等待 2MSL 保证最后一个 ACK 可达。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🏷️ 三类地址：MAC / IP / 端口</h3>
+      <table>
+        <thead><tr><th style="width:16%">地址</th><th style="width:18%">层次</th><th>作用与特点</th></tr></thead>
+        <tbody>
+          <tr><td>MAC 地址</td><td>数据链路层</td><td>网卡物理地址，48 位十六进制（如 00:50:56:xx:xx:xx），只在当前局域网内寻址，跨网段会被改写。</td></tr>
+          <tr><td>IP 地址</td><td>网络层</td><td>逻辑地址，标识网络中的主机，跨路由器可达；IPv4 32 位，IPv6 128 位。</td></tr>
+          <tr><td>端口号</td><td>传输层</td><td>16 位（0–65535），区分同一台主机上的不同应用进程；知名端口 0–1023。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmd-group">
+      <h3>🏠 公网 / 私网地址与子网掩码</h3>
+      <table>
+        <tbody>
+          <tr><td>私网段</td><td>10.0.0.0/8、172.16.0.0/12、192.168.0.0/16；仅内网使用，不能直接在公网路由，出口经 NAT 转换成公网 IP。</td></tr>
+          <tr><td>子网掩码</td><td>与 IP 按位与运算，分出网络位与主机位；如 255.255.255.0 表示前 24 位是网络位。</td></tr>
+          <tr><td>网关</td><td>本机访问其他网段时把数据包发往的路由器接口 IP；网关不通则只能内网通信。</td></tr>
+          <tr><td>DNS 服务器</td><td>负责把域名解析成 IP；配错会导致能 ping 通 IP 但打不开域名网站。</td></tr>
+        </tbody>
+      </table>
+    </div>
     </div>
   </section>
 
@@ -739,7 +832,31 @@ const ERRORS = [
   ]},
 ];
 
-/* ===== 助记字典：词根拆分 / 联想 / 语境口诀（没有条目的词不显示助记块） ===== */
+/* ===== 网络基础选择题：nid / q 题干 / opts 选项 / ans 答案下标 / note 详解 ===== */
+const NET_Q = [
+  {nid:0, q:"OSI 参考模型一共分为几层？", opts:["7 层","4 层","5 层","6 层"], ans:0, note:"OSI 自下而上：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层，共 7 层。"},
+  {nid:1, q:"端到端传输、靠端口号区分不同应用进程，属于哪一层？", opts:["传输层","网络层","应用层","数据链路层"], ans:0, note:"传输层负责端到端通信，用端口号定位主机上的具体进程，代表协议 TCP / UDP。"},
+  {nid:2, q:"IP 寻址、路由选择、分组转发属于哪一层？", opts:["网络层","传输层","数据链路层","物理层"], ans:0, note:"网络层决定数据包走哪条路，依据 IP 地址转发，代表协议 IP、ICMP、OSPF。"},
+  {nid:3, q:"MAC 寻址、帧封装、差错检测属于哪一层？", opts:["数据链路层","网络层","应用层","物理层"], ans:0, note:"数据链路层把比特组成帧，按 MAC 地址在相邻节点间转发，代表协议 Ethernet、ARP、PPP。"},
+  {nid:4, q:"定义电气 / 光 / 机械介质标准、传输原始比特流的是哪一层？", opts:["物理层","数据链路层","表示层","会话层"], ans:0, note:"物理层面对网线、光纤、集线器、中继器，只负责 0/1 比特信号的收发。"},
+  {nid:5, q:"HTTP、HTTPS、DNS、FTP、SSH 这些协议属于哪一层？", opts:["应用层","传输层","网络层","会话层"], ans:0, note:"应用层直接面向用户程序，规定应用之间的通信规则。"},
+  {nid:6, q:"TCP 协议工作在哪一层？", opts:["传输层","网络层","应用层","数据链路层"], ans:0, note:"TCP 和 UDP 都属于传输层协议。"},
+  {nid:7, q:"下列哪种协议面向连接、并提供可靠传输？", opts:["TCP","UDP","IP","ICMP"], ans:0, note:"TCP 三次握手建立连接，有确认、重传、排序和流量控制；UDP 无连接、不保证可靠。"},
+  {nid:8, q:"视频直播、语音通话、DNS 这类低延迟、可容忍少量丢包的场景适合用？", opts:["UDP","TCP","FTP","SSH"], ans:0, note:"UDP 首部小、开销低、延迟低，适合实时音视频和 DNS 查询。"},
+  {nid:9, q:"TCP 建立连接需要几次握手？", opts:["三次","两次","四次","五次"], ans:0, note:"三次握手：SYN → SYN+ACK → ACK，双方确认收发能力正常后连接建立。"},
+  {nid:10, q:"TCP 释放连接需要几次挥手？", opts:["四次","三次","两次","五次"], ans:0, note:"四次挥手：FIN → ACK → FIN → ACK，两个方向各自独立关闭，因此是四次。"},
+  {nid:11, q:"用来区分同一台主机上不同应用进程的是？", opts:["端口号","MAC 地址","IP 地址","子网掩码"], ans:0, note:"端口号属于传输层，范围 0–65535；IP 找主机，MAC 找网卡，端口找进程。"},
+  {nid:12, q:"默认 80 端口对应哪个协议？", opts:["HTTP","HTTPS","SSH","MySQL"], ans:0, note:"80 是 HTTP 明文网页端口；443 才是 HTTPS。"},
+  {nid:13, q:"默认 443 端口对应哪个协议？", opts:["HTTPS","HTTP","DNS","FTP"], ans:0, note:"443 是加密的 HTTPS 端口，走 TLS/SSL。"},
+  {nid:14, q:"默认 22 端口用于？", opts:["SSH 远程登录","HTTP 网页","MySQL 数据库","DNS 解析"], ans:0, note:"22 是 SSH 端口，远程登录和 scp 传文件都走它。"},
+  {nid:15, q:"ARP 协议的作用是？", opts:["由 IP 地址求对应的 MAC 地址","由 MAC 求 IP 地址","域名解析成 IP","选择路由路径"], ans:0, note:"ARP 在局域网内根据目标 IP 查询其 MAC 地址，封装成帧发送。"},
+  {nid:16, q:"路由器根据什么地址转发、工作在哪一层？", opts:["IP 地址 / 网络层","MAC 地址 / 数据链路层","端口 / 传输层","比特信号 / 物理层"], ans:0, note:"路由器工作在网络层，按 IP 地址路由选路，连接不同网络。"},
+  {nid:17, q:"交换机依据什么地址转发数据帧？", opts:["MAC 地址","IP 地址","端口号","域名"], ans:0, note:"交换机工作在数据链路层，维护 MAC 地址表，按 MAC 转发帧。"},
+  {nid:18, q:"TCP/IP 模型分为几层？", opts:["4 层","7 层","5 层","6 层"], ans:0, note:"TCP/IP 四层：应用层、传输层、网际层、网络接口层。"},
+  {nid:19, q:"下列哪个属于内网私网地址？", opts:["192.168.1.10","202.103.0.1","114.114.114.114","8.8.8.8"], ans:0, note:"私网段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16；其余为公网地址。"},
+  {nid:20, q:"子网掩码的作用是？", opts:["划分 IP 的网络位与主机位","把域名解析成 IP","对传输内容加密","为应用分配端口"], ans:0, note:"子网掩码与 IP 按位与，分出网络位和主机位，判断两台主机是否在同一网段。"},
+  {nid:21, q:"ping 命令主要依赖哪个协议探测主机连通性？", opts:["ICMP","TCP","UDP","ARP"], ans:0, note:"ICMP 是网络层差错报告与探测协议，ping / traceroute 都基于它。"},
+];
 const MEM = {
   0:"联想 date（日期）只差一个字母；data 是数据。",
   1:"联想 data（数据）；date 是日期。",
@@ -1719,6 +1836,7 @@ function switchView(v){
   $("netView").style.display = v==="net"?"block":"none";
   $("errView").style.display = v==="err"?"block":"none";
   if(v==="cmd"){ bindCmdQuiz(); if(cView==="browse") renderCmd(); else startCmdQuiz(); }
+  if(v==="net"){ bindNetQuiz(); if(nView==="browse"){} else startNetQuiz(); }
   if(v==="table") renderTable();
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
@@ -2415,6 +2533,91 @@ function bindCmdQuiz(){
     cWrongOnly=!cWrongOnly; syncCWrongBtn(); if(cView==="quiz") startCmdQuiz();
   };
   syncCmdMode();
+}
+
+/* ===================== 网络基础刷题 ===================== */
+let nPool=[], nIdx=0, nAnswered={}, nWrongOnly=false, nView="browse";
+function netKey(q){ return "n_"+q.nid; }
+function netWrongCount(){ return NET_Q.filter(q=>isUnmastered(netKey(q))).length; }
+function netPool(){
+  let p=NET_Q.slice();
+  if(nWrongOnly) p=p.filter(q=>isUnmastered(netKey(q)));
+  return shuffle(p);
+}
+function syncNWrongBtn(){
+  const b=$("nWrongBtn"); if(!b) return;
+  b.classList.toggle("on",nWrongOnly);
+  b.textContent=`❌ 只刷错题（${netWrongCount()}）`;
+}
+function startNetQuiz(){ nPool=netPool(); nIdx=0; nAnswered={}; renderNetQuiz(); }
+function setNetView(mode){
+  nView=mode;
+  $("nBrowseBtn").classList.toggle("on",mode==="browse");
+  $("nQuizBtn").classList.toggle("on",mode==="quiz");
+  $("nQuizStage").style.display=mode==="quiz"?"block":"none";
+  $("nBrowse").style.display=mode==="browse"?"block":"none";
+  if(mode==="quiz") startNetQuiz();
+}
+function renderNetQuiz(){
+  const stage=$("nStage"), nav=$("nNav"), prog=$("nProgress");
+  syncNWrongBtn();
+  if(nPool.length===0){
+    prog.textContent="";
+    stage.innerHTML=`<div class="empty">${nWrongOnly?"🎉 网络错题都掌握啦，关掉「只刷错题」继续刷吧。":"还没有网络题目。"}</div>`;
+    nav.innerHTML=""; return;
+  }
+  if(nIdx>=nPool.length){
+    prog.textContent="全部过完";
+    stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 网络这一轮刷完啦！</div></div>`;
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="nAgainBtn">🔁 再来一轮</button>`;
+    $("nAgainBtn").onclick=()=>startNetQuiz();
+    return;
+  }
+  const q=nPool[nIdx];
+  prog.textContent=`${nIdx+1} / ${nPool.length} · 网络基础`;
+  const answered=nAnswered[q.nid]!==undefined;
+  const optsHtml=q.opts.map((op,k)=>{
+    let mark="";
+    if(answered){
+      const rec=nAnswered[q.nid];
+      const pick=(rec&&typeof rec==="object")?rec.pick:null;
+      if(k===q.ans) mark="correct";
+      else if(pick===k) mark="wrong";
+    }
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+  }).join("");
+  stage.innerHTML=`<div class="word-question">${q.q}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="nFb"></div><div id="nDetail"></div>`;
+  stage.querySelectorAll(".opt").forEach(el=>{
+    el.onclick=()=>{
+      if(answered) return;
+      const k=parseInt(el.dataset.k); const ok=k===q.ans;
+      nAnswered[q.nid]={pick:k,ok};
+      recordAnswer(netKey(q),ok,"net");
+      const fb=$("nFb"); fb.className="word-feedback "+(ok?"ok":"bad");
+      fb.textContent=ok?"✅ 正确！":"❌ 正确答案："+q.opts[q.ans];
+      $("nDetail").innerHTML=`<div class="box why">📌 ${q.note}</div>`;
+      stage.querySelectorAll(".opt").forEach(x=>{
+        const xk=parseInt(x.dataset.k);
+        if(xk===q.ans) x.classList.add("correct");
+        else if(xk===k) x.classList.add("wrong");
+        x.classList.add("disabled");
+      });
+      nav.innerHTML=`<button type="button" class="btn btn-primary" id="nNextBtn">下一条 →</button>`;
+      $("nNextBtn").onclick=()=>{ nIdx++; renderNetQuiz(); };
+    };
+  });
+  if(answered){
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="nNextBtn">下一条 →</button>`;
+    $("nNextBtn").onclick=()=>{ nIdx++; renderNetQuiz(); };
+  }
+}
+function bindNetQuiz(){
+  $("nBrowseBtn").onclick=()=>setNetView("browse");
+  $("nQuizBtn").onclick=()=>setNetView("quiz");
+  $("nWrongBtn").onclick=()=>{
+    if(!nWrongOnly && netWrongCount()===0){ toast("还没有网络错题，先刷一轮再来收错题～"); return; }
+    nWrongOnly=!nWrongOnly; syncNWrongBtn(); if(nView==="quiz") startNetQuiz();
+  };
 }
 function renderCmd(){
   const box=$("cmdList");
