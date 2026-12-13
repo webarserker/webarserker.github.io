@@ -287,6 +287,7 @@ title: 尖峰刷题系统
         <button type="button" class="word-mode" data-wm="choiceEn">🇨🇳 汉 → 英</button>
         <button type="button" class="word-mode" data-wm="dict">✍️ 默写</button>
         <button type="button" class="word-mode" data-wm="flash">🃏 翻面卡</button>
+        <button type="button" class="word-mode" id="wWrongBtn">❌ 只刷错题</button>
         <button type="button" class="linkbtn" id="wResetBtn" style="margin-left:auto">↺ 清空本轮进度</button>
       </div>
     </section>
@@ -1595,6 +1596,7 @@ let examMode = false;
 let wSelected = new Set([WORDS[0].gid]);  // 背词范围：默认只练第一组，勾选独立于刷题
 let wPool = [], wIdx = 0, wFlipped = false, wAnswered = {}, wAutoSpeak = false;
 let wMode = "choiceZh";
+let wWrongOnly = false;
 const WORD_PROG_KEY="sn_word_progress_v1";
 
 /* ---------- 浏览视图标签选中（"all" = 全部） ---------- */
@@ -1850,8 +1852,13 @@ function submit(){
 function wordAll(){
   return WORDS.flatMap(g=>g.items.map(it=>({...it,gid:g.gid,gtitle:g.title})));
 }
+function wWrongCount(){
+  return wordAll().filter(w=>wSelected.has(w.gid) && isUnmastered(wRecordKey(w))).length;
+}
 function wordPool(){
-  return shuffle(wordAll().filter(w=>wSelected.has(w.gid)));
+  let p=wordAll().filter(w=>wSelected.has(w.gid));
+  if(wWrongOnly) p=p.filter(w=>isUnmastered(wRecordKey(w)));
+  return shuffle(p);
 }
 function wRecordKey(w){ return "w_"+w.wid; }
 function wordStatus(wid){
@@ -1876,7 +1883,7 @@ function wordTitle(w){
   const sylHtml=syl.length?`<div class="syl-row">${syl.map(s=>`<span class="syl"><b>${s}</b></span>`).join("")}</div>`:"";
   const btnCls="speak-btn";
   const tip="朗读单词（本地语音 / 在线发音）";
-  return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="${btnCls}" title="${tip}" onclick="speakWord('${safe}')">🔊</button></span>${sylHtml}`;
+  return `<span class="word-head"><span class="en">${w.en}</span><button type="button" class="${btnCls}" title="${tip}" onclick="event.stopPropagation();speakWord('${safe}')">🔊</button></span>${sylHtml}`;
 }
 function wordDetail(w){
   const parts=splitZh(w.zh);
@@ -1895,7 +1902,7 @@ function wordDetail(w){
 }
 function wGids(){ return [...wSelected].sort().join(","); }
 function saveWordProgress(){
-  store.set(WORD_PROG_KEY, { gids:wGids(), mode:wMode, pool:wPool.map(w=>w.wid), idx:wIdx, answered:wAnswered });
+  store.set(WORD_PROG_KEY, { gids:wGids(), mode:wMode, wrong:wWrongOnly, pool:wPool.map(w=>w.wid), idx:wIdx, answered:wAnswered });
 }
 function clearWordProgress(){
   store.set(WORD_PROG_KEY, null);
@@ -1912,31 +1919,45 @@ function startWordTrain(forceReset){
       wIdx=Math.min(saved.idx||0, wPool.length-1);
       wAnswered=saved.answered||{};
       wMode=saved.mode||wMode;
+      wWrongOnly=!!saved.wrong;
       wFlipped=false; restored=true;
-      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
+      document.querySelectorAll("#wordModes .word-mode[data-wm]").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
     }
   }
   if(!restored){ wPool=wordPool(); wIdx=0; wAnswered={}; wFlipped=false; }
   wAutoSpeak=false;
+  syncWrongBtn();
   renderWordGroups();
   renderWordCard();
   saveWordProgress();
 }
+function syncWrongBtn(){
+  const wb=$("wWrongBtn"); if(!wb) return;
+  wb.classList.toggle("on",wWrongOnly);
+  wb.textContent=`❌ 只刷错题（${wWrongCount()}）`;
+}
 function bindWordModes(){
-  document.querySelectorAll("#wordModes .word-mode").forEach(btn=>{
+  document.querySelectorAll("#wordModes .word-mode[data-wm]").forEach(btn=>{
     btn.onclick=()=>{
       wMode=btn.dataset.wm; wIdx=0; wAnswered={}; wFlipped=false; wAutoSpeak=false;
-      document.querySelectorAll("#wordModes .word-mode").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
+      document.querySelectorAll("#wordModes .word-mode[data-wm]").forEach(b=>b.classList.toggle("on",b.dataset.wm===wMode));
       renderWordCard(); saveWordProgress();
     };
   });
+  const wb=$("wWrongBtn");
+  if(wb) wb.onclick=()=>{
+    if(!wWrongOnly && wWrongCount()===0){ toast("当前范围还没有错题，先正常刷一轮再来收错题～"); return; }
+    wWrongOnly=!wWrongOnly;
+    syncWrongBtn();
+    startWordTrain(true);
+  };
   const rb=$("wResetBtn"); if(rb) rb.onclick=()=>{ clearWordProgress(); };
 }
 function renderWordCard(){
   const stage=$("wordStage"), nav=$("wordNav"), prog=$("wordProgress");
   if(wPool.length===0){
     prog.textContent="";
-    stage.innerHTML=`<div class="empty">所选范围没有词汇，请在上方勾选词汇单元。</div>`;
+    stage.innerHTML=`<div class="empty">${wWrongOnly?"🎉 错题都掌握啦，关掉「只刷错题」继续背新词吧。":"所选范围没有词汇，请在上方勾选词汇单元。"}</div>`;
     nav.innerHTML=""; return;
   }
   if(wIdx>=wPool.length){
@@ -2034,6 +2055,9 @@ function renderWordCard(){
     pv.onclick=prevWord;
     nav.prepend(pv);
   }
+  const qBox=stage.querySelector(".word-question");
+  if(qBox){ qBox.style.cursor="pointer"; qBox.onclick=()=>speakWord(w.en); }
+  syncWrongBtn();
   if(wAutoSpeak){
     wAutoSpeak=false;
     const speakW=w;
