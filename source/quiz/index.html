@@ -2218,11 +2218,13 @@ function renderWordCard(){
         });
         nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
         $("wNextBtn").onclick=nextWord;
+        addWordPrev(nav);
       };
     });
     if(answered){
       nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
       $("wNextBtn").onclick=nextWord;
+      addWordPrev(nav);
     }
   } else if(wMode==="dict"){
     stage.innerHTML=`
@@ -2247,6 +2249,7 @@ function renderWordCard(){
       $("wEval").style.display="none";
       nav.innerHTML=`<button type="button" class="btn btn-primary" id="wNextBtn">下一条 →</button>`;
       $("wNextBtn").onclick=nextWord;
+      addWordPrev(nav);
     }
   } else {
     if(!wFlipped){
@@ -2260,13 +2263,7 @@ function renderWordCard(){
     $("wYesBtn2").onclick=()=>{ wAnswered[w.wid]=true; recordAnswer(wRecordKey(w),true,"flash"); nextWord(); };
     $("wNoBtn2").onclick=()=>{ wAnswered[w.wid]=false; recordAnswer(wRecordKey(w),false,"flash"); nextWord(); };
   }
-  if(wIdx>0){
-    const pv=document.createElement("button");
-    pv.type="button"; pv.className="btn btn-ghost"; pv.id="wPrevBtn";
-    pv.textContent="← 上一条";
-    pv.onclick=prevWord;
-    nav.prepend(pv);
-  }
+  addWordPrev(nav);
   const qBox=stage.querySelector(".word-question");
   if(qBox){ qBox.style.cursor="pointer"; qBox.onclick=()=>speakWord(w.en); }
   syncWrongBtn();
@@ -2274,6 +2271,15 @@ function renderWordCard(){
     wAutoSpeak=false;
     const speakW=w;
     setTimeout(()=>speakWord(speakW.en),60);
+  }
+}
+function addWordPrev(nav){
+  if(wIdx>0){
+    const pv=document.createElement("button");
+    pv.type="button"; pv.className="btn btn-ghost"; pv.id="wPrevBtn";
+    pv.textContent="← 上一条";
+    pv.onclick=prevWord;
+    nav.prepend(pv);
   }
 }
 function prevWord(){ if(wIdx>0){ stopSpeaking(); wAutoSpeak=true; wIdx--; wFlipped=false; renderWordCard(); saveWordProgress(); } }
