@@ -19,6 +19,13 @@ title: 尖峰刷题系统
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{position:relative;background:linear-gradient(160deg,#fdeef7 0%,#eaf3ff 48%,#ecfbf3 100%);background-attachment:fixed;color:var(--txt);font-family:"Baloo 2","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+    radial-gradient(600px 420px at 8% 12%,rgba(244,114,182,.15),transparent 60%),
+    radial-gradient(560px 400px at 92% 18%,rgba(124,156,255,.15),transparent 60%),
+    radial-gradient(600px 460px at 50% 110%,rgba(134,232,201,.15),transparent 60%),
+    radial-gradient(420px 300px at 78% 82%,rgba(255,214,107,.13),transparent 60%);
+    animation:bgFloat 16s ease-in-out infinite alternate}
+  @keyframes bgFloat{0%{background-position:0 0}100%{background-position:6% 4%}}
   #bgCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
   header{padding:32px 0 18px;border-bottom:1px solid var(--line)}
@@ -217,7 +224,7 @@ title: 尖峰刷题系统
 
   /* ===== 二次元氛围装饰层 ===== */
   #bgDeco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .deco-item{position:absolute;opacity:.15;animation:decoFloat var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform}
+  .deco-item{position:absolute;opacity:.22;animation:decoFloat var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform}
   .deco-item .emo{display:block;filter:drop-shadow(0 2px 6px rgba(192,132,252,.25))}
   @keyframes decoFloat{
     0%{transform:translateY(0) rotate(-6deg)}
@@ -230,6 +237,16 @@ title: 尖峰刷题系统
   }
   .jp{display:block;font-size:12px;font-weight:600;letter-spacing:3px;color:var(--sub);margin-top:4px}
   .h-deco{margin-right:8px;opacity:.9}
+
+  /* ===== 萌系强化 ===== */
+  .controls,.card,.cmp-group,.cmd-group,.group-card,.all-group,.flash-card{border:1.5px solid #f6d3ea;border-radius:24px;box-shadow:0 14px 34px rgba(196,132,247,.15),inset 0 1px 0 rgba(255,255,255,.65)}
+  header h1{filter:drop-shadow(0 3px 10px rgba(244,114,182,.25))}
+  .btn-primary,.btn-exam,.tab.on,.word-mode.on{position:relative;overflow:hidden}
+  .btn-primary::after,.btn-exam::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.38),transparent);border-radius:inherit;pointer-events:none}
+  .mascot{position:fixed;left:18px;bottom:22px;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;animation:mascotFloat 5s ease-in-out infinite}
+  .mascot .face{font-size:34px;filter:drop-shadow(0 4px 10px rgba(192,132,252,.3))}
+  .mascot .say{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;color:var(--sub);box-shadow:var(--shadow-soft);white-space:nowrap}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -237,7 +254,7 @@ title: 尖峰刷题系统
 <div id="bgDeco"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.1</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.2</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -546,6 +563,7 @@ title: 尖峰刷题系统
 
 <div class="toast" id="toast"></div>
 <button type="button" class="to-top" id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
+<div class="mascot"><div class="say">一起加油哦～</div><div class="face">👾</div></div>
 
 <script>
 (function(){
@@ -633,8 +651,8 @@ title: 尖峰刷题系统
 
 (function(){
   const deco=document.getElementById('bgDeco'); if(!deco) return;
-  const EMO=['✨','🌟','🎵','🫧','💜','🍥','🍙','⚔️','🌀','💫','🍀','🎀'];
-  const N=Math.max(8,Math.min(16,Math.floor(innerWidth/110)));
+  const EMO=['✨','🌟','🎵','🫧','💜','🍥','🍙','⚔️','🌀','💫','🍀','🎀','💕','🎮','👾','🎧','💎','🍡','🎐','🧸','🌙'];
+  const N=Math.max(12,Math.min(24,Math.floor(innerWidth/80)));
   for(let i=0;i<N;i++){
     const el=document.createElement('div'); el.className='deco-item';
     el.style.left=(Math.random()*94)+'%';
@@ -645,13 +663,14 @@ title: 尖峰刷题系统
     el.innerHTML=`<span class="emo" style="font-size:${s}px">${EMO[i%EMO.length]}</span>`;
     deco.appendChild(el);
   }
-  const PET=Math.max(5,Math.min(10,Math.floor(innerWidth/150)));
+  const FALL=['🌸','💕','✨','🍡'];
+  const PET=Math.max(8,Math.min(14,Math.floor(innerWidth/120)));
   for(let i=0;i<PET;i++){
     const p=document.createElement('div'); p.className='petal';
     p.style.left=(Math.random()*100)+'%';
     p.style.setProperty('--dur',(9+Math.random()*8)+'s');
     p.style.setProperty('--delay',(-Math.random()*10)+'s');
-    p.innerHTML=`<span style="font-size:${12+Math.random()*10}px">🌸</span>`;
+    p.innerHTML=`<span style="font-size:${12+Math.random()*10}px">${FALL[i%FALL.length]}</span>`;
     deco.appendChild(p);
   }
 })();
