@@ -101,6 +101,9 @@ title: 尖峰刷题系统
   .flash-card .front{font-size:22px;font-weight:700;color:var(--word)}
   .flash-card .back{font-size:17px;color:var(--txt)}
   .flash-card .hint{color:var(--sub);font-size:13px;margin-top:10px}
+  .err-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:600;color:var(--word);word-break:break-word;line-height:1.7}
+  .err-code .speak-btn{margin-left:6px}
+  .scene{margin-top:12px;font-size:14px;line-height:1.7;color:var(--sub);text-align:left;background:var(--panel2);border-radius:10px;padding:10px 12px}
   .flash-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
   .flash-mode.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.12)}
   .btn,.chip,.opt,.linkbtn,.flash-mode{cursor:pointer}
@@ -218,6 +221,7 @@ title: 尖峰刷题系统
     <button type="button" class="tab" id="tabCmd">⌨️ 命令速查</button>
     <button type="button" class="tab" id="tabTable">⚖️ 易混对比</button>
     <button type="button" class="tab" id="tabNet">🌐 网络基础</button>
+    <button type="button" class="tab" id="tabErr">🐞 常见报错</button>
   </div>
 
   <section id="quizView">
@@ -381,6 +385,23 @@ title: 尖峰刷题系统
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section id="errView" style="display:none">
+    <section class="controls">
+      <h3>① 选择报错分类（报错独立记忆，与背单词互不影响）</h3>
+      <div class="chips" id="errChips"></div>
+      <div class="word-modes" id="errModes">
+        <button type="button" class="word-mode" id="errWrongBtn">❌ 只刷错题</button>
+        <button type="button" class="linkbtn" id="errResetBtn" style="margin-left:auto">↺ 清空本轮进度</button>
+      </div>
+    </section>
+
+    <section class="word-stage">
+      <div class="flash-progress" id="errProgress"></div>
+      <div id="errStage"></div>
+      <div class="word-nav" id="errNav"></div>
+    </section>
   </section>
 </div>
 
@@ -649,6 +670,60 @@ const WORDS = [
     {wid:226,en:"override",zh:"覆盖",zhMain:"覆盖"},
     {wid:227,en:"head",zh:"头",zhMain:"头"},
     {wid:228,en:"tail",zh:"尾",zhMain:"尾"},
+  ]},
+];
+
+/* ===== 常见报错词表：en=报错英文/错误码，zhMain=中文含义，scene=什么时候会遇到 ===== */
+const ERRORS = [
+  {gid:"e0",title:"MySQL 数据库报错",items:[
+    {eid:0,en:"1064 (42000) You have an error in your SQL syntax",zhMain:"SQL 语法错误",scene:"写 SELECT / INSERT / UPDATE 时关键字拼错、漏逗号、引号不成对、括号没闭合。"},
+    {eid:1,en:"1045 (28000) Access denied for user",zhMain:"拒绝访问（账号/密码或权限不对）",scene:"登录时用户名或密码错误，或该用户没有对应库表的操作权限。"},
+    {eid:2,en:"1062 (23000) Duplicate entry for key",zhMain:"唯一值重复",scene:"插入的主键或唯一键在表里已经存在，不能重复插入。"},
+    {eid:3,en:"1146 (42S02) Table doesn't exist",zhMain:"数据表不存在",scene:"表名拼错，或者还没 USE 到对应的数据库。"},
+    {eid:4,en:"1054 (42S22) Unknown column",zhMain:"列不存在",scene:"字段名拼错，或者表里根本没有这一列。"},
+    {eid:5,en:"1216 / 1217 Foreign key constraint fails",zhMain:"外键约束失败",scene:"子表插入的外键在父表没有对应主键；或删除/修改了被子表引用的父表记录。"},
+    {eid:6,en:"1046 No database selected",zhMain:"未选择数据库",scene:"操作表之前没有先 USE 库名。"},
+    {eid:7,en:"2003 Can't connect to MySQL server",zhMain:"连不上数据库服务",scene:"MySQL 服务没启动、端口/网络不通，或被防火墙拦截。"},
+    {eid:8,en:"1055 Expression isn't in GROUP BY",zhMain:"GROUP BY 不兼容",scene:"SELECT 的非聚合列没写进 GROUP BY（ONLY_FULL_GROUP_BY 严格模式）。"},
+    {eid:9,en:"1136 Column count doesn't match value count",zhMain:"列数与值数不符",scene:"INSERT 给出的列个数和 VALUES 里的值个数对不上。"},
+    {eid:10,en:"1364 Field doesn't have a default value",zhMain:"字段无默认值",scene:"非空列插入时没给值，而且该列也没有默认值。"},
+    {eid:11,en:"1093 You can't specify target table",zhMain:"不能对目标表再子查询",scene:"在 UPDATE / DELETE 时又直接查了同一张表，需先用临时表绕开。"},
+  ]},
+  {gid:"e1",title:"Linux 命令 / 权限报错",items:[
+    {eid:12,en:"Permission denied",zhMain:"权限不足",scene:"对文件/目录没有读、写或执行权限，用 chmod 加权限或 sudo 提权。"},
+    {eid:13,en:"command not found",zhMain:"命令未找到",scene:"命令没安装、拼写错误，或所在目录不在 PATH 环境变量里。"},
+    {eid:14,en:"No such file or directory",zhMain:"文件或目录不存在",scene:"路径拼错、文件还没创建，或存储/挂载没挂上。"},
+    {eid:15,en:"No space left on device",zhMain:"磁盘已满",scene:"分区写满，需清理日志/大文件或扩容。"},
+    {eid:16,en:"Read-only file system",zhMain:"文件系统只读",scene:"磁盘被挂载成只读状态，无法写入或删除。"},
+    {eid:17,en:"Device or resource busy",zhMain:"设备/资源忙",scene:"文件被进程占用、目录正被进入，无法删除或卸载。"},
+    {eid:18,en:"Not a directory / Not a file",zhMain:"路径类型不符",scene:"把普通文件当目录进入，或把目录当普通文件操作。"},
+    {eid:19,en:"Name or service not known",zhMain:"主机名无法解析",scene:"DNS 解析失败：域名写错，或本机 DNS 服务器不通。"},
+    {eid:20,en:"Permission denied (publickey)",zhMain:"SSH 公钥认证失败",scene:"本地公钥没加到服务端 authorized_keys，或私钥未加载、密钥文件权限不对。"},
+    {eid:21,en:"Too many levels of symbolic links",zhMain:"软链接循环",scene:"符号链接指向形成环路，或嵌套链接层数过深。"},
+    {eid:22,en:"File exists",zhMain:"文件已存在",scene:"mkdir 或输出目标同名已存在（未用 -p 覆盖）。"},
+    {eid:23,en:"Argument list too long",zhMain:"参数列表过长",scene:"rm / cp 通配符展开后参数超过内核上限，要分批处理或改用 find。"},
+  ]},
+  {gid:"e2",title:"网络 / Nginx 报错",items:[
+    {eid:24,en:"Connection refused",zhMain:"连接被拒绝",scene:"目标端口没有服务监听，服务没起来，或被防火墙拒绝。"},
+    {eid:25,en:"Connection timed out",zhMain:"连接超时",scene:"网络不可达、路由或防火墙丢包，对端一直无响应。"},
+    {eid:26,en:"403 Forbidden",zhMain:"禁止访问",scene:"目录缺索引文件、权限不足，或 Nginx 配置了 deny。"},
+    {eid:27,en:"404 Not Found",zhMain:"资源不存在",scene:"请求的页面或文件路径找不到。"},
+    {eid:28,en:"502 Bad Gateway",zhMain:"网关错误",scene:"Nginx 能连上，但后端应用（PHP/Node/Java）没响应或挂了。"},
+    {eid:29,en:"504 Gateway Timeout",zhMain:"网关超时",scene:"后端处理太慢，Nginx 等待超时仍拿不到响应。"},
+    {eid:30,en:"500 Internal Server Error",zhMain:"服务器内部错误",scene:"后端代码或配置报错，需查看应用日志定位。"},
+    {eid:31,en:"DNS resolve failed / Name or service not known",zhMain:"域名解析失败",scene:"域名写错，或 DNS 服务器不可用，解析不到 IP。"},
+    {eid:32,en:"Host not found",zhMain:"主机找不到",scene:"域名解析不到对应的 IP 地址。"},
+    {eid:33,en:"curl: (7) Failed to connect",zhMain:"无法建立连接",scene:"端口不通、服务未监听，或网络链路断开。"},
+  ]},
+  {gid:"e3",title:"Docker / Shell 报错",items:[
+    {eid:34,en:"Docker: No such image",zhMain:"镜像不存在",scene:"本地没有这个镜像，需先 pull，或镜像名/tag 拼错。"},
+    {eid:35,en:"Docker: Container ... not running",zhMain:"容器未运行",scene:"容器已退出或没启动，先 start 并看 logs 排错。"},
+    {eid:36,en:"Cannot connect to the Docker daemon",zhMain:"连不上 Docker 守护进程",scene:"Docker 服务没启动，或当前用户不在 docker 用户组。"},
+    {eid:37,en:"syntax error near unexpected token",zhMain:"Shell 语法错误",scene:"引号、括号、分号不成对，或命令拼接格式写错。"},
+    {eid:38,en:"parameter null or not set",zhMain:"变量未定义",scene:"引用了不存在的变量（开启 set -u 时直接报错）。"},
+    {eid:39,en:"./script: No such file or directory (CRLF)",zhMain:"脚本行尾是 Windows 换行",scene:"脚本带 CRLF 回车导致 shebang 找不到解释器，需 dos2unix 转换。"},
+    {eid:40,en:"port is already allocated",zhMain:"端口被占用",scene:"宿主机端口已被别的容器或进程占用，需换端口。"},
+    {eid:41,en:"mount source path does not exist",zhMain:"挂载源路径不存在",scene:"-v 挂载的宿主目录没有先创建。"},
   ]},
 ];
 
@@ -1618,7 +1693,7 @@ const $ = id => document.getElementById(id);
 
 /* ===================== 视图切换 ===================== */
 function switchView(v){
-  ["quiz","card","all","cmd","table","net"].forEach(x=>{
+  ["quiz","card","all","cmd","table","net","err"].forEach(x=>{
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
@@ -1627,10 +1702,12 @@ function switchView(v){
   $("cmdView").style.display = v==="cmd"?"block":"none";
   $("tableView").style.display = v==="table"?"block":"none";
   $("netView").style.display = v==="net"?"block":"none";
+  $("errView").style.display = v==="err"?"block":"none";
   if(v==="cmd") renderCmd();
   if(v==="table") renderTable();
   if(v==="card") startWordTrain();
   if(v==="all") renderAllWords();
+  if(v==="err") startErrTrain();
 }
 $("tabQuiz").onclick=()=>switchView("quiz");
 $("tabCard").onclick=()=>switchView("card");
@@ -1638,6 +1715,7 @@ $("tabAll").onclick=()=>switchView("all");
 $("tabCmd").onclick=()=>switchView("cmd");
 $("tabTable").onclick=()=>switchView("table");
 $("tabNet").onclick=()=>switchView("net");
+$("tabErr").onclick=()=>switchView("err");
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); }
 
@@ -2083,6 +2161,96 @@ function renderWordGroups(){
     box.appendChild(card);
   });
 }
+
+/* ===================== 常见报错（独立记忆流程） ===================== */
+const ERR_PROG_KEY="sn_err_progress_v1";
+let eSelected = new Set(ERRORS.map(g=>g.gid));
+let ePool=[], eIdx=0, eFlipped=false, eAnswered={}, eWrongOnly=false;
+
+function errAll(){ return ERRORS.flatMap(g=>g.items.map(it=>({...it,gid:g.gid,gtitle:g.title}))); }
+function errKey(w){ return "e_"+w.eid; }
+function errWrongCount(){ return errAll().filter(w=>eSelected.has(w.gid)&&isUnmastered(errKey(w))).length; }
+function errPool(){
+  let p=errAll().filter(w=>eSelected.has(w.gid));
+  if(eWrongOnly) p=p.filter(w=>isUnmastered(errKey(w)));
+  return shuffle(p);
+}
+function eGids(){ return [...eSelected].sort().join(","); }
+function saveErrProgress(){ store.set(ERR_PROG_KEY,{gids:eGids(),wrong:eWrongOnly,pool:ePool.map(w=>w.eid),idx:eIdx,answered:eAnswered}); }
+function syncErrWrongBtn(){
+  const b=$("errWrongBtn"); if(!b) return;
+  b.classList.toggle("on",eWrongOnly);
+  b.textContent=`❌ 只刷错题（${errWrongCount()}）`;
+}
+function renderErrChips(){
+  const box=$("errChips"); box.innerHTML="";
+  ERRORS.forEach(g=>{
+    const d=document.createElement("div");
+    d.className="chip"+(eSelected.has(g.gid)?" on":"");
+    d.innerHTML=`<b>${g.title}</b><span>${g.items.length} 条</span>`;
+    d.onclick=()=>{ eSelected.has(g.gid)?eSelected.delete(g.gid):eSelected.add(g.gid); startErrTrain(true); };
+    box.appendChild(d);
+  });
+}
+function startErrTrain(forceReset){
+  let restored=false;
+  const saved=store.get(ERR_PROG_KEY,null);
+  const byId=new Map(errAll().map(w=>[w.eid,w]));
+  if(!forceReset && saved && saved.gids===eGids() && Array.isArray(saved.pool) && saved.pool.length){
+    ePool=saved.pool.map(id=>byId.get(id)).filter(Boolean);
+    if(ePool.length){
+      eIdx=Math.min(saved.idx||0,ePool.length-1);
+      eAnswered=saved.answered||{};
+      eWrongOnly=!!saved.wrong;
+      eFlipped=false; restored=true;
+    }
+  }
+  if(!restored){ ePool=errPool(); eIdx=0; eAnswered={}; eFlipped=false; }
+  const eb=$("errWrongBtn");
+  if(eb) eb.onclick=()=>{
+    if(!eWrongOnly && errWrongCount()===0){ toast("当前分类还没有错题，先记一轮再来收错题～"); return; }
+    eWrongOnly=!eWrongOnly; syncErrWrongBtn(); startErrTrain(true);
+  };
+  const rb=$("errResetBtn"); if(rb) rb.onclick=()=>{ store.set(ERR_PROG_KEY,null); startErrTrain(true); };
+  syncErrWrongBtn(); renderErrChips(); renderErrCard(); saveErrProgress();
+}
+function renderErrCard(){
+  const stage=$("errStage"), nav=$("errNav"), prog=$("errProgress");
+  if(ePool.length===0){
+    prog.textContent="";
+    stage.innerHTML=`<div class="empty">${eWrongOnly?"🎉 报错都掌握啦，关掉「只刷错题」继续记新的吧。":"所选分类还没有报错条目。"}</div>`;
+    nav.innerHTML=""; return;
+  }
+  if(eIdx>=ePool.length){
+    prog.textContent="全部过完";
+    stage.innerHTML=`<div class="flash-card" style="cursor:default"><div class="front">🎉 这一轮报错过完啦！</div></div>`;
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="errAgainBtn">🔁 再来一轮</button>`;
+    $("errAgainBtn").onclick=()=>startErrTrain(true);
+    return;
+  }
+  const w=ePool[eIdx];
+  prog.textContent=`${eIdx+1} / ${ePool.length} · ${w.gtitle}`;
+  const answered=eAnswered[w.eid]!==undefined;
+  const safe=w.en.replace(/'/g,"\\'");
+  if(!eFlipped){
+    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="front"><span class="err-code">${w.en} <button type="button" class="speak-btn" title="朗读报错" onclick="event.stopPropagation();speakWord('${safe}')">🔊</button></span></div><div class="hint">点卡片翻面看释义与触发场景</div></div>`;
+  } else {
+    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="back"><b>${w.zhMain}</b><div class="scene">📍 触发场景：${w.scene}</div></div><div class="hint">${w.en}</div></div>`;
+  }
+  $("errCard").onclick=()=>{ eFlipped=!eFlipped; renderErrCard(); };
+  nav.innerHTML="";
+  if(answered){
+    nav.innerHTML=`<button type="button" class="btn btn-primary" id="errNextBtn">下一条 →</button>`;
+    $("errNextBtn").onclick=errNext;
+  } else {
+    const yes=document.createElement("button"); yes.type="button"; yes.className="btn btn-primary"; yes.textContent="😎 认识";
+    const no=document.createElement("button"); no.type="button"; no.className="btn btn-warn"; no.textContent="😅 还不会";
+    const self=(ok)=>{ eAnswered[w.eid]=ok; recordAnswer(errKey(w),ok,"err"); errNext(); };
+    yes.onclick=()=>self(true); no.onclick=()=>self(false);
+    nav.appendChild(no); nav.appendChild(yes);
+  }
+}
+function errNext(){ eFlipped=false; eIdx++; renderErrCard(); saveErrProgress(); }
 
 /* ===================== 总词表（独立浏览流程） ===================== */
 function bindSearchClear(inputId, clearId, rerender){
