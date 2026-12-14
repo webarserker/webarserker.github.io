@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.21</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.22</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -2029,7 +2029,11 @@ const COMPARE = [
     ["inner / left join","inner join 取两表交集；left join 保留左表全部，右表缺匹配补 null"],
     ["union / union all","union 合并并去重、排序，较慢；union all 不去重、直接拼接，更快"],
     ["count(*) / count(列)","count(*) 统计行数含 null；count(列) 统计该列非空行数"],
-    ["主键 / 外键","主键本表唯一标识一行；外键引用另一表主键，维护表间关联"]
+    ["主键 / 外键","主键本表唯一标识一行；外键引用另一表主键，维护表间关联"],
+    ["何时用 GROUP BY","出现『每个/各个部门/每种』按类别分别统计时用；SELECT 里非聚合的普通列都要写进 GROUP BY"],
+    ["分组统计 vs 全局聚合","要每组的人数/平均用 GROUP BY；只要一个总数（如全员平均）直接聚合，不分组"],
+    ["HAVING 触发信号","筛聚合结果（人数>2、平均工资>1500）用 HAVING；筛行内条件（工资、年份、姓名长度）用 WHERE"],
+    ["字符长度函数","按字符数用 CHAR_LENGTH(name)=2（中文一字算1）；LENGTH 按字节算，中文为3，别用错"]
   ]}
 ];
 
