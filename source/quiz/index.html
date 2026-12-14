@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.17</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.18</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -2018,7 +2018,12 @@ const COMPARE = [
     ["char / varchar","char 定长、效率高、费空间；varchar 变长、省空间、效率低"],
     ["datetime / timestamp","datetime 范围 1000~9999；timestamp 有 2038 硬伤"],
     ["like 通配符","% 任意长度任意字符；_ 匹配 1 个字符"],
-    ["limit m,n","m 起始行号(从0)；n 取出行数(从1)"]
+    ["limit m,n","m 起始行号(从0)；n 取出行数(从1)"],
+    ["where / having","where 分组前筛行，不能用聚合函数；having 分组后筛组，可带 count/avg 等聚合"],
+    ["inner / left join","inner join 取两表交集；left join 保留左表全部，右表缺匹配补 null"],
+    ["union / union all","union 合并并去重、排序，较慢；union all 不去重、直接拼接，更快"],
+    ["count(*) / count(列)","count(*) 统计行数含 null；count(列) 统计该列非空行数"],
+    ["主键 / 外键","主键本表唯一标识一行；外键引用另一表主键，维护表间关联"]
   ]}
 ];
 
@@ -2104,6 +2109,27 @@ const COMMAND = [
     ["order by 列 [asc|desc]","排序：asc 升序（默认，可省略），desc 降序","select * from emp order by salary desc;"],
     ["like '%A%' / '__A%'","模糊查询：% 任意长度，_ 一个字符","select * from student where name like '%o%';"],
     ["select distinct 列","结果去重","select distinct major from student;"],
+    ["where 列 between a and b","区间筛选，闭区间含两端","select * from emp where salary between 3000 and 8000;"],
+    ["where 列 in (值1,值2)","枚举匹配；not in 取反","select * from emp where dept in ('研发','销售');"],
+    ["is null / is not null","判断空值，不能写成 = null","select * from emp where email is null;"],
+    ["and / or / not","逻辑与 / 或 / 非，多条件组合，or 优先级低建议加括号","where age>18 and (dept='研发' or dept='销售')"],
+    ["as 别名","给列或表起别名，as 可省略","select name as 姓名, salary 工资 from emp e;"],
+    ["count() / sum() / avg() / max() / min()","聚合：计数 / 求和 / 平均 / 最大 / 最小","select dept,count(*),avg(salary) from emp group by dept;"],
+    ["group by 列","按列分组，通常配合聚合函数","select dept,count(*) from emp group by dept;"],
+    ["having 条件","分组后再筛组；where 分组前筛行，having 可带聚合","select dept,avg(salary) a from emp group by dept having a>5000;"],
+    ["left join … on …","左连接：保留左表全部行，右表无匹配补 null；inner 只取交集","select a.name,b.dept from emp a left join dept b on a.did=b.id;"],
+    ["concat() / length() / now()","字符串拼接 / 字符长度 / 当前日期时间","select concat(name,'-',salary), now() from emp;"],
+    ["primary key + auto_increment","主键唯一非空、一表一个；自增列自动编号","create table t(id int primary key auto_increment, name varchar(20));"],
+    ["not null / unique / default","非空约束 / 唯一约束 / 默认值约束","name varchar(20) not null, email varchar(50) unique, age int default 18"],
+    ["foreign key (列) references 表(列)","外键关联主表主键，保证参照完整性","foreign key(did) references dept(id)"],
+    ["alter table 表 add/drop/modify column 列","加列 / 删列 / 改列类型","alter table emp add column phone varchar(20);"],
+    ["create view 视图名 as select…","虚拟表，复用复杂查询，不存数据","create view v_high as select * from emp where salary>8000;"],
+    ["begin; / commit; / rollback;","事务开启 / 提交 / 回滚，出错用 rollback 撤销","begin; update emp set salary=9000 where id=1; commit;"],
+    ["create index 索引 on 表(列)","为列建索引加速检索","create index idx_name on emp(name);"],
+    ["mysqldump -u root -p 库 > 备份.sql","逻辑备份导出整库","mysqldump -uroot -p blog > blog.sql;"],
+    ["source 脚本.sql","在 mysql 客户端内执行 sql 文件导入","source /root/blog.sql;"],
+    ["show create table 表","查看建表语句与索引定义","show create table emp;"],
+    ["-- / # / /* */","SQL 注释：-- 与 # 单行，/* */ 多行","select * from emp; -- 查全部员工"],
     ["grant 权限 on 库.表 to 用户@'主机'","授权","grant all on blog.* to 'app'@'%' identified by 'pwd';"],
     ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限","revoke all on blog.* from 'app'@'%';"],
     ["flush privileges;","刷新权限使其生效","flush privileges;"]
