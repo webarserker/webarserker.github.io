@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.26</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.27</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -1978,6 +1978,58 @@ const QUESTIONS = [
  why:[
   "distinct 用于对查询结果去重、屏蔽重复数据行；不能用于主键列和 * 。排序用 order by，分组用 group by，连表用 join。"
  ]},
+{date:"d21", type:"tech", q:"关于 MySQL 聚合函数，下列说法正确的是？",
+ opts:["sum、avg 只能用于数值型列；只有 count(*) 可以用 * 作参数","max、min 只能用于数值列","所有聚合函数都不忽略空值","count(列) 会统计该列为空的行"], ans:0,
+ hint:"sum/avg 吃数值；max/min/count 不限类型；聚合忽略空值；只有 count(*) 能写 *。",
+ why:[
+  "sum、avg 只作用于数值型列；max、min、count 不限类型；聚合函数都会忽略 NULL，空值用 ifnull() 兜底。",
+  "只有 count(*) 代表整行计数；count(列) 不计该列为空的行。"
+ ]},
+{date:"d21", type:"tech", q:"关于 where 与 having 的区别，正确的是？",
+ opts:["where 在分组前筛原始行，having 在分组后筛聚合结果","having 在分组前筛行，where 在分组后筛","两者完全等价","having 只能用于非聚合列"], ans:0,
+ hint:"where 分组前过滤；group by 之后用 having 筛聚合条件。",
+ why:[
+  "where 先从原始表筛行，不带聚合函数；group by 分组后，having 再对聚合结果（如 avg(sal)、count(*)）筛选。",
+  "有 having 必有 group by，但有 group by 不一定有 having。"
+ ]},
+{date:"d21", type:"tech", q:"要保留左表全部行、右表无匹配时补 NULL，应使用？",
+ opts:["left join 左外连接","inner join 内连接","cross join 笛卡尔积","right join 右外连接"], ans:0,
+ hint:"左表为主，右表匹配不上的列填 NULL。",
+ why:[
+  "left join 保留左表所有行，右表无匹配补 NULL；right join 反过来保留右表；inner join 只取两表交集；cross join 是笛卡尔积 m×n。"
+ ]},
+{date:"d21", type:"tech", q:"子查询出现在 from 子句中时，下列要求正确的是？",
+ opts:["必须给子查询起别名","只能返回单行单列","不能接 in","必须用 order by 排序"], ans:0,
+ hint:"from 里的子查询当成一张临时表，必须命名。",
+ why:[
+  "select 后的子查询必须单行单列；from 后的子查询是临时表，必须指定别名；where 中 >、<、= 比较要求单行单列，in / not in 可多行单列。",
+  "执行顺序：先执行子查询，结果再交给父查询。"
+ ]},
+{date:"d21", type:"tech", q:"关于 UNION 与 UNION ALL，下列说法正确的是？",
+ opts:["UNION 去除重复行，UNION ALL 保留重复行；两者都要求列数一致","UNION ALL 去重，UNION 保留重复","两者列数可以不一致","ORDER BY 可以写在每个 select 之后"], ans:0,
+ hint:"列数必须对齐；union 去重有开销；排序只放最后。",
+ why:[
+  "UNION 合并结果集并去掉重复行；UNION ALL 保留重复、性能更好；前提是两个结果集列数一致，列名取第一个 select。",
+  "ORDER BY 只能写在整条语句最后。"
+ ]},
+{date:"d21", type:"tech", q:"关于表约束，下列搭配正确的是？",
+ opts:["unique 值唯一且默认允许空、可设多个；primary key 唯一非空且只能一个","primary key 允许为空","auto_increment 可以是任意类型","foreign key 可以引用不存在的值"], ans:0,
+ hint:"唯一约束可多个、可空；主键一个、非空唯一；自增必须整数且是 key；外键保证引用完整。",
+ why:[
+  "unique 值唯一、默认允许空、一张表可设多个；primary key 唯一非空、一表一个；auto_increment 必须整数且挂在主键/唯一键上；foreign key 列不能出现被引用主键里没有的值；check 校验条件，default 给默认值。"
+ ]},
+{date:"d21", type:"tech", q:"下列 MySQL 函数与作用对应正确的是？",
+ opts:["ifnull(v1,v2)：v1 为空返回 v2；concat() 拼接字符串；round() 四舍五入","now() 返回随机数","ceil() 向下取整","char_length() 返回字节数"], ans:0,
+ hint:"记牢日期 / 字符串 / 数值 / 流程几类常用函数。",
+ why:[
+  "ifnull(v1,v2) 空值兜底；concat/concat_ws 拼接；round(x,n) 四舍五入；ceil 向上取整、floor 向下取整；rand() 随机数；now() 当前日期时间；year/month/day 提取日期部分；char_length 字符数、length 字节数。"
+ ]},
+{date:"d21", type:"tech", q:"关于 information_schema 元信息库，下列说法正确的是？",
+ opts:["记录库 / 表 / 列信息的元数据库，任意用户可访问；查表用 TABLES，查列用 COLUMNS","它存业务用户数据","只有 root 能访问","里面只存索引信息"], ans:0,
+ hint:"元数据库：SCHEMATA 查库、TABLES 查表、COLUMNS 查列。",
+ why:[
+  "information_schema 是系统元数据库，不存业务数据，记录字符集、表、列、引擎、状态等信息，权限宽松任意用户可查；SCHEMATA 看库、TABLES 看表、COLUMNS 看列，信息收集中常被利用。"
+ ]},
 /* ==================== 12-15 d22 Redis ==================== */
 {date:"d22", type:"tech", q:"Redis 在数据库体系里属于哪一类？",
  opts:["内存键值型 NoSQL 缓存","关系型磁盘数据库","文档型大数据仓库","消息队列中间件"], ans:0,
@@ -2048,6 +2100,48 @@ const QUESTIONS = [
  why:[
   "MySQL 负责长期持久主数据，Redis 负责缓存、计数、排行、会话这类高速临时数据，两者互补不冲突。",
   "个人刷题站初期并发很低，MySQL 单库即可，出现真实缓存/排行需求再引入 Redis；主数据不能只放内存里。"
+ ]},
+{date:"d22", type:"tech", q:"关于 Redis 五种结构的特性，下列说法正确的是？",
+ opts:["list 有序可重复；set 无序不可重复；zset 有序不可重复","set 有序；list 不允许重复","zset 允许重复成员","hash 的 field 可以重复"], ans:0,
+ hint:"list 按插入顺序、可重复；set 无序去重；zset 有序去重；hash 字段名不重复。",
+ why:[
+  "list 按插入顺序存储、允许重复，像数组；set 无序、元素不重复；zset 有序、成员不重复但各带分数；hash 是 field-value，field 不能重复、value 可以重复。"
+ ]},
+{date:"d22", type:"tech", q:"要按插入顺序存一串消息、允许重复元素，并能从两端进出，适合用？",
+ opts:["list 列表","set 集合","hash 哈希","zset 有序集合"], ans:0,
+ hint:"list 像队列 / 栈，按顺序、可重复。",
+ why:[
+  "list 按插入顺序排列、允许重复，LPUSH/RPUSH 插入、LPOP/RPOP 两端弹出，适合消息队列、最新动态；set/zset 去重，hash 存对象字段。"
+ ]},
+{date:"d22", type:"tech", q:"命令行启动并登录 Redis（密码 123456），正确的一组是？",
+ opts:["redis-server ./redis.conf 启动；redis-cli -a 123456 登录，PING 返回 PONG","mysql -uroot 登录","redis-cli shutdown 启动","set password 123456 登录"], ans:0,
+ hint:"服务端 redis-server 起，客户端 redis-cli -a 密码连，PING 通了回 PONG。",
+ why:[
+  "redis-server 配置文件 启动服务；redis-cli -a 密码 -h 主机 -p 端口 登录，本机默认 6379 可省略 -h -p；也可先登录再 AUTH 密码；PING 返回 PONG 表示服务正常；加 --raw 可正常显示中文。"
+ ]},
+{date:"d22", type:"tech", q:"redis.conf 中设置访问密码、后台守护进程、开启 AOF 持久化的配置项依次是？",
+ opts:["requirepass；daemonize yes；appendonly yes","bind；port；dbfilename","protected-mode no；save；dir","masterauth；slaveof；notify"], ans:0,
+ hint:"requirepass 密码，daemonize 后台，appendonly 开 AOF。",
+ why:[
+  "requirepass 设登录密码；daemonize yes 以守护进程后台启动；appendonly yes 开启 AOF；bind 注释掉才允许外部访问；protected-mode no 关闭保护模式。"
+ ]},
+{date:"d22", type:"tech", q:"关于 RDB 与 AOF 持久化，下列说法正确的是？",
+ opts:["RDB 定时全量快照、体积小恢复快但两次快照间可能丢数据；AOF 追加写命令日志、更安全但文件大恢复慢","AOF 体积小、恢复最快","RDB 记录每条写命令","两者都默认开启"], ans:0,
+ hint:"RDB 快照全量，AOF 日志增量；默认 AOF 关闭。",
+ why:[
+  "RDB 按周期生成二进制快照，紧凑、恢复快、适合备份，但两次快照之间崩溃会丢数据；AOF 追加记录写命令（不含查询），默认每秒刷盘最多丢 1 秒，文本可读但文件更大、恢复要重放命令、速度较慢。"
+ ]},
+{date:"d22", type:"tech", q:"下列 Redis key 命令与作用对应正确的是？",
+ opts:["EXISTS 判断 key 是否存在；RENAME 改名；PERSIST 移除过期时间；MOVE 移到指定库","DEL 查看类型","TYPE 删 key","KEYS 删除所有键"], ans:0,
+ hint:"记一遍通用 key 操作：存在 / 类型 / 改名 / 持久化 / 移动。",
+ why:[
+  "EXISTS 返回 1 存在 0 不存在；DEL 删除；TYPE 看值类型；RENAME 改名、RENAMENX 仅新名不存在才改；PERSIST 去掉过期变永久；MOVE 搬到其他库；RANDOMKEY 随机取一个 key；TTL/PTTL 看剩余秒 / 毫秒。"
+ ]},
+{date:"d22", type:"tech", q:"在 Redis 里检查服务是否运行、查看当前库 key 数量、清空当前库的命令依次是？",
+ opts:["PING；DBSIZE；FLUSHDB","AUTH；INFO；SAVE","SELECT；KEYS；DUMP","QUIT；MONITOR；SHUTDOWN"], ans:0,
+ hint:"PING→PONG 探活；DBSIZE 计数；FLUSHDB 清当前库，FLUSHALL 清所有库。",
+ why:[
+  "PING 探测服务、通了回 PONG；AUTH 校验密码；DBSIZE 返回当前库 key 数量；FLUSHDB 删当前库所有 key，FLUSHALL 删所有库；INFO 看服务器信息；SAVE/BGSAVE 保存持久化；MONITOR 实时打印收到的命令，调试用；高危命令生产慎用。"
  ]}
 ];
 
@@ -2220,7 +2314,17 @@ const COMMAND = [
     ["-- / # / /* */","SQL 注释：-- 与 # 单行，/* */ 多行","select * from emp; -- 查全部员工"],
     ["grant 权限 on 库.表 to 用户@'主机'","授权","grant all on blog.* to 'app'@'%' identified by 'pwd';"],
     ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限","revoke all on blog.* from 'app'@'%';"],
-    ["flush privileges;","刷新权限使其生效","flush privileges;"]
+    ["flush privileges;","刷新权限使其生效","flush privileges;"],
+    ["IFNULL(v1,v2)","v1 为空返回 v2，否则返回 v1","select ifnull(comm,0) from emp;"],
+    ["CONCAT() / CONCAT_WS(x,…)","拼接字符串；后者用分隔符 x 连接","select concat(ename,'-',sal);"],
+    ["ROUND(x,n) / CEIL() / FLOOR()","四舍五入(n 位) / 向上取整 / 向下取整","select round(3.56,2),ceil(3.2),floor(3.8);"],
+    ["NOW() / YEAR() / MONTH() / DAY()","当前日期时间 / 取年 / 月 / 日","select now(),year(now());"],
+    ["DATEDIFF(d1,d2)","两日期相差天数","select datediff('2026-12-15','2026-01-01');"],
+    ["IF(条件,v1,v2)","条件成立返回 v1，否则 v2","select if(sal>3000,'高','低') from emp;"],
+    ["CHAR_LENGTH() / LENGTH()","字符数 / 字节数（汉字占 3 字节）","select char_length('武汉'),length('武汉');"],
+    ["information_schema.SCHEMATA/TABLES/COLUMNS","元数据库：查库 / 查表 / 查列","select table_name from information_schema.tables where table_schema='woniu101';"],
+    ["UNION / UNION ALL","合并结果集(列数一致)；前者去重，后者保留重复","select ename from emp union all select dname from dept;"],
+    ["子查询 (select …)","嵌套查询，先内层后外层；from 后必须起别名","select * from emp where sal>(select avg(sal) from emp);"]
   ]},
   {title:"🌀 Redis 缓存（12-15）", rows:[
     ["SET key value","写入 string 键值","SET username lixin"],
@@ -2267,6 +2371,42 @@ const COMMAND = [
     ["SMEMBERS key","列出集合全部成员","SMEMBERS tags"],
     ["ZADD key 分数 成员","有序集合加入带分值成员","ZADD rank 950 张三"],
     ["ZRANGE key 0 -1 WITHSCORES","按分数升序取排行（带分数）","ZRANGE rank 0 -1 WITHSCORES"],
+    ["EXISTS key","判断 key 是否存在（1 存在，0 不存在）","EXISTS k1"],
+    ["RENAME key newkey","修改 key 名称","RENAME k1 user:1"],
+    ["RENAMENX key newkey","仅当 newkey 不存在时才改名","RENAMENX k1 user:1"],
+    ["PERSIST key","移除过期时间，变为永久保存","PERSIST token"],
+    ["MOVE key db","把 key 移动到指定数据库","MOVE k1 2"],
+    ["RANDOMKEY","从当前库随机返回一个 key","RANDOMKEY"],
+    ["PTTL key","以毫秒返回剩余过期时间","PTTL token"],
+    ["RPUSH key 值…","从列表右侧（尾部）插入","RPUSH list1 111 222"],
+    ["LPOP / RPOP key","弹出并返回左侧首元素 / 右侧尾元素","LPOP list1"],
+    ["LINDEX key 索引","按索引取列表元素（负数倒数）","LINDEX list1 -1"],
+    ["LLEN key","获取列表长度","LLEN list1"],
+    ["LINSERT key BEFORE|AFTER 参照值 新值","在参照值前 / 后插入","LINSERT list1 BEFORE 111 666"],
+    ["LREM key 个数 值","移除列表中指定个数的匹配元素","LREM list1 2 aaa"],
+    ["LSET key 索引 值","按索引设置元素值","LSET list1 -3 999"],
+    ["LTRIM key 起 止","修剪列表，只保留指定区间","LTRIM list1 0 9"],
+    ["SCARD key","获取集合成员数","SCARD set1"],
+    ["SISMEMBER key 成员","判断成员是否在集合中（1/0）","SISMEMBER set1 aaa"],
+    ["SREM key 成员…","移除集合一个或多个成员","SREM set1 aaa bbb"],
+    ["SRANDMEMBER key 个数","随机返回成员（不删除）","SRANDMEMBER set1 3"],
+    ["SPOP key","随机移除并返回一个成员","SPOP set1"],
+    ["SINTER / SUNION / SDIFF","交集 / 并集 / 差集","SINTER a b"],
+    ["SMOVE 源 目标 成员","把成员从源集合移到目标集合","SMOVE set1 set2 aaa"],
+    ["ZREVRANGE key 0 -1 WITHSCORES","按分数从高到低取排行（带分数）","ZREVRANGE rank 0 -1 WITHSCORES"],
+    ["ZRANK / ZREVRANK key 成员","返回成员升序 / 降序排名","ZRANK rank 张三"],
+    ["ZSCORE key 成员","返回成员的分数值","ZSCORE rank 张三"],
+    ["ZCARD key","获取有序集合成员数","ZCARD rank"],
+    ["ZINCRBY key 增量 成员","给成员分数加增量","ZINCRBY rank 5 张三"],
+    ["ZRANGEBYSCORE key 最小 最大","按分数区间取成员","ZRANGEBYSCORE rank 80 100"],
+    ["ZREM key 成员…","移除一个或多个成员","ZREM rank 张三"],
+    ["AUTH 密码","登录后进行密码认证","AUTH 123456"],
+    ["PING","探测服务是否运行，通了返回 PONG","PING"],
+    ["DBSIZE","返回当前库 key 数量","DBSIZE"],
+    ["INFO","查看服务器各种信息与统计","INFO"],
+    ["SAVE / BGSAVE","保存数据到硬盘（阻塞 / 后台异步）","BGSAVE"],
+    ["FLUSHALL","删除所有库的所有 key（极危险）","FLUSHALL"],
+    ["MONITOR","实时打印服务器收到的命令（调试用）","MONITOR"],
     ["SELECT 库号","切换 Redis 数据库（默认 0–15）","SELECT 2"],
     ["FLUSHDB","清空当前库（危险，慎用）","FLUSHDB"]
   ]}
