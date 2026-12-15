@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.27</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.28</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -2135,7 +2135,8 @@ const QUESTIONS = [
  opts:["EXISTS 判断 key 是否存在；RENAME 改名；PERSIST 移除过期时间；MOVE 移到指定库","DEL 查看类型","TYPE 删 key","KEYS 删除所有键"], ans:0,
  hint:"记一遍通用 key 操作：存在 / 类型 / 改名 / 持久化 / 移动。",
  why:[
-  "EXISTS 返回 1 存在 0 不存在；DEL 删除；TYPE 看值类型；RENAME 改名、RENAMENX 仅新名不存在才改；PERSIST 去掉过期变永久；MOVE 搬到其他库；RANDOMKEY 随机取一个 key；TTL/PTTL 看剩余秒 / 毫秒。"
+  "EXISTS 返回 1 存在 0 不存在；DEL 删除；TYPE 看值类型；RENAME 改名、RENAMENX 仅新名不存在才改；PERSIST 去掉过期变永久；MOVE 搬到其他库；RANDOMKEY 随机取一个 key；TTL/PTTL 看剩余秒 / 毫秒。",
+  "三种「存在判断」别混用：EXISTS 查整个 key 在不在；HEXISTS 只查 hash 里某个 field；SISMEMBER 查成员在不在 set 里。"
  ]},
 {date:"d22", type:"tech", q:"在 Redis 里检查服务是否运行、查看当前库 key 数量、清空当前库的命令依次是？",
  opts:["PING；DBSIZE；FLUSHDB","AUTH；INFO；SAVE","SELECT；KEYS；DUMP","QUIT；MONITOR；SHUTDOWN"], ans:0,
@@ -2360,7 +2361,7 @@ const COMMAND = [
     ["HGETALL key","取 hash 全部字段-值","HGETALL user:1001"],
     ["HKEYS key","获取 hash 所有字段名","HKEYS hs1"],
     ["HVALS key","获取 hash 所有值","HVALS hs1"],
-    ["HEXISTS key 字段","判断字段是否存在（1 存在，0 不存在）","HEXISTS user name"],
+    ["HEXISTS key 字段","只判断 hash 里某个 field 是否存在（1 存在，0 不存在）；查不了普通 key，整个 key 在不在用 EXISTS","HEXISTS user:1001 name （查这条用户 hash 里有没有 name 字段）"],
     ["HLEN key","获取 hash 字段数量","HLEN hs1"],
     ["HDEL key 字段 …","删除一个或多个 hash 字段","HDEL user gender"],
     ["HINCRBY key 字段 增量","字段整数值加增量","HINCRBY hs1 a01 1"],
@@ -2371,7 +2372,7 @@ const COMMAND = [
     ["SMEMBERS key","列出集合全部成员","SMEMBERS tags"],
     ["ZADD key 分数 成员","有序集合加入带分值成员","ZADD rank 950 张三"],
     ["ZRANGE key 0 -1 WITHSCORES","按分数升序取排行（带分数）","ZRANGE rank 0 -1 WITHSCORES"],
-    ["EXISTS key","判断 key 是否存在（1 存在，0 不存在）","EXISTS k1"],
+    ["EXISTS key","判断整个 key 在不在（不分结构，1 存在 0 不存在）；hash 内部字段要用 HEXISTS，set 成员要用 SISMEMBER","EXISTS user:1001 （查这条用户记录这个 key 有没有）"],
     ["RENAME key newkey","修改 key 名称","RENAME k1 user:1"],
     ["RENAMENX key newkey","仅当 newkey 不存在时才改名","RENAMENX k1 user:1"],
     ["PERSIST key","移除过期时间，变为永久保存","PERSIST token"],
