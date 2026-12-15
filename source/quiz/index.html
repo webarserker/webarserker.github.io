@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.24</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.25</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -809,7 +809,8 @@ const NOTES = {
   d18:{date:"2026-12-08", title:"Linux 防火墙 iptables / firewalld"},
   d19:{date:"2026-12-09", title:"Linux Shell 脚本编程"},
   d20:{date:"2026-12-10", title:"Docker + 定时任务"},
-  d21:{date:"2026-12-11", title:"MySQL 基础"}
+  d21:{date:"2026-12-11", title:"MySQL 基础"},
+  d22:{date:"2026-12-15", title:"Redis 缓存基础"}
 };
 
 const WORDS = [
@@ -1976,6 +1977,77 @@ const QUESTIONS = [
  hint:"distinct = 区别开的，把重复行去掉。",
  why:[
   "distinct 用于对查询结果去重、屏蔽重复数据行；不能用于主键列和 * 。排序用 order by，分组用 group by，连表用 join。"
+ ]},
+/* ==================== 12-15 d22 Redis ==================== */
+{date:"d22", type:"tech", q:"Redis 在数据库体系里属于哪一类？",
+ opts:["内存键值型 NoSQL 缓存","关系型磁盘数据库","文档型大数据仓库","消息队列中间件"], ans:0,
+ hint:"Redis 把数据放内存，按 key 取 value，主打高速读写。",
+ why:[
+  "Redis 是内存键值（key-value）NoSQL，主要当缓存用，读写达微秒级。",
+  "关系型数据库是 MySQL 这类有库表行列、落磁盘的；文档型如 MongoDB；消息队列如 RabbitMQ、Kafka，都不是 Redis 的定位。"
+ ]},
+{date:"d22", type:"tech", q:"Redis 里为什么没有 MySQL 那样的“表”？",
+ opts:["它用 key→value 模型，去掉表结构换取内存级高速读写","版本太老还没支持建表","表只能由管理员在磁盘上建","Redis 把表藏在配置文件里"], ans:0,
+ hint:"要快就要极简：表结构、字段约束、关联校验这些开销都被拿掉了。",
+ why:[
+  "Redis 是键值模型，一个 key 对应一个 value，不存表结构、字段约束和外键关联，所以没有 create table 这个动作。",
+  "想模拟“一行对象”，用 hash 加 key 前缀（如 user:1001:info），字段就是 hash 里的键值对。"
+ ]},
+{date:"d22", type:"tech", q:"下列哪一项不是 Redis 的基本数据结构？",
+ opts:["string","hash","table（表）","zset 有序集合"], ans:2,
+ hint:"五种结构：string、list、hash、set、zset，没有 table。",
+ why:[
+  "Redis 五种基础结构：string 字符串、list 列表、hash 哈希、set 集合、zset 有序集合。",
+  "table 是关系型数据库的概念，Redis 里不存在表这种结构。"
+ ]},
+{date:"d22", type:"tech", q:"要存一个对象的多个属性（name、age、city），最合适的 Redis 结构是？",
+ opts:["hash 哈希","string 字符串","set 集合","zset 有序集合"], ans:0,
+ hint:"hash 像一张小表，一个 key 下面挂多组字段-值。",
+ why:[
+  "hash 适合存对象属性：key 下用 field-value 存 name/age/city，可取单个字段也可取整对象。",
+  "string 只存单个值；set 用于去重元素；zset 用于带分数排序的排行。"
+ ]},
+{date:"d22", type:"tech", q:"做积分榜、排行榜（按分数排序取前几名），应该用哪种结构？",
+ opts:["zset 有序集合","set 集合","list 列表","string 字符串"], ans:0,
+ hint:"zset 每个成员带一个 score 分数，天然按分数排序。",
+ why:[
+  "zset 有序集合给每个 member 配 score 分值，可用 ZRANGE/ZREVRANGE 取排行，是排行榜首选。",
+  "set 只去重不分序；list 是按插入顺序的队列；string 是单值。"
+ ]},
+{date:"d22", type:"tech", q:"要存储一批不重复的标签、做去重判断，适合用哪种结构？",
+ opts:["set 集合","hash 哈希","zset 有序集合","list 列表"], ans:0,
+ hint:"set 里元素唯一，天然去重，可判断成员是否存在。",
+ why:[
+  "set 集合元素不重复，SADD 加入、SISMEMBER 判断是否存在，适合标签去重、黑名单这类场景。",
+  "hash 存对象字段，zset 带排序分，list 允许重复且按顺序存取。"
+ ]},
+{date:"d22", type:"tech", q:"给某个 key 设置过期时间、查看剩余存活时间，对应命令是？",
+ opts:["EXPIRE / TTL","SET / GET","HSET / HGET","LPUSH / LRANGE"], ans:0,
+ hint:"expire 设秒级过期，ttl 看还剩多少秒；-1 永不过期，-2 不存在。",
+ why:[
+  "EXPIRE key 秒数 设置过期；TTL key 查剩余时间；PERSIST 可移除过期。",
+  "SET/GET 是 string 读写，HSET/HGET 是 hash 操作，LPUSH/LRANGE 是列表操作，都不负责过期。"
+ ]},
+{date:"d22", type:"tech", q:"在刷题站这类架构里，Redis 最恰当的分工是？",
+ opts:["当缓存高速层挡在 MySQL 前，主数据仍落 MySQL","把所有题库和错题永久存在 Redis 里","替代 MySQL 做唯一持久化数据库","只用来存图片和静态资源"], ans:0,
+ hint:"Redis 快但可丢，MySQL 稳而持久；账本进 MySQL，草稿进 Redis。",
+ why:[
+  "题库、错题、收藏等主数据落 MySQL 持久可回溯；热门题缓存、计数器、排行榜、会话放 Redis 挡在前面减负。",
+  "Redis 内存数据重启可能丢失，不能当唯一持久存储；图片静态资源走对象存储或 CDN，不归 Redis 管。"
+ ]},
+{date:"d22", type:"tech", q:"Redis 的两种持久化方式是？",
+ opts:["RDB 快照 和 AOF 追加日志","binlog 和 redo log","全量备份和冷热备份","NAS 和 RAID 镜像"], ans:0,
+ hint:"RDB 定时存快照，AOF 把写命令追加进日志，都防重启丢数据。",
+ why:[
+  "RDB 按周期生成数据快照文件；AOF 记录每条写命令，重启后重放恢复，可单独用也可混合用。",
+  "binlog/redo log 是 MySQL 的日志概念；NAS/RAID 是磁盘存储方案，不是 Redis 持久化。"
+ ]},
+{date:"d22", type:"tech", q:"关于 MySQL 与 Redis 混用，下列说法正确的是？",
+ opts:["MySQL 是持久账本，Redis 是临时高速缓存，各管一摊","Redis 存的内容比 MySQL 更适合长期永久保存","个人小站一开始就必须上 Redis 才能跑通","两者存同一份数据且都以磁盘为准"], ans:0,
+ hint:"初期并发低 MySQL 单库就够，Redis 是二期优化，别过度设计。",
+ why:[
+  "MySQL 负责长期持久主数据，Redis 负责缓存、计数、排行、会话这类高速临时数据，两者互补不冲突。",
+  "个人刷题站初期并发很低，MySQL 单库即可，出现真实缓存/排行需求再引入 Redis；主数据不能只放内存里。"
  ]}
 ];
 
@@ -2149,6 +2221,27 @@ const COMMAND = [
     ["grant 权限 on 库.表 to 用户@'主机'","授权","grant all on blog.* to 'app'@'%' identified by 'pwd';"],
     ["revoke 权限 on 库.表 from 用户@'主机'","撤销权限","revoke all on blog.* from 'app'@'%';"],
     ["flush privileges;","刷新权限使其生效","flush privileges;"]
+  ]},
+  {title:"🌀 Redis 缓存（12-15）", rows:[
+    ["SET key value","写入 string 键值","SET username lixin"],
+    ["GET key","读取 string 值","GET username"],
+    ["DEL key [key…]","删除指定键","DEL username"],
+    ["EXPIRE key 秒数","给键设置过期时间","EXPIRE token 3600"],
+    ["TTL key","查看剩余存活秒数（-1 永不过期，-2 不存在）","TTL token"],
+    ["KEYS pattern","按匹配列出键（生产环境慎用，会阻塞）","KEYS user:*"],
+    ["TYPE key","查看键的数据结构类型","TYPE user:1001"],
+    ["HSET key 字段 值","写 hash 字段","HSET user:1001 name 张三"],
+    ["HGET key 字段","读 hash 单个字段","HGET user:1001 name"],
+    ["HGETALL key","取 hash 全部字段-值","HGETALL user:1001"],
+    ["LPUSH key 值","从列表左侧插入","LPUSH todos 写方案"],
+    ["LRANGE key 0 -1","取列表全部元素","LRANGE todos 0 -1"],
+    ["SADD key 成员","集合加入元素（自动去重）","SADD tags redis"],
+    ["SMEMBERS key","列出集合全部成员","SMEMBERS tags"],
+    ["ZADD key 分数 成员","有序集合加入带分值成员","ZADD rank 950 张三"],
+    ["ZRANGE key 0 -1 WITHSCORES","按分数升序取排行（带分数）","ZRANGE rank 0 -1 WITHSCORES"],
+    ["INCR key","计数器自增 1","INCR article:1001:views"],
+    ["SELECT 库号","切换 Redis 数据库（默认 0–15）","SELECT 2"],
+    ["FLUSHDB","清空当前库（危险，慎用）","FLUSHDB"]
   ]}
 ];
 
