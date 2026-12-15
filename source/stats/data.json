@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-14 22:47",
+  "updated": "2026-12-15 22:34",
   "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/小红书/博客园后台本轮真实读取；掘金创作者数据页返回空壳（仅「创作者中心/回到首页」），站点风控暂不可读，保留空值不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 5558,
+  "total": 5768,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2506,
+      "views": 2531,
       "ok": true,
-      "note": "后台真实读取，9 篇有效（2 篇回收站不计入）；粉丝数后台未展示"
+      "note": "后台真实读取，9 篇有效（回收站/草稿不计入）；粉丝数后台未展示"
     },
     {
       "key": "xhs",
       "name": "小红书",
-      "views": 220,
+      "views": 241,
       "ok": true,
-      "note": "笔记管理页真实读取，10 篇；粉丝数后台未展示"
+      "note": "笔记管理页真实读取，11 篇（含今日 Day9 新发）；粉丝数后台未展示"
     },
     {
       "key": "cnblogs",
@@ -34,9 +34,9 @@
     {
       "key": "site",
       "name": "本站",
-      "views": 2832,
+      "views": 2996,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 100、UV 63"
+      "note": "阅读 · 含首页归档；今日 PV 153、UV 54"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 375,
+        "csdn": 379,
         "cnblogs": 0,
-        "site": 26
+        "site": 27
       }
     },
     {
@@ -55,9 +55,9 @@
       "date": "2026-12-04",
       "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
       "views": {
-        "csdn": 329,
+        "csdn": 331,
         "cnblogs": 0,
-        "site": 23
+        "site": 24
       }
     },
     {
@@ -65,9 +65,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 315,
+        "csdn": 318,
         "cnblogs": 0,
-        "site": 50
+        "site": 51
       }
     },
     {
@@ -75,9 +75,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
       "views": {
-        "csdn": 321,
+        "csdn": 326,
         "cnblogs": 0,
-        "site": 47
+        "site": 48
       }
     },
     {
@@ -85,9 +85,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/",
       "views": {
-        "csdn": 270,
+        "csdn": 271,
         "cnblogs": 0,
-        "site": 45
+        "site": 46
       }
     },
     {
@@ -95,9 +95,9 @@
       "date": "2026-12-03",
       "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
       "views": {
-        "csdn": 190,
+        "csdn": 191,
         "cnblogs": 0,
-        "site": 19
+        "site": 20
       }
     },
     {
@@ -105,9 +105,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
       "views": {
-        "csdn": 168,
+        "csdn": 170,
         "cnblogs": 0,
-        "site": 21
+        "site": 22
       }
     },
     {
@@ -115,9 +115,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/",
       "views": {
-        "csdn": 362,
+        "csdn": 366,
         "cnblogs": 0,
-        "site": 23
+        "site": 24
       }
     },
     {
@@ -125,9 +125,9 @@
       "date": "2026-12-12",
       "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
       "views": {
-        "csdn": 176,
+        "csdn": 179,
         "cnblogs": 0,
-        "site": 46
+        "site": 47
       }
     }
   ],
@@ -139,7 +139,7 @@
     },
     {
       "title": "《Day5 新记录：Docker 重装部署》",
-      "views": 42,
+      "views": 44,
       "sub": "小红书打卡"
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "title": "《Day6 新操作：MySQL 增删查练一遍》",
-      "views": 23,
+      "views": 24,
       "sub": "小红书打卡"
     },
     {
@@ -164,7 +164,7 @@
     },
     {
       "title": "《Day7：Burp爆破DVWA实操》",
-      "views": 14,
+      "views": 16,
       "sub": "小红书打卡"
     },
     {
@@ -174,13 +174,18 @@
     },
     {
       "title": "Day8 靶场：本地搭好DVWA",
-      "views": 4,
+      "views": 6,
       "sub": "小红书打卡"
     },
     {
       "title": "MySQL 单表复盘：学生表增删查练习",
       "views": 0,
       "sub": "技术长文"
+    },
+    {
+      "title": "《Day9 新实操：云服务器搭站加固》",
+      "views": 14,
+      "sub": "小红书打卡"
     }
   ]
 }
