@@ -88,9 +88,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">小红书 · 蜗牛学苑打卡</span>
-      <span class="stage-meta">Day 9</span>
+      <span class="stage-meta">Day 10</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">《Day10 新复盘：网络基础易混点》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">《Day9 新实操：云服务器搭站加固》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">《Day8 靶场：本地搭好DVWA》</span></a></li>
       <li><a href="https://www.xiaohongshu.com/collection/item/6b181cd70b95000000000001" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">《Day7：Burp爆破DVWA实操》</span></a></li>
