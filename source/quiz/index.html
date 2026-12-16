@@ -811,7 +811,8 @@ const NOTES = {
   d20:{date:"2026-12-10", title:"Docker + 定时任务"},
   d21:{date:"2026-12-11", title:"MySQL 基础"},
   d22:{date:"2026-12-15", title:"Redis 缓存基础"},
-  d23:{date:"2026-12-16", title:"MySQL 建库建表与表设计"}
+  d23:{date:"2026-12-16", title:"MySQL 建库建表与表设计"},
+  d24:{date:"2026-12-16", title:"Linux 命令补充 + HTML 基础标签"}
 };
 
 const WORDS = [
@@ -977,6 +978,8 @@ const WORDS = [
     {wid:144,en:"vulnerable",zh:"脆弱的,漏洞",zhMain:"脆弱的,漏洞"},
     {wid:145,en:"process",zh:"进程",zhMain:"进程"},
     {wid:146,en:"encrypted",zh:"加密了",zhMain:"加密了"},
+    {wid:274,en:"authoritative",zh:"权威的（权威 DNS）",zhMain:"权威的",added:"2026-12-16"},
+    {wid:275,en:"Firewall",zh:"防火墙",zhMain:"防火墙",added:"2026-12-16"},
   ]},
   {gid:"w7",title:"抓包与网络协议",items:[
     {wid:147,en:"shark",zh:"鲨鱼",zhMain:"鲨鱼"},
@@ -998,6 +1001,7 @@ const WORDS = [
     {wid:163,en:"spoof",zh:"欺骗",zhMain:"欺骗"},
     {wid:164,en:"sender",zh:"发送者",zhMain:"发送者"},
     {wid:165,en:"Target",zh:"目标",zhMain:"目标"},
+    {wid:276,en:"packet",zh:"数据包（报文）",zhMain:"数据包",added:"2026-12-16"},
   ]},
   {gid:"w8",title:"路由与转发",items:[
     {wid:166,en:"forward",zh:"跳转,向前",zhMain:"跳转,向前"},
@@ -1070,6 +1074,32 @@ const WORDS = [
     {wid:227,en:"head",zh:"头",zhMain:"头"},
     {wid:228,en:"tail",zh:"尾",zhMain:"尾"},
     {wid:229,en:"manual",zh:"手册;手动的",zhMain:"手册;手动的"},
+    {wid:277,en:"soft",zh:"软（软链接 soft link）",zhMain:"软",added:"2026-12-16"},
+    {wid:278,en:"execute",zh:"执行（命令/程序）",zhMain:"执行",added:"2026-12-16"},
+    {wid:279,en:"depth",zh:"深度（目录层级深度）",zhMain:"深度",added:"2026-12-16"},
+    {wid:280,en:"disk",zh:"磁盘",zhMain:"磁盘",added:"2026-12-16"},
+    {wid:281,en:"shadow",zh:"影子（影子口令 shadow password）",zhMain:"影子",added:"2026-12-16"},
+    {wid:282,en:"switch",zh:"开关;切换",zhMain:"切换",added:"2026-12-16"},
+    {wid:283,en:"available",zh:"可用的（磁盘/空间/包）",zhMain:"可用的",added:"2026-12-16"},
+    {wid:284,en:"owner",zh:"所有者（文件属主）",zhMain:"所有者",added:"2026-12-16"},
+    {wid:285,en:"privilege",zh:"特权;权限",zhMain:"特权",added:"2026-12-16"},
+    {wid:286,en:"halt",zh:"停止;停机",zhMain:"停止",added:"2026-12-16"},
+    {wid:287,en:"cancel",zh:"取消（操作/任务）",zhMain:"取消",added:"2026-12-16"},
+    {wid:288,en:"verbose",zh:"详细的;冗长的（-v 详细模式）",zhMain:"详细的",added:"2026-12-16"},
+    {wid:289,en:"extract",zh:"提取;抽取（解压）",zhMain:"提取",added:"2026-12-16"},
+    {wid:290,en:"environment",zh:"环境（环境变量）",zhMain:"环境",added:"2026-12-16"},
+    {wid:291,en:"profile",zh:"配置文件;用户环境轮廓",zhMain:"配置文件",added:"2026-12-16"},
+    {wid:292,en:"enable",zh:"启用（服务/功能）",zhMain:"启用",added:"2026-12-16"},
+    {wid:293,en:"disable",zh:"禁用（服务/功能）",zhMain:"禁用",added:"2026-12-16"},
+    {wid:294,en:"repository",zh:"仓库（软件仓库/代码仓库）",zhMain:"仓库",added:"2026-12-16"},
+    {wid:295,en:"permanent",zh:"永久的（固定生效）",zhMain:"永久的",added:"2026-12-16"},
+    {wid:296,en:"export",zh:"导出 / import 导入",zhMain:"导出/导入",added:"2026-12-16"},
+    {wid:297,en:"enforce",zh:"强制执行（强制访问控制模式）",zhMain:"强制执行",added:"2026-12-16"},
+    {wid:298,en:"permissive",zh:"宽松的（宽容模式，只记录不拦截）",zhMain:"宽松的",added:"2026-12-16"},
+    {wid:299,en:"accept",zh:"接受;放行（防火墙规则）",zhMain:"接受",added:"2026-12-16"},
+    {wid:300,en:"reject",zh:"拒绝;丢弃（防火墙规则）",zhMain:"拒绝",added:"2026-12-16"},
+    {wid:301,en:"chain",zh:"链（iptables 规则链）",zhMain:"链",added:"2026-12-16"},
+    {wid:302,en:"Enhanced",zh:"增强的（增强安全模式）",zhMain:"增强的",added:"2026-12-16"},
   ]},
   {gid:"w12",title:"薪酬与业务词汇",items:[
     {wid:232,en:"salary",zh:"工资;薪水",zhMain:"工资",added:"2026-12-14"},
@@ -1115,6 +1145,35 @@ const WORDS = [
     {wid:271,en:"email",zh:"邮箱",zhMain:"邮箱",added:"2026-12-16"},
     {wid:272,en:"phone",zh:"电话",zhMain:"电话",added:"2026-12-16"},
     {wid:273,en:"name",zh:"姓名/名称",zhMain:"姓名",added:"2026-12-16"},
+  ]},
+  {gid:"w14",title:"HTML 基础标签与样式",items:[
+    {wid:303,en:"background",zh:"背景（颜色/图片）",zhMain:"背景",added:"2026-12-16"},
+    {wid:304,en:"bgm (background music)",zh:"背景音乐",zhMain:"背景音乐",added:"2026-12-16"},
+    {wid:305,en:"paragraph (p)",zh:"段落标签",zhMain:"段落",added:"2026-12-16"},
+    {wid:306,en:"break (br)",zh:"换行;中断",zhMain:"换行",added:"2026-12-16"},
+    {wid:307,en:"bold (b/strong)",zh:"粗体",zhMain:"粗体",added:"2026-12-16"},
+    {wid:308,en:"italic (i/em)",zh:"斜体",zhMain:"斜体",added:"2026-12-16"},
+    {wid:309,en:"underline (u)",zh:"下划线",zhMain:"下划线",added:"2026-12-16"},
+    {wid:310,en:"horizontal / vertical",zh:"水平的 / 垂直的",zhMain:"水平/垂直",added:"2026-12-16"},
+    {wid:311,en:"font",zh:"字体",zhMain:"字体",added:"2026-12-16"},
+    {wid:312,en:"size",zh:"尺寸（字号/大小）",zhMain:"尺寸",added:"2026-12-16"},
+    {wid:313,en:"width",zh:"宽度",zhMain:"宽度",added:"2026-12-16"},
+    {wid:314,en:"height",zh:"高度",zhMain:"高度",added:"2026-12-16"},
+    {wid:315,en:"align",zh:"对齐（水平对齐方式）",zhMain:"对齐",added:"2026-12-16"},
+    {wid:316,en:"center",zh:"居中;中心",zhMain:"居中",added:"2026-12-16"},
+    {wid:317,en:"left / right",zh:"左 / 右",zhMain:"左/右",added:"2026-12-16"},
+    {wid:318,en:"list item (li)",zh:"列表项",zhMain:"列表项",added:"2026-12-16"},
+    {wid:319,en:"image (img)",zh:"图像;图片",zhMain:"图像",added:"2026-12-16"},
+    {wid:320,en:"anchor (a)",zh:"锚点;超链接标签",zhMain:"锚点",added:"2026-12-16"},
+    {wid:321,en:"blank",zh:"空白（target=\"_blank\" 新窗口）",zhMain:"空白",added:"2026-12-16"},
+    {wid:322,en:"border",zh:"边框",zhMain:"边框",added:"2026-12-16"},
+    {wid:323,en:"top",zh:"顶端;上边框",zhMain:"顶端",added:"2026-12-16"},
+    {wid:324,en:"bottom",zh:"底端;下边框",zhMain:"底端",added:"2026-12-16"},
+    {wid:325,en:"caption",zh:"表格标题",zhMain:"表格标题",added:"2026-12-16"},
+    {wid:326,en:"span",zh:"跨度;行内包裹标签",zhMain:"跨度",added:"2026-12-16"},
+    {wid:327,en:"form",zh:"表单（收集用户输入）",zhMain:"表单",added:"2026-12-16"},
+    {wid:328,en:"action",zh:"表单提交地址;动作",zhMain:"提交地址",added:"2026-12-16"},
+    {wid:329,en:"option",zh:"下拉选项（select 里的项）",zhMain:"选项",added:"2026-12-16"},
   ]},
 ];
 
@@ -1341,7 +1400,40 @@ const MEM = {
   265:"order_item 订单项：一笔订单买多种商品，就拆成多行订单项。",
   267:"price 单价；金额一律用 DECIMAL，不用 FLOAT 防误差。",
   268:"stock 库存：店里还剩几件。",
-  269:"quantity 数量：这一单这一行买了几件。"
+  269:"quantity 数量：这一单这一行买了几件。",
+  274:"authority（权威）+ ative → 权威的；权威 DNS 域名最终解析到的那台服务器。",
+  275:"fire（火）+ wall（墙）→ 防火墙，按规则放行或拦截报文。",
+  276:"pack（包裹）+ et → 数据包，网络里传输的一个报文单位。",
+  277:"soft 软；soft link 软链接，类似 Windows 快捷方式，ln -s 创建。",
+  278:"exe（可执行文件 .exe）→ execute 执行运行程序/命令。",
+  280:"disk 磁盘；df -h 看磁盘可用空间。",
+  281:"shadow 影子；/etc/shadow 存加密后的影子口令，替代明文 /etc/passwd。",
+  283:"avail（有用）+ able → 可用的：磁盘空间、软件包是否可用。",
+  284:"owner 所有者；ls -l 第三列就是文件属主 owner。",
+  285:"privi（私人）+ lege → 特权/权限；sudo 提权获取额外 privilege。",
+  288:"-v / --verbose 给命令开详细输出模式，冗长但看得清每步在干啥。",
+  289:"ex（出）+ tract（拉）→ 抽出；tar 解压 extract 包。",
+  290:"environment 环境；环境变量 PATH 决定命令去哪找可执行文件。",
+  291:"profile 配置文件；/etc/profile 登录时加载的环境配置。",
+  292:"en（使）+ able（能）→ enable 启用；反义 disable 禁用。",
+  294:"repository 仓库：yum/apt 软件仓库，也指代码仓库 repo。",
+  295:"per（始终）+ man（留）→ permanent 永久的；永久生效的规则。",
+  297:"enforce 强制执行；SELinux enforcing 模式下违反策略会被拦截。",
+  298:"permissive 宽松模式：SELinux 只记录违规、不真正拦截，便于排错。",
+  299:"accept 接受/放行；iptables -j ACCEPT 让报文通过。",
+  300:"reject 拒绝；与 accept 相对，DROP 是丢弃不回包，REJECT 会回拒绝。",
+  301:"chain 链；iptables 规则链 INPUT / OUTPUT / FORWARD。",
+  305:"paragraph 段落，标签 <p>，一段文字一个 p。",
+  306:"break 打断换行；<br> 单标签，强制换行不另起段落。",
+  318:"list item 列表项，<li>，放在 ul/ol 里一条条列出来。",
+  319:"image 图像，<img>，src 给图片路径，alt 写替代文字。",
+  320:"anchor 锚，<a> 超链接；href 指向目标地址。",
+  321:"blank 空白；target=\"_blank\" 在新标签页打开链接。",
+  325:"caption 表格标题，写在 <table> 里第一行。",
+  326:"span 行内跨度标签，用来圈出一小段文字单独设样式。",
+  327:"form 表单：用 input/select/option 收集用户填写的信息。",
+  328:"action 表单提交到哪个地址；method 决定 GET 还是 POST。",
+  329:"option 选项，<select> 下拉框里的每一项就是一个 option。"
 };
 /* 📌 用法 / 语境 / 易混对照（补充说明，非助记） */
 const NOTE = {
@@ -1443,7 +1535,9 @@ const SYL = {
   203:"cer·tif·i·cate", 204:"hand·shake", 205:"Au·thor·i·ty", 222:"an·ces·tors",
   223:"re·cur·sive", 226:"over·ride",
   233:"sche·ma", 239:"can·di·date key", 240:"com·pos·ite key",
-  241:"sur·ro·gate key", 245:"time·stamp", 247:"boo·lean", 263:"cat·e·go·ry", 269:"quan·ti·ty"
+  241:"sur·ro·gate key", 245:"time·stamp", 247:"boo·lean", 263:"cat·e·go·ry", 269:"quan·ti·ty",
+  274:"au·thor·i·ta·tive", 285:"priv·i·lege", 290:"en·vi·ron·ment", 291:"pro·file",
+  294:"repos·i·to·ry", 298:"per·mis·sive", 310:"hor·i·zon·tal / ver·ti·cal", 325:"cap·tion"
 };
 /* 💻 命令 / SQL 语境例句：code 为语句，desc 为说明 */
 const EXAMPLE = {
@@ -1503,6 +1597,24 @@ const EXAMPLE = {
   268:{code:"stock INT DEFAULT 0",desc:"库存：剩余可售件数"},
   269:{code:"quantity INT",desc:"下单数量：这一行买了几件"},
   271:{code:"email VARCHAR(50) UNIQUE",desc:"邮箱列加唯一约束，不能重复注册"},
+  276:{code:"tcpdump -i eth0",desc:"在网卡 eth0 上抓取数据包"},
+  289:{code:"tar -xzf app.tar.gz",desc:"解压提取 tar.gz 安装包"},
+  294:{code:"yum repolist",desc:"列出当前可用的软件仓库"},
+  301:{code:"iptables -L INPUT",desc:"查看 INPUT 规则链上的放行/拒绝规则"},
+  305:{code:"<p>这是一段段落文字</p>",desc:"paragraph 段落标签"},
+  306:{code:"第一行<br>第二行",desc:"br 强制换行，不另起段落"},
+  307:{code:"<b>加粗文字</b>",desc:"bold 粗体标签"},
+  308:{code:"<i>斜体文字</i>",desc:"italic 斜体标签"},
+  309:{code:"<u>带下划线的文字</u>",desc:"underline 下划线标签"},
+  318:{code:"<ul><li>手机</li><li>电脑</li></ul>",desc:"list item 无序列表项"},
+  319:{code:"<img src=\"logo.png\" alt=\"网站标志\">",desc:"image 图片：src 路径，alt 替代文字"},
+  320:{code:"<a href=\"https://www.example.com\">点我跳转</a>",desc:"anchor 超链接，href 指向目标"},
+  321:{code:"<a href=\"/\" target=\"_blank\">新窗口打开</a>",desc:"_blank 在新标签页打开链接"},
+  325:{code:"<table><caption>商品清单</caption>...</table>",desc:"caption 表格标题"},
+  326:{code:"<span class=\"hl\">重点词</span>",desc:"span 行内包裹，单独设样式"},
+  327:{code:"<form action=\"/login\" method=\"post\">...</form>",desc:"form 表单收集用户输入"},
+  328:{code:"action=\"/login\"",desc:"action 决定表单提交到哪个地址"},
+  329:{code:"<select><option>手机</option><option>电脑</option></select>",desc:"option 下拉框里的每一项"}
 };
 function sylOf(w){
   if(SYL[w.wid]) return SYL[w.wid].split("·").map(s=>s.trim());
@@ -2358,6 +2470,67 @@ const QUESTIONS = [
  hint:"order 是排序关键字，和表名冲突。",
  why:[
   "ORDER BY 里的 order 是保留字，直接作表名解析时容易冲突，所以用 orders 复数或 `order` 反引号包裹；与能否存中文、查询速度无关。"
+ ]},
+/* ==================== 12-16 d24：Linux 命令补充 + HTML 基础标签 ==================== */
+{date:"d24", type:"word", q:"HTML 里表示“段落”的标签 <p>，p 是哪个单词的缩写？",
+ opts:["paragraph","program","password","property"], ans:0,
+ hint:"一段文字一个 p，p = paragraph 段落。",
+ why:[
+  "paragraph 意为段落，<p> 用来包裹一段文字；program 程序、password 密码、property 属性，都和段落无关。"
+ ]},
+{date:"d24", type:"tech", q:"想让链接在新标签页打开，<a> 标签的 target 属性应写成？",
+ opts:["target=\"_self\"","target=\"_blank\"","target=\"_new\"","target=\"top\""], ans:1,
+ hint:"blank 是空白，新开一个空白标签页。",
+ why:[
+  "target=\"_blank\" 表示在新标签页/窗口打开链接；_self 是当前页（默认），HTML 里没有 _new 这个标准值。"
+ ]},
+{date:"d24", type:"word", q:"无序列表里的每一项 <li>，li 代表的是？",
+ opts:["line item 行条目","list item 列表项","link item 链接项","long item 长条目"], ans:1,
+ hint:"li = list item，放在 ul / ol 里逐条列出。",
+ why:[
+  "list item 列表项，<ul> 无序列表、<ol> 有序列表里的每一行都是一个 <li>；其余都是拼凑的干扰项。"
+ ]},
+{date:"d24", type:"tech", q:"<form> 表单提交到哪个后端地址，由哪个属性决定？",
+ opts:["method","action","src","href"], ans:1,
+ hint:"action 是行动/提交地址，method 决定 GET 还是 POST。",
+ why:[
+  "action 属性填表单提交的目标地址（如 /login）；method 决定请求方式 GET/POST；src 用于图片脚本，href 用于超链接，都不属于表单提交地址。"
+ ]},
+{date:"d24", type:"word", q:"<select> 下拉框里的每一个可选项，使用哪个标签？",
+ opts:["option","select","label","span"], ans:0,
+ hint:"option 选项，包在 select 里一条条列出来。",
+ why:[
+  "<option> 定义下拉选项，一个 option 对应一个可选值；select 是下拉框本身，label 是文字标签，span 是行内包裹标签。"
+ ]},
+{date:"d24", type:"tech", q:"SELinux 处于哪种模式时，只记录违规行为、不真正拦截访问？",
+ opts:["enforcing 强制模式","permissive 宽松模式","disabled 关闭模式","active 活动模式"], ans:1,
+ hint:"permissive 宽容、放行观察；enforce 强制执行拦截。",
+ why:[
+  "permissive 宽松模式只记录违规日志、不拦截，便于排错；enforcing 强制模式会按策略拦截；disabled 是彻底关闭；active 不是 SELinux 模式。"
+ ]},
+{date:"d24", type:"word", q:"iptables 里 INPUT / FORWARD / OUTPUT 这些统称为规则链，对应英文是？",
+ opts:["chain 链","line 行","list 列表","route 路由"], ans:0,
+ hint:"chain 链条，规则按链组织：入站、转发、出站。",
+ why:[
+  "chain 即规则链，iptables 把规则分到 INPUT（入站）、OUTPUT（出站）、FORWARD（转发）等链上；route 是路由，和规则链不是一回事。"
+ ]},
+{date:"d24", type:"tech", q:"解压提取 tar.gz 安装包时，对应的英文动词是？",
+ opts:["extract 提取","export 导出","erase 擦除","release 释放"], ans:0,
+ hint:"ex 向外 + tract 拉 → 抽出包内文件。",
+ why:[
+  "extract 提取/抽取，tar -xzf 解压提取文件；export 是导出变量/环境，erase 是擦除，release 是释放/发行，别混。"
+ ]},
+{date:"d24", type:"word", q:"存放加密后影子口令的文件 /etc/shadow，shadow 的含义是？",
+ opts:["影子（影子口令）","阴影颜色","屏蔽文件","备用账号"], ans:0,
+ hint:"shadow 影子，口令加密后藏在影子文件里，替代明文。",
+ why:[
+  "shadow 意为影子，/etc/shadow 保存加密后的用户口令，权限比 /etc/passwd 更严格；其余三项都是字面干扰。"
+ ]},
+{date:"d24", type:"word", q:"下面哪一组是标准的反义配对？",
+ opts:["enable 启用 ↔ disable 禁用","accept 接受 ↔ chain 链","private 私有 ↔ packet 数据包","source 源 ↔ profile 配置文件"], ans:0,
+ hint:"en- 使能 ↔ dis- 取消，一对反义词。",
+ why:[
+  "enable 启用、disable 禁用是标准反义；accept 对应 reject 拒绝，private 对应 public，source 对应 destination，其余选项都凑错了对象。"
  ]}
 ];
 
@@ -2434,6 +2607,18 @@ const COMPARE = [
     ["字符串长度选型","短固定值用 CHAR；变长短串用 VARCHAR；大段文章简介用 TEXT；图片文件本体用 BLOB，小站更常见存图片路径"],
     ["约束搭配","主键 PRIMARY KEY 唯一非空；NOT NULL  必填；UNIQUE 不重复（邮箱/账号）；DEFAULT 缺省值；AUTO_INCREMENT 自增编号"],
     ["一对多建外键","「一」的一方是主表，「多」的一方放外键：班级→学生、分类→商品，外键指向主表主键"]
+  ]},
+  {title:"🌐 HTML 基础标签（12-16）", rows:[
+    ["段落 <p>","paragraph 段落；一段文字一个 p，块级独占一行"],
+    ["换行 <br>","break 强制换行；单标签，不另起段落"],
+    ["粗/斜/下划线","<b> bold 粗体、<i> italic 斜体、<u> underline 下划线"],
+    ["列表 <li>","list item 列表项；放在 <ul> 无序 / <ol> 有序里逐条列出"],
+    ["图片 <img>","image 图像；src 给路径，alt 写替代文字，单标签"],
+    ["链接 <a>","anchor 锚；href 目标地址；target=\"_blank\" 新标签页打开"],
+    ["表单 <form>","action 提交地址；method 提交方式 GET/POST；内部放 input/select"],
+    ["下拉 <option>","select 里的可选项；一个 option 对应一个值"],
+    ["行内 <span>","跨度标签，圈出一小段文字单独设样式，不换行"],
+    ["表格 <caption>","表格标题；配合 <table>、<tr> 行、<td> 列使用"]
   ]}
 ];
 
