@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-15 22:34",
+  "updated": "2026-12-16 22:34",
   "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/小红书/博客园后台本轮真实读取；掘金创作者数据页返回空壳（仅「创作者中心/回到首页」），站点风控暂不可读，保留空值不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 5768,
+  "total": 6234,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2531,
+      "views": 2536,
       "ok": true,
       "note": "后台真实读取，9 篇有效（回收站/草稿不计入）；粉丝数后台未展示"
     },
     {
       "key": "xhs",
       "name": "小红书",
-      "views": 241,
+      "views": 257,
       "ok": true,
-      "note": "笔记管理页真实读取，11 篇（含今日 Day9 新发）；粉丝数后台未展示"
+      "note": "笔记管理页真实读取，12 篇（含今日 Day10 未通过）；粉丝数后台未展示"
     },
     {
       "key": "cnblogs",
@@ -34,9 +34,9 @@
     {
       "key": "site",
       "name": "本站",
-      "views": 2996,
+      "views": 3441,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 153、UV 54"
+      "note": "阅读 · 含首页归档；今日 PV 376、UV 127"
     }
   ],
   "articles": [
@@ -47,7 +47,7 @@
       "views": {
         "csdn": 379,
         "cnblogs": 0,
-        "site": 27
+        "site": 29
       }
     },
     {
@@ -57,7 +57,7 @@
       "views": {
         "csdn": 331,
         "cnblogs": 0,
-        "site": 24
+        "site": 25
       }
     },
     {
@@ -67,7 +67,7 @@
       "views": {
         "csdn": 318,
         "cnblogs": 0,
-        "site": 51
+        "site": 53
       }
     },
     {
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 326,
         "cnblogs": 0,
-        "site": 48
+        "site": 49
       }
     },
     {
@@ -85,9 +85,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/",
       "views": {
-        "csdn": 271,
+        "csdn": 272,
         "cnblogs": 0,
-        "site": 46
+        "site": 50
       }
     },
     {
@@ -97,7 +97,7 @@
       "views": {
         "csdn": 191,
         "cnblogs": 0,
-        "site": 20
+        "site": 21
       }
     },
     {
@@ -115,7 +115,7 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/",
       "views": {
-        "csdn": 366,
+        "csdn": 370,
         "cnblogs": 0,
         "site": 24
       }
@@ -133,48 +133,23 @@
   ],
   "xhs": [
     {
-      "title": "《30+ 前端八年，我为什么报网安班》",
-      "views": 67,
-      "sub": "转行复盘"
-    },
-    {
-      "title": "《Day5 新记录：Docker 重装部署》",
-      "views": 44,
+      "title": "《Day10 新复盘：网络基础易混点》",
+      "views": 4,
       "sub": "小红书打卡"
     },
     {
-      "title": "《Day2 新雷点：SNAT 共享上网实战》",
-      "views": 32,
-      "sub": "小红书打卡"
-    },
-    {
-      "title": "《Day6 新操作：MySQL 增删查练一遍》",
-      "views": 24,
-      "sub": "小红书打卡"
-    },
-    {
-      "title": "《Day1 新发现：DNAT 端口映射通关》",
+      "title": "《Day9 新实操：云服务器搭站加固》",
       "views": 18,
       "sub": "小红书打卡"
     },
     {
-      "title": "《Day3 新坑：HTTPS 上线排三坑》",
-      "views": 15,
+      "title": "Day8 靶场：本地搭好DVWA",
+      "views": 10,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day7：Burp爆破DVWA实操》",
-      "views": 16,
-      "sub": "小红书打卡"
-    },
-    {
-      "title": "《Day4 新踩坑：裸 IP 静默加固》",
-      "views": 5,
-      "sub": "小红书打卡"
-    },
-    {
-      "title": "Day8 靶场：本地搭好DVWA",
-      "views": 6,
+      "views": 18,
       "sub": "小红书打卡"
     },
     {
@@ -183,8 +158,38 @@
       "sub": "技术长文"
     },
     {
-      "title": "《Day9 新实操：云服务器搭站加固》",
-      "views": 14,
+      "title": "《Day6 新操作：MySQL 增删查练一遍》",
+      "views": 24,
+      "sub": "小红书打卡"
+    },
+    {
+      "title": "《30+ 前端八年，我为什么报网安班》",
+      "views": 67,
+      "sub": "转行复盘"
+    },
+    {
+      "title": "《Day5 新记录：Docker 重装部署》",
+      "views": 46,
+      "sub": "小红书打卡"
+    },
+    {
+      "title": "《Day4 新踩坑：裸 IP 静默加固》",
+      "views": 5,
+      "sub": "小红书打卡"
+    },
+    {
+      "title": "《Day3 新坑：HTTPS 上线排三坑》",
+      "views": 15,
+      "sub": "小红书打卡"
+    },
+    {
+      "title": "《Day2 新雷点：SNAT 共享上网实战》",
+      "views": 32,
+      "sub": "小红书打卡"
+    },
+    {
+      "title": "《Day1 新发现：DNAT 端口映射通关》",
+      "views": 18,
       "sub": "小红书打卡"
     }
   ]
