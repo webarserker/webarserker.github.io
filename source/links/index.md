@@ -14,9 +14,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">本站 · 上山打靶，下班写码</span>
-      <span class="stage-meta">9 篇</span>
+      <span class="stage-meta">10 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
@@ -33,9 +34,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">CSDN</span>
-      <span class="stage-meta">9 篇</span>
+      <span class="stage-meta">10 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/172570703" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172318505" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172191564" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172187132" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
@@ -69,9 +71,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">9 篇</span>
+      <span class="stage-meta">10 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">容器全删重来：用 Docker 把 woniusales 从换源部署到防火墙放行</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
@@ -113,6 +116,9 @@ comments: false
 
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
+| 2026-12-16 | MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透 | 本站 | [阅读](https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/) |
+| 2026-12-16 | MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172570703) |
+| 2026-12-16 | MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23995391/mysql-group-by-only-full-group-by) |
 | 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | 本站 | [阅读](https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/) |
 | 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172318505) |
 | 2026-12-12 | MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/23953646/mysql-student-table-dml-dql-practice) |
