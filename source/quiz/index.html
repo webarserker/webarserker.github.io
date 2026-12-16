@@ -810,7 +810,8 @@ const NOTES = {
   d19:{date:"2026-12-09", title:"Linux Shell 脚本编程"},
   d20:{date:"2026-12-10", title:"Docker + 定时任务"},
   d21:{date:"2026-12-11", title:"MySQL 基础"},
-  d22:{date:"2026-12-15", title:"Redis 缓存基础"}
+  d22:{date:"2026-12-15", title:"Redis 缓存基础"},
+  d23:{date:"2026-12-16", title:"MySQL 建库建表与表设计"}
 };
 
 const WORDS = [
@@ -1073,6 +1074,48 @@ const WORDS = [
   {gid:"w12",title:"薪酬与业务词汇",items:[
     {wid:232,en:"salary",zh:"工资;薪水",zhMain:"工资",added:"2026-12-14"},
   ]},
+  {gid:"w13",title:"MySQL 建库建表与表设计",items:[
+    {wid:233,en:"schema",zh:"模式;数据库架构",zhMain:"模式/架构",added:"2026-12-16"},
+    {wid:234,en:"table",zh:"数据表",zhMain:"数据表",added:"2026-12-16"},
+    {wid:235,en:"record",zh:"记录（一行数据）",zhMain:"记录",added:"2026-12-16"},
+    {wid:237,en:"index",zh:"索引",zhMain:"索引",added:"2026-12-16"},
+    {wid:238,en:"view",zh:"视图（虚拟表）",zhMain:"视图",added:"2026-12-16"},
+    {wid:239,en:"candidate key",zh:"候选键（可作主键的列）",zhMain:"候选键",added:"2026-12-16"},
+    {wid:240,en:"composite key",zh:"联合主键（多列组成）",zhMain:"联合主键",added:"2026-12-16"},
+    {wid:241,en:"surrogate key",zh:"代理键（无业务含义的自增主键）",zhMain:"代理键",added:"2026-12-16"},
+    {wid:242,en:"CHAR",zh:"定长字符串",zhMain:"定长字符",added:"2026-12-16"},
+    {wid:243,en:"TEXT",zh:"长文本（大段文字）",zhMain:"长文本",added:"2026-12-16"},
+    {wid:244,en:"DATETIME",zh:"日期时间（年月日时分秒）",zhMain:"日期时间",added:"2026-12-16"},
+    {wid:245,en:"TIMESTAMP",zh:"时间戳（秒级时间，随时区变）",zhMain:"时间戳",added:"2026-12-16"},
+    {wid:246,en:"BLOB",zh:"二进制大对象（图片/文件）",zhMain:"二进制大对象",added:"2026-12-16"},
+    {wid:247,en:"BOOLEAN / BOOL",zh:"布尔值（真/假）",zhMain:"布尔值",added:"2026-12-16"},
+    {wid:248,en:"CREATE DATABASE",zh:"创建数据库",zhMain:"创建数据库",added:"2026-12-16"},
+    {wid:249,en:"USE",zh:"选择/切换数据库",zhMain:"切换数据库",added:"2026-12-16"},
+    {wid:250,en:"CREATE TABLE",zh:"创建数据表",zhMain:"创建数据表",added:"2026-12-16"},
+    {wid:251,en:"ALTER TABLE",zh:"修改表结构",zhMain:"修改表结构",added:"2026-12-16"},
+    {wid:252,en:"ADD COLUMN",zh:"新增一列",zhMain:"新增列",added:"2026-12-16"},
+    {wid:253,en:"MODIFY COLUMN",zh:"修改列的类型/约束",zhMain:"修改列定义",added:"2026-12-16"},
+    {wid:254,en:"DROP COLUMN",zh:"删除一列",zhMain:"删除列",added:"2026-12-16"},
+    {wid:255,en:"TRUNCATE TABLE",zh:"清空整表（DDL，自增复位）",zhMain:"清空整表",added:"2026-12-16"},
+    {wid:256,en:"RENAME TABLE",zh:"重命名数据表",zhMain:"重命名表",added:"2026-12-16"},
+    {wid:257,en:"PRIMARY KEY",zh:"主键约束（唯一且非空）",zhMain:"主键约束",added:"2026-12-16"},
+    {wid:258,en:"NOT NULL",zh:"非空约束（该列必须填值）",zhMain:"非空约束",added:"2026-12-16"},
+    {wid:259,en:"AUTO_INCREMENT",zh:"主键自增（自动 +1）",zhMain:"主键自增",added:"2026-12-16"},
+    {wid:260,en:"student",zh:"学生（表/实体）",zhMain:"学生",added:"2026-12-16"},
+    {wid:261,en:"class",zh:"班级（表/实体）",zhMain:"班级",added:"2026-12-16"},
+    {wid:262,en:"product",zh:"商品/产品（表/实体）",zhMain:"商品",added:"2026-12-16"},
+    {wid:263,en:"category",zh:"商品分类（表/实体）",zhMain:"分类",added:"2026-12-16"},
+    {wid:264,en:"order（订单）",zh:"订单（表/实体）",zhMain:"订单",added:"2026-12-16"},
+    {wid:265,en:"order_item",zh:"订单项（订单里的一行商品）",zhMain:"订单项",added:"2026-12-16"},
+    {wid:266,en:"user",zh:"用户（表/实体）",zhMain:"用户",added:"2026-12-16"},
+    {wid:267,en:"price",zh:"价格（商品单价）",zhMain:"价格",added:"2026-12-16"},
+    {wid:268,en:"stock",zh:"库存（剩余件数）",zhMain:"库存",added:"2026-12-16"},
+    {wid:269,en:"quantity",zh:"数量（购买件数）",zhMain:"数量",added:"2026-12-16"},
+    {wid:270,en:"gender",zh:"性别",zhMain:"性别",added:"2026-12-16"},
+    {wid:271,en:"email",zh:"邮箱",zhMain:"邮箱",added:"2026-12-16"},
+    {wid:272,en:"phone",zh:"电话",zhMain:"电话",added:"2026-12-16"},
+    {wid:273,en:"name",zh:"姓名/名称",zhMain:"姓名",added:"2026-12-16"},
+  ]},
 ];
 
 /* ===== 常见报错词表：en=报错英文/错误码，zhMain=中文含义，scene=什么时候会遇到 ===== */
@@ -1271,7 +1314,34 @@ const MEM = {
   224:"force 强制；rm -f 强制删除、不弹提示。",
   226:"over（覆盖）+ ride（骑）→ 覆盖、优先于。",
   227:"head 看文件前几行；对应 tail 看末尾。",
-  228:"tail 看文件末尾；tail -f 实时追踪日志。"
+  228:"tail 看文件末尾；tail -f 实时追踪日志。",
+  233:"schema 是库里面表、视图、列等结构的统称（模式）。",
+  234:"table 二维数据表：竖着看是列 column，横着看是行 record。",
+  235:"record = 一条记录 = 表里的一行 row。",
+  237:"index 像书的目录，提前排好让检索不用逐行翻；不存业务数据。",
+  238:"view 视图：把一条复杂 SELECT 存成虚拟表，本身不存数据。",
+  239:"candidate 候选人 → 候选键：能当主键的列，最后只选一个。",
+  240:"composite 复合的；composite key 多列合起来做主键，如订单号+商品号。",
+  241:"surrogate 代理的；代理键就是与业务无关的自增 id（如 student.id）。",
+  242:"CHAR 定长，不足补空格；短且长度固定（如性别 CHAR(1)）用它。",
+  243:"TEXT 长文本，存文章、简介这类大段文字。",
+  244:"DATETIME 年月日时分秒，范围 1000~9999，不随时区变。",
+  245:"TIMESTAMP 时间戳，存成秒数、随时区转换，有 2038 上限。",
+  246:"BLOB = Binary Large Object，二进制大对象，存图片/文件本体。",
+  247:"BOOLEAN 布尔：真 true/1，假 false/0。",
+  248:"CREATE DATABASE 建库，属 DDL；建完要 USE 切进去。",
+  250:"CREATE TABLE 建表，DDL；括号里逐列写 列名 类型 约束。",
+  251:"ALTER TABLE 改表结构：加列、删列、改类型都走它。",
+  255:"TRUNCATE 整表清空，属 DDL、快、自增复位；DELETE 删行属 DML。",
+  257:"PRIMARY KEY 主键：唯一标识一行，值不能重复且非空。",
+  258:"NOT NULL 非空：这列插数据时必须给值，不许留空。",
+  259:"AUTO_INCREMENT 自增：主键不传值也会自动从 1 往下 +1。",
+  262:"product 商品表；一条记录对应一件在售商品。",
+  264:"order 订单；它是 SQL 保留字，表名常写成 orders 或加反引号。",
+  265:"order_item 订单项：一笔订单买多种商品，就拆成多行订单项。",
+  267:"price 单价；金额一律用 DECIMAL，不用 FLOAT 防误差。",
+  268:"stock 库存：店里还剩几件。",
+  269:"quantity 数量：这一单这一行买了几件。"
 };
 /* 📌 用法 / 语境 / 易混对照（补充说明，非助记） */
 const NOTE = {
@@ -1334,7 +1404,22 @@ const NOTE = {
   220:"session 会话：一次连续的登录/访问过程。",
   223:"recursive 递归；ls -R 递归遍历所有子目录。",
   224:"force 强制；rm -f 不提示直接删除，务必慎用。",
-  226:"override 覆盖/优先：新配置覆盖默认值。"
+  226:"override 覆盖/优先：新配置覆盖默认值。",
+  235:"record 与 row 同义（一行）；field 与 column 同义（一列）。",
+  237:"索引加快查询，但会拖慢插入/更新；不是越多越好，常检索的列才建。",
+  238:"视图不存真实数据，查询时再去基表取；改视图最终改的还是基表。",
+  242:"CHAR 定长、VARCHAR 变长；TEXT 用于超长文本，三者按长度选用。",
+  244:"DATETIME 范围大、不随时区；TIMESTAMP 随时区转换且有 2038 年限。",
+  246:"BLOB 存文件二进制本体；小站更常见的做法是存图片路径字符串。",
+  248:"建库后必须 USE 库名 切进去，否则建表会报 No database selected。",
+  255:"TRUNCATE 属 DDL、不可回滚、自增复位；DELETE 属 DML、可带 where、自增不归零。",
+  257:"一张表只能有一个主键，但可以有多个 UNIQUE 唯一键。",
+  258:"NOT NULL 列插入时不给值又没默认值，会报 1364 Field doesn't have a default value。",
+  259:"自增列必须是主键或唯一键；一般用在无业务含义的代理 id 上。",
+  264:"order 是 SQL 保留字，直接当表名容易报错，建议用 orders 或 `order`。",
+  267:"price 单价用 DECIMAL(M,D)；FLOAT/DOUBLE 是浮点，存金额会有精度误差。",
+  268:"stock 是库存剩余量；269 quantity 是本次购买数量，两个概念别混。",
+  271:"邮箱常配 UNIQUE 约束保证一人一邮箱；VARCHAR(50) 足够放普通邮箱。"
 };
 function memOf(wid){ return MEM[wid]||""; }
 function noteOf(wid){ return NOTE[wid]||""; }
@@ -1356,7 +1441,9 @@ const SYL = {
   179:"syn·chro·nized", 184:"da·ta·gram", 186:"re·sponse", 192:"User·Agent",
   194:"un·au·thor·ized", 195:"For·bid·den", 196:"In·ter·nal",
   203:"cer·tif·i·cate", 204:"hand·shake", 205:"Au·thor·i·ty", 222:"an·ces·tors",
-  223:"re·cur·sive", 226:"over·ride"
+  223:"re·cur·sive", 226:"over·ride",
+  233:"sche·ma", 239:"can·di·date key", 240:"com·pos·ite key",
+  241:"sur·ro·gate key", 245:"time·stamp", 247:"boo·lean", 263:"cat·e·go·ry", 269:"quan·ti·ty"
 };
 /* 💻 命令 / SQL 语境例句：code 为语句，desc 为说明 */
 const EXAMPLE = {
@@ -1391,6 +1478,31 @@ const EXAMPLE = {
   230:{code:"emp.deptno corresponds to dept.deptno",desc:"两表字段一一对应，作为连接依据"},
   231:{code:"deptno = department number",desc:"部门号；同类 empno=员工编号，mgr=上级编号"},
   232:{code:"SELECT ename, salary FROM emp;",desc:"salary 指员工工资；单笔卖货金额用 amount，别混"},
+  234:{code:"CREATE TABLE product(id INT, name VARCHAR(40), price DECIMAL(10,2));",desc:"商品表：一行商品就是一条 record"},
+  235:{code:"INSERT INTO student(name,age) VALUES('Tom',20);",desc:"插入一条学生记录（一行 record）"},
+  237:{code:"CREATE INDEX idx_name ON product(name);",desc:"给商品名建索引，按名字检索更快"},
+  238:{code:"CREATE VIEW v_cheap AS SELECT * FROM product WHERE price < 100;",desc:"把「低价商品」查询存成视图，不存真实数据"},
+  240:{code:"PRIMARY KEY(order_id, product_id)",desc:"订单项联合主键：订单号 + 商品号共同确定一行"},
+  248:{code:"CREATE DATABASE shop DEFAULT CHARSET utf8mb4;",desc:"创建商城数据库并指定字符集"},
+  249:{code:"USE shop;",desc:"切换到 shop 库，之后建表都建在这个库里"},
+  250:{code:"CREATE TABLE student(id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(20), age INT, gender CHAR(1));",desc:"学生表：主键自增，含姓名、年龄、性别"},
+  251:{code:"ALTER TABLE product ADD COLUMN stock INT DEFAULT 0;",desc:"给商品表补一个库存列"},
+  252:{code:"ALTER TABLE student ADD COLUMN email VARCHAR(50);",desc:"学生表新增邮箱列"},
+  253:{code:"ALTER TABLE product MODIFY COLUMN price DECIMAL(10,2);",desc:"把单价列改成定点小数类型"},
+  255:{code:"TRUNCATE TABLE order_item;",desc:"清空订单项整表，自增编号复位"},
+  257:{code:"PRIMARY KEY (id)",desc:"主键：唯一且非空，一表一个"},
+  258:{code:"name VARCHAR(20) NOT NULL",desc:"姓名列不允许留空"},
+  259:{code:"id INT AUTO_INCREMENT PRIMARY KEY",desc:"主键自增：插入不传 id 也会自动 +1"},
+  260:{code:"student(id, name, age, gender, class_id)",desc:"学生表字段；class_id 关联班级表"},
+  261:{code:"class(id, class_name)  ←  student.class_id → class.id",desc:"一个班级对应多名学生，一对多"},
+  262:{code:"product(id, name, price, stock, category_id)",desc:"商品表；category_id 关联分类表"},
+  263:{code:"category(id, category_name)",desc:"商品分类表：手机 / 服饰 / 食品等"},
+  264:{code:"`order`(id, user_id, create_time, total)",desc:"订单表；order 是保留字，表名常用 orders 或加反引号"},
+  265:{code:"order_item(id, order_id, product_id, quantity)",desc:"订单项：记某笔订单里买了哪种商品、几件"},
+  267:{code:"price DECIMAL(10,2)",desc:"商品单价用定点小数，避免浮点误差"},
+  268:{code:"stock INT DEFAULT 0",desc:"库存：剩余可售件数"},
+  269:{code:"quantity INT",desc:"下单数量：这一行买了几件"},
+  271:{code:"email VARCHAR(50) UNIQUE",desc:"邮箱列加唯一约束，不能重复注册"},
 };
 function sylOf(w){
   if(SYL[w.wid]) return SYL[w.wid].split("·").map(s=>s.trim());
@@ -2143,6 +2255,109 @@ const QUESTIONS = [
  hint:"PING→PONG 探活；DBSIZE 计数；FLUSHDB 清当前库，FLUSHALL 清所有库。",
  why:[
   "PING 探测服务、通了回 PONG；AUTH 校验密码；DBSIZE 返回当前库 key 数量；FLUSHDB 删当前库所有 key，FLUSHALL 删所有库；INFO 看服务器信息；SAVE/BGSAVE 保存持久化；MONITOR 实时打印收到的命令，调试用；高危命令生产慎用。"
+ ]},
+/* ==================== 12-16 d23 建库建表与表设计 ==================== */
+{date:"d23", type:"tech", q:"创建一个名为 shop、字符集 utf8mb4 的数据库，正确语句是？",
+ opts:["CREATE DATABASE shop DEFAULT CHARSET utf8mb4;","CREATE TABLE shop;","INSERT INTO shop;","USE shop;"], ans:0,
+ hint:"建库用 CREATE DATABASE；USE 只是切换进去，不负责建。",
+ why:[
+  "CREATE DATABASE 库名 DEFAULT CHARSET 字符集 是 DDL 建库语句；CREATE TABLE 是建表，INSERT 是插数据，USE 是切换已存在的库。"
+ ]},
+{date:"d23", type:"tech", q:"建好数据库之后，要在这个库里建表，第一步应该先？",
+ opts:["USE shop; 切换到该数据库","DROP DATABASE shop; 删掉重建","CREATE TABLE shop;","GRANT shop;"], ans:0,
+ hint:"不 USE 切库就建表，会报 No database selected。",
+ why:[
+  "建库后必须 USE 库名 进入目标库，之后的 CREATE TABLE 才会建在这个库里；DROP DATABASE 是删库，GRANT 是授权。"
+ ]},
+{date:"d23", type:"tech", q:"设计 student 学生表，下列字段中最适合做主键的是？",
+ opts:["id（学号，自增）","name 姓名","age 年龄","gender 性别"], ans:0,
+ hint:"主键要唯一、非空、且不随业务变化。",
+ why:[
+  "id 自增编号与业务无关、唯一且不变，是典型代理键；姓名可能重名，年龄、性别会随时间变化，都不适合做主键。"
+ ]},
+{date:"d23", type:"tech", q:"商品表 product 的单价 price 应选用哪种类型，以避免浮点精度误差？",
+ opts:["DECIMAL(10,2)","FLOAT","DOUBLE","INT"], ans:0,
+ hint:"金额用定点小数；浮点类型存钱会出现看不见的误差。",
+ why:[
+  "DECIMAL(M,D) 定点精确，适合存单价、金额；FLOAT/DOUBLE 是二进制浮点，累加后可能有误差；INT 不能存小数价格。"
+ ]},
+{date:"d23", type:"tech", q:"商品库存 stock（剩余可售件数）最合适的数据类型是？",
+ opts:["INT","DECIMAL(10,2)","TEXT","BLOB"], ans:0,
+ hint:"件数是整数，用整型即可。",
+ why:[
+  "库存是整数件数，用 INT；DECIMAL 用于金额小数，TEXT 存长文本，BLOB 存二进制文件，都不适合库存。"
+ ]},
+{date:"d23", type:"tech", q:"订单要记录「这一行买的是哪一件商品」，正确的表间关联做法是？",
+ opts:["在订单/订单项里放 product_id 外键，指向商品表主键","把商品名称整段复制进订单表","在商品表里放订单号字段","用一段手写备注文字记录关联"], ans:0,
+ hint:"关联靠外键指向另一表主键，不靠复制文字。",
+ why:[
+  "订单项放 product_id 外键引用 product.id，改商品名时只改一处；复制名称会冗余且不一致，手写备注无法做关联查询和约束。"
+ ]},
+{date:"d23", type:"tech", q:"一个班级 class 对应多名学生 student（一对多），班级关联字段应放在哪张表？",
+ opts:["放在多的一方 student 里（class_id）","放在一的一方 class 里","两张表都放同一份","一对多不需要外键"], ans:0,
+ hint:"一对多：外键放在「多」的那一方。",
+ why:[
+  "一对多关系里，外键放在多的一方：student.class_id 指向 class.id；若放班级表，一个班级对应多名学生时单字段存不下多个学号。"
+ ]},
+{date:"d23", type:"tech", q:"学生表要求姓名必须填写、不允许留空，name 列应加哪个约束？",
+ opts:["NOT NULL","UNIQUE","AUTO_INCREMENT","CHECK"], ans:0,
+ hint:"不许空着不填 = 非空约束。",
+ why:[
+  "NOT NULL 限定该列必须给值；UNIQUE 是唯一不重复，AUTO_INCREMENT 是自增，CHECK 是自定义条件检查，都不负责「不能为空」。"
+ ]},
+{date:"d23", type:"tech", q:"注册时一个邮箱只能被使用一次，email 列应加哪个约束？",
+ opts:["UNIQUE","NOT NULL","DEFAULT","FOREIGN KEY"], ans:0,
+ hint:"不允许重复 = 唯一约束。",
+ why:[
+  "UNIQUE 保证该列值不重复，适合邮箱、账号；NOT NULL 只管不能为空，DEFAULT 给默认值，FOREIGN KEY 是表间关联。"
+ ]},
+{date:"d23", type:"tech", q:"学生表主键 id 希望插入时不用手填、自动从 1 往下编号，应加？",
+ opts:["AUTO_INCREMENT","UNIQUE","NOT NULL","DEFAULT 0"], ans:0,
+ hint:"自动 +1 编号就是自增。",
+ why:[
+  "AUTO_INCREMENT 自增列不传值也会自动递增编号；UNIQUE/ NOT NULL 只保证唯一非空，DEFAULT 0 只是固定默认值，都不会自动增长。"
+ ]},
+{date:"d23", type:"tech", q:"下列字段与数据类型搭配最合理的是？",
+ opts:["简介内容用 TEXT；头像文件本体用 BLOB；生日用 DATE；邮箱用 VARCHAR","简介用 INT；头像用 DATE；生日用 BLOB；邮箱用 TEXT","简介用 BLOB；头像用 TEXT；生日用 INT；邮箱用 CHAR(1)","所有字段统一用 VARCHAR 即可，不必区分"], ans:0,
+ hint:"长文本、二进制、日期、字符串各用其型。",
+ why:[
+  "文章简介用 TEXT，图片/文件本体用 BLOB，生日用 DATE，邮箱等短字符串用 VARCHAR；INT 不能存文字，日期不能用 BLOB/INT 硬凑，全用 VARCHAR 会丢掉类型约束与检索能力。"
+ ]},
+{date:"d23", type:"tech", q:"订单项 order_item 中，同一订单可买多种商品，一种商品也可出现在多个订单里，最适合的主键是？",
+ opts:["联合主键 (order_id, product_id)","单独用商品名 name 做主键","只用 quantity 数量做主键","不需要主键"], ans:0,
+ hint:"单字段都不能唯一确定一行，就用多列组合。",
+ why:[
+  "订单号 + 商品号合起来才能唯一确定一条订单项，即复合/联合主键；商品名可能重复、数量不唯一，都不能当主键；表必须有主键保证行可定位。"
+ ]},
+{date:"d23", type:"word", q:"术语 record 在数据表中指的是？",
+ opts:["一条记录（一行数据）","一列字段","一个索引","一个视图"], ans:0,
+ hint:"record 与 row 同义。",
+ why:[
+  "record = 记录 = 表里的一行；column/field 是一列，index 是索引，view 是视图，别和行概念混淆。"
+ ]},
+{date:"d23", type:"word", q:"术语 view（视图）的本质是？",
+ opts:["一条保存下来的 SELECT 查询，是虚拟表","一张真实存放数据的物理表","一个加速检索的索引文件","一种数据库备份文件"], ans:0,
+ hint:"视图不存数据，存的是查询定义。",
+ why:[
+  "view 视图把一条复杂 SELECT 命名保存，查询时再去基表取数据，本身不存真实记录；物理表、索引、备份都不是视图。"
+ ]},
+{date:"d23", type:"tech", q:"给已有商品表 product 增加一个库存列 stock，正确语句是？",
+ opts:["ALTER TABLE product ADD COLUMN stock INT DEFAULT 0;","CREATE TABLE product(stock INT);","UPDATE product SET stock=0;","DROP COLUMN stock ON product;"], ans:0,
+ hint:"给老表加列用 ALTER TABLE … ADD COLUMN。",
+ why:[
+  "改表结构加列走 ALTER TABLE 表 ADD COLUMN 列 类型；CREATE TABLE 是新建表，UPDATE 是改数据行，DROP COLUMN 是删列且语法方向反了。"
+ ]},
+{date:"d23", type:"tech", q:"要把 order_item 订单项整表清空，并让自增编号重新从 1 开始，应使用？",
+ opts:["TRUNCATE TABLE order_item;","DELETE FROM order_item;","DROP TABLE order_item;","UPDATE order_item SET id=0;"], ans:0,
+ hint:"整表清空且复位自增用 TRUNCATE。",
+ why:[
+  "TRUNCATE 属 DDL，整表清空、速度快、自增复位；DELETE 属 DML 逐行删、自增不归零；DROP 会把表结构一起删掉；UPDATE 不能重置编号。"
+ ]},
+{date:"d23", type:"word", q:"为什么订单表常命名为 orders，或给 order 加上反引号？",
+ opts:["order 是 SQL 保留关键字，直接当表名容易语法报错","order 这张表不能存中文","order 是系统隐藏表不能用","叫 orders 查询速度会更快"], ans:0,
+ hint:"order 是排序关键字，和表名冲突。",
+ why:[
+  "ORDER BY 里的 order 是保留字，直接作表名解析时容易冲突，所以用 orders 复数或 `order` 反引号包裹；与能否存中文、查询速度无关。"
  ]}
 ];
 
@@ -2207,6 +2422,18 @@ const COMPARE = [
     ["分组统计 vs 全局聚合","要每组的人数/平均用 GROUP BY；只要一个总数（如全员平均）直接聚合，不分组"],
     ["HAVING 触发信号","筛聚合结果（人数>2、平均工资>1500）用 HAVING；筛行内条件（工资、年份、姓名长度）用 WHERE"],
     ["字符长度函数","按字符数用 CHAR_LENGTH(name)=2（中文一字算1）；LENGTH 按字节算，中文为3，别用错"]
+  ]},
+  {title:"🗂️ 建表建模场景（12-16）", rows:[
+    ["学生表 student","id 主键自增；name 姓名 VARCHAR+NOT NULL；age 年龄 INT；gender 性别 CHAR(1)；class_id 外键关联班级表"],
+    ["班级表 class","id 主键；class_name 班级名；一个班级对应多名学生（一对多），外键放在 student 一方"],
+    ["商品表 product","id 主键；name 商品名；price 单价 DECIMAL(10,2)；stock 库存 INT；category_id 外键关联分类表"],
+    ["分类表 category","id 主键；category_name 分类名；一个分类下有多件商品，外键放在 product 一方"],
+    ["订单表 order / orders","id 主键；user_id 下单用户；create_time 下单时间；total 订单总额；order 是保留字，表名用 orders 或加反引号"],
+    ["订单项 order_item","id 主键；order_id 订单号；product_id 商品号；quantity 数量；联合主键 (order_id, product_id) 唯一确定一行"],
+    ["金额字段选型","单价/总额用 DECIMAL(M,D) 定点小数；不要用 FLOAT/DOUBLE，浮点累加会有精度误差"],
+    ["字符串长度选型","短固定值用 CHAR；变长短串用 VARCHAR；大段文章简介用 TEXT；图片文件本体用 BLOB，小站更常见存图片路径"],
+    ["约束搭配","主键 PRIMARY KEY 唯一非空；NOT NULL  必填；UNIQUE 不重复（邮箱/账号）；DEFAULT 缺省值；AUTO_INCREMENT 自增编号"],
+    ["一对多建外键","「一」的一方是主表，「多」的一方放外键：班级→学生、分类→商品，外键指向主表主键"]
   ]}
 ];
 
