@@ -3481,7 +3481,7 @@ function renderWordCard(){
       }
       return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
     }).join("");
-    stage.innerHTML=`<div class="word-question">${esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
+    stage.innerHTML=`<div class="word-question">${dir==="zh" ? qText : esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
     stage.querySelectorAll(".opt").forEach(el=>{
       el.onclick=(e)=>{
         if(answered) return;
