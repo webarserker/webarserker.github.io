@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.29</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.30</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3041,6 +3041,7 @@ function bindTagCloud(box, selKey, rerender){
 }
 
 const $ = id => document.getElementById(id);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 /* ===================== 视图切换 ===================== */
 const VIEW_KEY="sn_view_v1";
@@ -3158,30 +3159,30 @@ function renderCards(){
       body=`<div class="opts">`+q.opts.map((op,k)=>{
         const done=answers[q._id]!==undefined; let mark="";
         if(done&&!examMode){ if(k===q.ans) mark="correct"; else if(k===answers[q._id]) mark="wrong"; }
-        return `<div class="opt ${done&&!examMode?"disabled":""} ${mark}" data-id="${q._id}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+        return `<div class="opt ${done&&!examMode?"disabled":""} ${mark}" data-id="${q._id}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
       }).join("")+`</div>`;
     }else{
       const revealed=dictSelf[q._id]!==undefined;
       body=`<textarea id="ta-${q._id}" placeholder="凭记忆写出答案要点 / 命令，写完点「对照参考答案」…" ${revealed?"disabled":""}></textarea>
         <div class="actions"><button type="button" class="linkbtn" data-act="reveal" data-id="${q._id}">📖 对照参考答案</button></div>
-        <div class="box why" id="ref-${q._id}" style="display:none"><span class="lab">参考答案：${"ABCD"[q.ans]}. ${q.opts[q.ans]}</span><div>${q.why.map(p=>`<p>${p}</p>`).join("")}</div></div>
+        <div class="box why" id="ref-${q._id}" style="display:none"><span class="lab">参考答案：${"ABCD"[q.ans]}. ${esc(q.opts[q.ans])}</span><div>${q.why.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
         <div class="selfeval" id="eval-${q._id}" style="display:${revealed?"flex":"none"}">
           <button type="button" class="btn btn-primary" data-eval="ok" data-id="${q._id}">✅ 掌握了</button>
           <button type="button" class="btn btn-warn" data-eval="no" data-id="${q._id}">❌ 还不会</button>
         </div>`;
     }
-    const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
+    const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${esc(p)}</p>`).join(""):esc(q.why);
     const showWhy=curMode==="choice";
     card.innerHTML=`
       <div class="top"><span class="qno">第 ${idx+1} 题</span><span>${typeTag} <span class="tag">${NOTES[q.date].date}</span></span></div>
-      <div class="qtext">${q.q}</div>${body}
+      <div class="qtext">${esc(q.q)}</div>${body}
       <div class="actions">
         <button type="button" class="linkbtn" data-act="hint" data-id="${q._id}">💡 提示</button>
         ${showWhy?`<button type="button" class="linkbtn" data-act="why" data-id="${q._id}">📖 看解析</button>`:""}
         <button type="button" class="linkbtn" data-act="ask" data-id="${q._id}">🤖 问豆包（复制题干）</button>
         <button type="button" class="linkbtn ${isFav("q_"+q._id)?"":"fav-off"}" data-act="fav" data-id="${q._id}">${isFav("q_"+q._id)?"⭐ 已收藏":"☆ 收藏"}</button>
       </div>
-      <div class="box" id="hint-${q._id}" style="display:none"><span class="lab">提示</span>${q.hint}</div>
+      <div class="box" id="hint-${q._id}" style="display:none"><span class="lab">提示</span>${esc(q.hint)}</div>
       ${showWhy?`<div class="box why" id="why-${q._id}" style="display:none"><span class="lab">解析</span>${whyHtml}</div>`:""}`;
     wrap.appendChild(card);
   });
@@ -3471,9 +3472,9 @@ function renderWordCard(){
         if(op===opts[ans]) mark="correct";
         else if(pick&&op===pick) mark="wrong";
       }
-      return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+      return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
     }).join("");
-    stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
+    stage.innerHTML=`<div class="word-question">${esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
     stage.querySelectorAll(".opt").forEach(el=>{
       el.onclick=(e)=>{
         if(answered) return;
@@ -3674,9 +3675,9 @@ function renderErrCard(){
   const answered=eAnswered[w.eid]!==undefined;
   const safe=w.en.replace(/'/g,"\\'");
   if(!eFlipped){
-    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="front"><span class="err-code">${w.en} <button type="button" class="speak-btn" title="朗读报错" onclick="event.stopPropagation();speakWord('${safe}')">🔊</button></span></div><div class="hint">点卡片翻面看释义与触发场景</div></div>`;
+    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="front"><span class="err-code">${esc(w.en)} <button type="button" class="speak-btn" title="朗读报错" onclick="event.stopPropagation();speakWord('${safe}')">🔊</button></span></div><div class="hint">点卡片翻面看释义与触发场景</div></div>`;
   } else {
-    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="back"><b>${w.zhMain}</b><div class="scene">📍 触发场景：${w.scene}</div></div><div class="hint">${w.en}</div></div>`;
+    stage.innerHTML=`<div class="flash-card" id="errCard"><div class="back"><b>${esc(w.zhMain)}</b><div class="scene">📍 触发场景：${esc(w.scene)}</div></div><div class="hint">${esc(w.en)}</div></div>`;
   }
   $("errCard").onclick=()=>{ eFlipped=!eFlipped; renderErrCard(); };
   nav.innerHTML="";
@@ -3817,9 +3818,9 @@ function renderCmdQuiz(){
       if(op===opts[ans]) mark="correct";
       else if(pick&&op===pick) mark="wrong";
     }
-    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
   }).join("");
-  stage.innerHTML=`<div class="word-question">${qText}</div><div class="word-sub">${sub}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="cFb"></div><div id="cDetail"></div>`;
+  stage.innerHTML=`<div class="word-question">${esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="cFb"></div><div id="cDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
     el.onclick=(e)=>{
       if(answered) return;
@@ -3925,9 +3926,9 @@ function renderNetQuiz(){
       if(k===q.ans) mark="correct";
       else if(pick===k) mark="wrong";
     }
-    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${op}</span></div>`;
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
   }).join("");
-  stage.innerHTML=`<div class="word-question">${q.q}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="nFb"></div><div id="nDetail"></div>`;
+  stage.innerHTML=`<div class="word-question">${esc(q.q)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="nFb"></div><div id="nDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
     el.onclick=(e)=>{
       if(answered) return;
