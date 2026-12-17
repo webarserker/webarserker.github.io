@@ -1,42 +1,42 @@
 {
-  "updated": "2026-12-16 22:34",
-  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/小红书/博客园后台本轮真实读取；掘金创作者数据页返回空壳（仅「创作者中心/回到首页」），站点风控暂不可读，保留空值不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 6234,
+  "updated": "2026-12-17 22:30",
+  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/小红书/博客园后台本轮真实读取；掘金创作者数据页返回空壳（站点风控），暂不可读，保留空值不计入总数。所有数字均为真实抓取，未估算注水。",
+  "total": 6752,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2536,
+      "views": 2694,
       "ok": true,
-      "note": "后台真实读取，9 篇有效（回收站/草稿不计入）；粉丝数后台未展示"
+      "note": "后台真实读取，10 篇有效（回收站/草稿不计）；总粉丝数 0"
     },
     {
       "key": "xhs",
       "name": "小红书",
-      "views": 257,
+      "views": 278,
       "ok": true,
-      "note": "笔记管理页真实读取，12 篇（含今日 Day10 未通过）；粉丝数后台未展示"
+      "note": "笔记管理页真实读取，13 篇；粉丝数 1、关注数 20"
     },
     {
       "key": "cnblogs",
       "name": "博客园",
       "views": 0,
       "ok": true,
-      "note": "后台可读，9 篇阅读与评论计数均为 0"
+      "note": "后台可读，10 篇阅读与评论计数均为 0"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "站点风控（页面空壳/访问异常），暂无法读取"
+      "note": "站点风控（创作者数据页空壳/主页数据不全），暂无法读取"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 3441,
+      "views": 3780,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 376、UV 127"
+      "note": "阅读 · 含首页归档；今日 PV 335、UV 154"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 379,
+        "csdn": 380,
         "cnblogs": 0,
-        "site": 29
+        "site": 44
       }
     },
     {
@@ -57,7 +57,7 @@
       "views": {
         "csdn": 331,
         "cnblogs": 0,
-        "site": 25
+        "site": 31
       }
     },
     {
@@ -65,9 +65,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 318,
+        "csdn": 320,
         "cnblogs": 0,
-        "site": 53
+        "site": 55
       }
     },
     {
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 326,
         "cnblogs": 0,
-        "site": 49
+        "site": 53
       }
     },
     {
@@ -87,7 +87,7 @@
       "views": {
         "csdn": 272,
         "cnblogs": 0,
-        "site": 50
+        "site": 51
       }
     },
     {
@@ -97,7 +97,7 @@
       "views": {
         "csdn": 191,
         "cnblogs": 0,
-        "site": 21
+        "site": 28
       }
     },
     {
@@ -107,7 +107,7 @@
       "views": {
         "csdn": 170,
         "cnblogs": 0,
-        "site": 22
+        "site": 25
       }
     },
     {
@@ -115,9 +115,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/",
       "views": {
-        "csdn": 370,
+        "csdn": 372,
         "cnblogs": 0,
-        "site": 24
+        "site": 26
       }
     },
     {
@@ -125,16 +125,31 @@
       "date": "2026-12-12",
       "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
       "views": {
-        "csdn": 179,
+        "csdn": 182,
         "cnblogs": 0,
-        "site": 47
+        "site": 48
+      }
+    },
+    {
+      "title": "MySQL 聚合查询报 1140/1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透",
+      "date": "2026-12-16",
+      "url": "https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/",
+      "views": {
+        "csdn": 150,
+        "cnblogs": 0,
+        "site": 9
       }
     }
   ],
   "xhs": [
     {
+      "title": "《Day11 新踩坑：聚合查询1055排坑》",
+      "views": 3,
+      "sub": "小红书打卡"
+    },
+    {
       "title": "《Day10 新复盘：网络基础易混点》",
-      "views": 4,
+      "views": 7,
       "sub": "小红书打卡"
     },
     {
@@ -144,12 +159,12 @@
     },
     {
       "title": "Day8 靶场：本地搭好DVWA",
-      "views": 10,
+      "views": 14,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day7：Burp爆破DVWA实操》",
-      "views": 18,
+      "views": 20,
       "sub": "小红书打卡"
     },
     {
@@ -164,32 +179,32 @@
     },
     {
       "title": "《30+ 前端八年，我为什么报网安班》",
-      "views": 67,
+      "views": 68,
       "sub": "转行复盘"
     },
     {
       "title": "《Day5 新记录：Docker 重装部署》",
-      "views": 46,
+      "views": 49,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day4 新踩坑：裸 IP 静默加固》",
-      "views": 5,
+      "views": 6,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day3 新坑：HTTPS 上线排三坑》",
-      "views": 15,
+      "views": 17,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day2 新雷点：SNAT 共享上网实战》",
-      "views": 32,
+      "views": 33,
       "sub": "小红书打卡"
     },
     {
       "title": "《Day1 新发现：DNAT 端口映射通关》",
-      "views": 18,
+      "views": 19,
       "sub": "小红书打卡"
     }
   ]
