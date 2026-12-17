@@ -290,7 +290,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.30</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.31</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3103,6 +3103,13 @@ function shuffle(arr){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
+/* 洗牌选择题选项顺序，并重算正确答案下标；同步回原始题对象，保证点击判定一致 */
+function shuffleQOpts(q){
+  const correct=q.opts[q.ans];
+  const opts=shuffle(q.opts.slice());
+  q.opts=opts; q.ans=opts.indexOf(correct);
+  if(q._id!=null && QUESTIONS[q._id]){ QUESTIONS[q._id].opts=opts; QUESTIONS[q._id].ans=q.ans; }
+}
 
 function poolQuestions(){
   const type=$("typeSelect").value;
@@ -3126,7 +3133,7 @@ function poolQuestions(){
 function pickBatch(sizeOverride){
   const pool=poolQuestions();
   const size=sizeOverride||Math.min(parseInt($("batchSize").value),pool.length);
-  batch=shuffle(pool).slice(0,size);
+  batch=shuffle(pool).slice(0,size).map(q=>{shuffleQOpts(q);return q;});
   answers={}; dictSelf={};
 }
 
@@ -3916,6 +3923,7 @@ function renderNetQuiz(){
     return;
   }
   const q=nPool[nIdx];
+  if(!q._optShuffled){ const correct=q.opts[q.ans]; const opts=shuffle(q.opts.slice()); q.opts=opts; q.ans=opts.indexOf(correct); q._optShuffled=true; }
   prog.textContent=`${nIdx+1} / ${nPool.length} · 网络基础`;
   const answered=nAnswered[q.nid]!==undefined;
   const optsHtml=q.opts.map((op,k)=>{
