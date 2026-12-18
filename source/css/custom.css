@@ -2478,3 +2478,48 @@ body.stage-modal-open {
   /* GitHub 品牌色被主题写进内联 style，压在深色头图上看不清，这里用 !important 提亮成浅色 */
   #page-header #site_social_icons a[title="GitHub"] i { color: #fff !important; }
 }
+
+/* ===== 文章目录锚点：避开顶部固定导航（60px），跳转后标题不被盖住 ===== */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  scroll-margin-top: 76px;
+  scroll-behavior: smooth;
+}
+
+/* ===== 手机端长文目录抽屉：可滚动、行距舒适、当前章节高亮 ===== */
+@media screen and (max-width: 768px) {
+  #aside-content #card-toc .toc-content {
+    max-height: 62vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 6px;
+  }
+  #card-toc .toc-item {
+    line-height: 1.5;
+    margin: 2px 0;
+  }
+  #card-toc .toc-link {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  #card-toc .toc-child .toc-link { padding-left: 20px; }
+  #card-toc .toc-child .toc-child .toc-link { padding-left: 32px; }
+  #card-toc .toc-link.active {
+    background: rgba(255, 171, 107, 0.16);
+    color: #ff7a3d;
+    font-weight: 600;
+  }
+  /* 右下浮动目录按钮在手机端保持醒目可见 */
+  #mobile-toc-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+}
