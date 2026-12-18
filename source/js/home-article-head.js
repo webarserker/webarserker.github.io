@@ -60,6 +60,29 @@ document.addEventListener('DOMContentLoaded', function () {
     '<span class="home-rail-end-arrow"><i class="fas fa-arrow-right"></i></span>';
   list.appendChild(end);
 
+  // 分页：缺锚点的页码 / 前后页链接补 #content-inner，避免回首页刷新后停在页面最顶部
+  var pagerBox = document.getElementById('pagination');
+  if (pagerBox) {
+    Array.prototype.forEach.call(pagerBox.querySelectorAll('a.page-number, a.extend'), function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href && href.indexOf('#') === -1) a.setAttribute('href', href + '#content-inner');
+    });
+
+    // 从分页跳进来（URL 带 #content-inner）：落到文章列表顶部；
+    // 懒加载图片撑开高度后再校正几次，避免两页内容高度不同带来的抖动
+    if (location.hash === '#content-inner') {
+      function settleList() {
+        var target = document.getElementById('recent-posts') || document.getElementById('content-inner');
+        if (!target) return;
+        var top = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo(0, top);
+      }
+      window.addEventListener('load', settleList);
+      setTimeout(settleList, 300);
+      setTimeout(settleList, 700);
+    }
+  }
+
 
   // 滚过标头就淡出，别一直杵在那儿
   var ticking = false;

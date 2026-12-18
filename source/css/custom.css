@@ -2435,22 +2435,9 @@ body.stage-modal-open {
 .merged-tag-cloud .mtg-title{font-size:18px;margin-bottom:14px;}
 .merged-tag-cloud .mtg-title i{margin-right:6px;color:#5b8cff;}
 
-/* 首页滚动引导：换成胶囊 + 光点下落，替掉原来的双箭头 */
-#page-header #scroll-down{width:26px!important;height:44px;left:50%!important;margin-left:-13px;
-  bottom:18px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px;background:rgba(18,24,34,.16);box-shadow:0 2px 10px rgba(0,0,0,.18);
-  display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;}
-#scroll-down i{display:none!important;}
-#scroll-down::after{content:'';position:absolute;left:50%;top:9px;width:3px;height:8px;border-radius:2px;
-  background:rgba(255,255,255,.9);transform:translateX(-50%);
-  animation:sd-dot 1.8s cubic-bezier(.45,.05,.55,.95) infinite;}
-@keyframes sd-dot{
-  0%{opacity:0;transform:translate(-50%,0);}
-  25%{opacity:1;}
-  75%{opacity:1;}
-  100%{opacity:0;transform:translate(-50%,18px);}
-}
+/* 首页滚动引导箭头：整块移除，不再显示下落提示 */
+#page-header #scroll-down { display: none !important; }
 @media screen and (max-width:768px){
-  #page-header #scroll-down{width:24px!important;height:40px;margin-left:-12px;bottom:14px;border-width:1px;}
   #page-header #site-info #site-title{min-height:2.2em;line-height:1.12;}
   #page-header #site-info #site-subtitle{min-height:0;margin-top:4px;}
   #page-header #site-info{padding-bottom:6px;}
@@ -2522,4 +2509,49 @@ body.stage-modal-open {
     border-radius: 50%;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   }
+}
+
+/* ===== 首页文章列表分页：胶囊按钮 + 当前页渐变高亮 ===== */
+#content-inner,
+#recent-posts { scroll-margin-top: 76px; }
+
+#pagination .pagination {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+#pagination .page-number,
+#pagination .extend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: var(--font-color, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+#pagination .extend { padding: 0; }
+#pagination a.page-number:hover,
+#pagination a.extend:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 138, 186, 0.16);
+  border-color: rgba(255, 138, 186, 0.45);
+  color: #ff8aba;
+  box-shadow: 0 6px 16px rgba(255, 138, 186, 0.22);
+}
+#pagination .page-number.current {
+  background: linear-gradient(135deg, #ff8aba 0%, #ffc466 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 138, 186, 0.35);
 }
