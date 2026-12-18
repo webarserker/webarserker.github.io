@@ -214,94 +214,13 @@
     clockTimer = setInterval(run, 1000);
   }
 
-  /* ---------- 文章地图：每个平台条目后标注该平台阅读量 ---------- */
-  function normTitle(t) {
-    return (t || '').replace(/[《》\s]/g, '');
-  }
-
-  function stagePlatform(name) {
-    if (/本站/.test(name)) return 'site';
-    if (/CSDN/i.test(name)) return 'csdn';
-    if (/掘金/.test(name)) return 'juejin';
-    if (/博客园/.test(name)) return 'cnblogs';
-    if (/小红书/.test(name)) return 'xhs';
-    return '';
-  }
-
+  /* ---------- 文章地图：导航只做跳转，不在条目/卡片头挂阅读量数字 ----------
+   * 阅读量统一在 /stats/ 数据页查看；地图条目里序号和阅读量并列容易混淆，这里不再注入。
+   */
   function injectStageViews() {
     var grid = document.querySelector('.stage-grid');
     if (!grid) return;
-
-    fetchData().then(function (d) {
-      if (!d) return;
-
-      var byTitle = {};
-      var keys = [];
-      (d.articles || []).forEach(function (a) {
-        var k = normTitle(a.title);
-        byTitle[k] = a.views || {};
-        keys.push(k);
-      });
-
-      function overlap(a, b) {
-        if (!a || !b) return 0;
-        var set = {}, hit = 0, i;
-        for (i = 0; i < b.length; i++) set[b.charAt(i)] = 1;
-        for (i = 0; i < a.length; i++) if (set[a.charAt(i)]) hit++;
-        return hit / Math.max(a.length, b.length);
-      }
-
-      function findViews(t) {
-        if (byTitle[t]) return byTitle[t];
-        var best = null, bestScore = 0;
-        keys.forEach(function (k) {
-          var sc = overlap(t, k);
-          if (sc > bestScore) { bestScore = sc; best = k; }
-        });
-        return bestScore >= 0.72 ? byTitle[best] : null;
-      }
-      var xhsByTitle = {};
-      (d.xhs || []).forEach(function (x) {
-        xhsByTitle[normTitle(x.title)] = x.views || 0;
-      });
-
-      [].forEach.call(grid.querySelectorAll('.stage-card'), function (card) {
-        var nameEl = card.querySelector('.stage-name');
-        var key = stagePlatform(nameEl ? nameEl.textContent : '');
-        if (!key) return;
-
-        var sum = 0;
-        [].forEach.call(card.querySelectorAll('.stage-list li a'), function (a) {
-          if (a.querySelector('.stage-views')) return;
-          var tEl = a.querySelector('.stage-title');
-          if (!tEl) return;
-          var t = normTitle(tEl.textContent);
-          var n;
-          if (key === 'xhs') n = xhsByTitle[t];
-          else {
-            var rec = findViews(t);
-            n = rec ? rec[key] : undefined;
-          }
-
-          if (typeof n === 'number' && n > 0) sum += n;
-
-          var sp = document.createElement('span');
-          sp.className = 'stage-views';
-          sp.textContent = (n !== undefined && n !== null && n > 0) ? fmt(n) : '—';
-          sp.title = '该平台阅读量';
-          a.appendChild(sp);
-        });
-
-        // 卡片头条：篇数 + 该平台合计阅读
-        var metaEl = card.querySelector('.stage-meta');
-        if (metaEl && !metaEl.querySelector('.stage-total')) {
-          var tt = document.createElement('span');
-          tt.className = 'stage-total';
-          tt.textContent = ' · ' + (sum > 0 ? fmt(sum) + ' 阅读' : '— 阅读');
-          metaEl.appendChild(tt);
-        }
-      });
-    });
+    // 预留：如需恢复条目阅读量胶囊，按旧版 findViews 逻辑重建 .stage-views 即可。
   }
 
   /* ---------- 首页容器（插到文章列内部，避免被 content-inner 的 flex 行挤成竖条） ---------- */

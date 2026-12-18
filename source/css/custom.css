@@ -2292,21 +2292,24 @@ body.stage-modal-open {
 /* 手机上：胶囊放到站点信息（头像/标题）下方居中，桌面隐藏这一枚 */
 #page-header .banner-live--center { display: none; }
 
-/* 文章地图：每个平台条目后的阅读量 */
-.stage-views {
-  margin-left: auto;
-  padding: 0 7px;
-  border-radius: 999px;
-  font-size: 11px;
-  line-height: 17px;
-  color: #f08a3c;
-  background: rgba(240, 138, 60, .1);
-  border: 1px solid rgba(240, 138, 60, .26);
-  font-variant-numeric: tabular-nums;
+/* 文章地图条目：右侧弱化箭头提示可点击跳转（不再挂阅读量数字，避免与序号混淆） */
+.stage-list li a,
+.stage-sheet-list li a { display: flex; align-items: center; gap: 8px; }
+.stage-list li a::after,
+.stage-sheet-list li a::after {
+  content: '›';
   flex: 0 0 auto;
+  margin-left: auto;
+  color: rgba(255, 255, 255, .28);
+  font-size: 17px;
+  line-height: 1;
+  transition: color .2s ease, transform .2s ease;
 }
-.stage-list li a { display: flex; align-items: center; gap: 8px; }
-.stage-sheet-list li a .stage-views { margin-left: auto; }
+.stage-list li a:hover::after,
+.stage-sheet-list li a:hover::after {
+  color: #ff8aba;
+  transform: translateX(2px);
+}
 
 @media (max-width: 768px) {
   #page-header .banner-live--corner { display: none; }
@@ -2369,9 +2372,6 @@ body.stage-modal-open {
   background: rgba(154, 163, 178, .1);
   border-color: rgba(154, 163, 178, .26);
 }
-
-/* 文章地图卡片头的平台合计 */
-.stage-meta .stage-total { color: #f08a3c; }
 
 @media (max-width: 768px) {
   #page-header .banner-live--center { margin: 0 auto 16px; }
