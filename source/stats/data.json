@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-18 22:31",
-  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/小红书/博客园后台本轮真实读取；掘金创作者数据页返回空壳（站点风控），暂不可读，保留空值不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 6986,
+  "updated": "2026-12-19 22:33",
+  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/博客园后台本轮真实读取；掘金创作者数据页风控不可读；小红书已按用户要求停止自动抓取，沿用上次快照、不计入总数。所有数字均为真实抓取，未估算注水。",
+  "total": 7671,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2702,
+      "views": 2985,
       "ok": true,
-      "note": "后台真实读取，10 篇已发布；粉丝数后台未渲染新值，沿用上次"
+      "note": "后台真实读取，11 篇已发布；粉丝数后台未渲染新值，沿用上次"
     },
     {
       "key": "xhs",
       "name": "小红书",
       "views": 293,
-      "ok": true,
-      "note": "笔记管理页真实读取，14 篇；Day9/Day10/Day11/Day12 状态未通过（判定 AI 托管发文）；粉丝 1、关注 20（沿用上次）"
+      "ok": false,
+      "note": "已按用户要求停止自动抓取，沿用上次快照，不计入总数"
     },
     {
       "key": "cnblogs",
@@ -34,30 +34,40 @@
     {
       "key": "site",
       "name": "本站",
-      "views": 3991,
+      "views": 4686,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 194、UV 84"
+      "note": "阅读 · 含首页归档；今日 PV 655、UV 143"
     }
   ],
   "articles": [
+    {
+      "title": "从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）",
+      "date": "2026-12-18",
+      "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
+      "views": {
+        "csdn": 281,
+        "cnblogs": 0,
+        "site": 123
+      }
+    },
     {
       "title": "从零搭建并加固个人博客：阿里云轻量服务器 + Hexo + Nginx 全流程实战",
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 380,
+        "csdn": 381,
         "cnblogs": 0,
-        "site": 44
+        "site": 86
       }
     },
     {
-      "title": "Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程",
-      "date": "2026-12-04",
-      "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
+      "title": "MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习",
+      "date": "2026-12-12",
+      "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
       "views": {
-        "csdn": 331,
+        "csdn": 182,
         "cnblogs": 0,
-        "site": 38
+        "site": 74
       }
     },
     {
@@ -67,17 +77,7 @@
       "views": {
         "csdn": 322,
         "cnblogs": 0,
-        "site": 56
-      }
-    },
-    {
-      "title": "iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露",
-      "date": "2026-12-08",
-      "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
-      "views": {
-        "csdn": 326,
-        "cnblogs": 0,
-        "site": 53
+        "site": 68
       }
     },
     {
@@ -87,27 +87,27 @@
       "views": {
         "csdn": 273,
         "cnblogs": 0,
-        "site": 52
+        "site": 66
       }
     },
     {
-      "title": "Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）",
-      "date": "2026-12-03",
-      "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
+      "title": "iptables DNAT 端口映射实战：双网卡网关把内网 Tomcat 服务对外暴露",
+      "date": "2026-12-08",
+      "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
       "views": {
-        "csdn": 191,
+        "csdn": 326,
         "cnblogs": 0,
-        "site": 28
+        "site": 66
       }
     },
     {
-      "title": "裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录",
-      "date": "2026-12-10",
-      "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
+      "title": "Burp Intruder 爆破 DVWA 登录（Low 级别）手把手教程",
+      "date": "2026-12-04",
+      "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
       "views": {
-        "csdn": 170,
+        "csdn": 332,
         "cnblogs": 0,
-        "site": 25
+        "site": 56
       }
     },
     {
@@ -117,27 +117,37 @@
       "views": {
         "csdn": 374,
         "cnblogs": 0,
-        "site": 30
+        "site": 44
       }
     },
     {
-      "title": "MySQL 学生表 DML/DQL 练习：增删改查与聚合查询实操",
-      "date": "2026-12-12",
-      "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
+      "title": "裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录",
+      "date": "2026-12-10",
+      "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
       "views": {
-        "csdn": 182,
+        "csdn": 170,
         "cnblogs": 0,
-        "site": 48
+        "site": 37
       }
     },
     {
-      "title": "MySQL 聚合查询报 1140/1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透",
+      "title": "MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透",
       "date": "2026-12-16",
       "url": "https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/",
       "views": {
         "csdn": 153,
         "cnblogs": 0,
-        "site": 10
+        "site": 36
+      }
+    },
+    {
+      "title": "Windows 搭建 DVWA 靶场完整教程（含 2 种数据库方案）",
+      "date": "2026-12-03",
+      "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
+      "views": {
+        "csdn": 191,
+        "cnblogs": 0,
+        "site": 31
       }
     }
   ],
