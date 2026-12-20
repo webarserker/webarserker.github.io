@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-19 22:33",
+  "updated": "2026-12-20 22:32",
   "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/博客园后台本轮真实读取；掘金创作者数据页风控不可读；小红书已按用户要求停止自动抓取，沿用上次快照、不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 7671,
+  "total": 8219,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2985,
+      "views": 2994,
       "ok": true,
       "note": "后台真实读取，11 篇已发布；粉丝数后台未渲染新值，沿用上次"
     },
@@ -29,14 +29,14 @@
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "站点风控（访问异常，请稍后再试），暂无法读取，不计入总数"
+      "note": "创作者数据页仅渲染空壳（风控/未加载），暂无法读取，不计入总数"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 4686,
+      "views": 5225,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 655、UV 143"
+      "note": "阅读 · 含首页归档；今日 PV 462、UV 106"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-18",
       "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
       "views": {
-        "csdn": 281,
+        "csdn": 284,
         "cnblogs": 0,
-        "site": 123
+        "site": 224
       }
     },
     {
@@ -55,9 +55,9 @@
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 381,
+        "csdn": 382,
         "cnblogs": 0,
-        "site": 86
+        "site": 126
       }
     },
     {
@@ -65,9 +65,9 @@
       "date": "2026-12-12",
       "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
       "views": {
-        "csdn": 182,
+        "csdn": 183,
         "cnblogs": 0,
-        "site": 74
+        "site": 114
       }
     },
     {
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 322,
         "cnblogs": 0,
-        "site": 68
+        "site": 78
       }
     },
     {
@@ -87,7 +87,7 @@
       "views": {
         "csdn": 273,
         "cnblogs": 0,
-        "site": 66
+        "site": 81
       }
     },
     {
@@ -97,7 +97,7 @@
       "views": {
         "csdn": 326,
         "cnblogs": 0,
-        "site": 66
+        "site": 80
       }
     },
     {
@@ -105,9 +105,9 @@
       "date": "2026-12-04",
       "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
       "views": {
-        "csdn": 332,
+        "csdn": 333,
         "cnblogs": 0,
-        "site": 56
+        "site": 75
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 374,
         "cnblogs": 0,
-        "site": 44
+        "site": 56
       }
     },
     {
@@ -127,7 +127,7 @@
       "views": {
         "csdn": 170,
         "cnblogs": 0,
-        "site": 37
+        "site": 49
       }
     },
     {
@@ -135,9 +135,9 @@
       "date": "2026-12-16",
       "url": "https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/",
       "views": {
-        "csdn": 153,
+        "csdn": 156,
         "cnblogs": 0,
-        "site": 36
+        "site": 60
       }
     },
     {
@@ -147,7 +147,7 @@
       "views": {
         "csdn": 191,
         "cnblogs": 0,
-        "site": 31
+        "site": 32
       }
     }
   ],
