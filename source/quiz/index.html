@@ -813,7 +813,8 @@ const NOTES = {
   d22:{date:"2026-12-15", title:"Redis 缓存基础"},
   d23:{date:"2026-12-16", title:"MySQL 建库建表与表设计"},
   d24:{date:"2026-12-16", title:"Linux 命令补充 + HTML 基础标签"},
-  d25:{date:"2026-12-17", title:"HTML 基础标签晨考（表格/表单/列表/图像）"}
+  d25:{date:"2026-12-17", title:"HTML 标签 + CSS 入门 + JavaScript 基础"},
+  d26:{date:"2026-12-18", title:"JS2 事件 / DOM / BOM + PHP 基础"}
 };
 
 const WORDS = [
@@ -2641,7 +2642,98 @@ const QUESTIONS = [
 {date:"d25", type:"tech", q:"表单中点击后把数据提交给后端的按钮，input 的 type 是？",
  opts:["submit","button","reset","text"], ans:0,
  hint:"submit 提交；reset 是清空重置。",
- why:["type=\"submit\" 提交表单；button 普通按钮需配合脚本，reset 重置清空，text 是单行输入框。"]}
+ why:["type=\"submit\" 提交表单；button 普通按钮需配合脚本，reset 重置清空，text 是单行输入框。"]},
+/* quiz_gen_1221 批量补充 */
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"HTML 中用于页面布局的块级容器，和只圈住行内一小段文字的行内容器分别是？", opts:["div 块级；span 行内", "span 块级；div 行内", "p 块级；span 行内", "div 行内；a 块级"], ans:0, hint:"div 像一块整块的区域，独占一行；span 像一段高亮笔，只包住几个字。", why:["div 是块级容器，内部可放任意 HTML 元素，常用于页面布局；span 是行内容器，在行内对部分文字单独设样式。", "p 虽然也是块级，但它是段落标签不是布局容器；a 默认是行内元素。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"CSS 的全称和主要作用是？", opts:["层叠样式表，控制元素的大小、位置、外观颜色等样式", "客户端脚本语言，负责页面交互", "标记语言，负责页面结构", "数据库查询语言"], ans:0, hint:"CSS 像给网页穿的衣服，管外观不管结构和行为。", why:["CSS 全称 Cascading Style Sheet（层叠样式表），控制 width/height、位置、背景前景色等外观。", "HTML 管结构，JavaScript 管行为交互，SQL 管数据库，三者别混。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"CSS 引入页面的三种方式，正确的一组是？", opts:["行内样式、内部样式、外部样式", "行内样式、表格样式、脚本样式", "内联样式、框架样式、浏览器样式", "头部样式、尾部样式、侧边样式"], ans:0, hint:"一个标签内、一个页面里、一个外部 .css 文件，三种作用范围由小到大。", why:["行内样式写在标签 style 属性上，只作用一个元素；内部样式写在 <style> 标签，作用当前页面；外部样式单独 .css 文件，被多个页面 <link> 引入。", "作用范围：行内 < 内部 < 外部复用。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"CSS 三种基本选择器分别是？", opts:["元素（标签名）选择器、类选择器、ID 选择器", "通配选择器、后代选择器、子选择器", "伪类选择器、属性选择器、分组选择器", "表单选择器、表格选择器、图片选择器"], ans:0, hint:"标签名直接写；类用点；ID 用井号。", why:["基本选择器：元素选择器直接写标签名（如 div）；类选择器用 .class；ID 选择器用 #id。", "后代/子选择器、属性选择器、伪类属于组合与扩展选择器，不是三种基本选择器。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于类选择器，下列说法正确的是？", opts:["用 . 定义类名，元素上用 class 引用，一个类可被页面多个元素复用", "用 # 定义类名，只能用一次", "用 @ 定义，元素上用 id 引用", "用 $ 定义，必须配合表单"], ans:0, hint:"类像一件可借给多人穿的外套，所以能复用。", why:[".类名 在样式表定义，元素 class=\"类名\" 引用；同一个类可作用于页面多个元素。", "# 开头是 ID 选择器，对应 id 属性，页面里唯一。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于 ID 选择器，下列说法正确的是？", opts:["用 # 定义，元素上用 id 引用，规则只作用于页面中唯一的那个元素", "用 . 定义，可被多个元素共用", "用标签名定义，作用所有同类标签", "ID 选择器可以在一页里出现多次"], ans:0, hint:"ID 是身份证号，全页唯一。", why:["#id 选择器对应元素的 id 属性，一个页面里该 ID 只对应一个元素，样式只作用它。", "类选择器才是 . 开头、可多处复用；标签名选择器作用全部同类元素。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"在页面中链接外部 CSS 文件，正确写法是？", opts:["<link rel=\"stylesheet\" href=\"样式文件路径\">", "<script src=\"样式文件路径\">", "<style href=\"样式文件路径\">", "<css link=\"样式文件路径\">"], ans:0, hint:"外部样式靠 <link> 引入，rel 标明是样式表。", why:["外部样式在 <head> 用 <link rel=\"stylesheet\" href=\"...\"> 引入；rel 表示与当前文档的关系是样式表。", "<script src> 引入外部 JS；<style> 标签内写内部样式，不带 href；没有 <css> 标签。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"网页三层分工中，结构层、表现层、行为层分别对应？", opts:["HTML 结构；CSS 表现；JavaScript 行为", "CSS 结构；HTML 表现；JS 行为", "JS 结构；HTML 表现；CSS 行为", "HTML 结构；JS 表现；CSS 行为"], ans:0, hint:"骨架是 HTML，皮肤是 CSS，动作是 JS。", why:["结构层 HTML 搭标签骨架，表现层 CSS 管外观样式，行为层 JavaScript 负责与用户的交互。", "三层对应清晰，缺 JS 页面只能看不能动。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"JavaScript 的定位是？", opts:["基于对象和事件驱动的客户端脚本语言", "服务端编译型语言", "数据库存储语言", "HTML 页面结构标记语言"], ans:0, hint:"JS 在浏览器里跑，靠事件（点击等）触发，脚本边解释边执行。", why:["JS 是基于对象、事件驱动的客户端脚本语言，最早由 Netscape 为增强浏览器交互而研发。", "Java 是编译型后端语言，JS 与 Java 只是名字相近，相当于雷锋与雷峰塔的区别。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"在网页中插入 JavaScript 代码的三种方式是？", opts:["内嵌（事件属性）、内部（script 标签）、外部（script src 引入）", "头部、尾部、侧边", "行内、表格、表单", "编译、打包、压缩"], ans:0, hint:"写在按钮 onclick 里、写在 <script> 里、写在外部 .js 再引入。", why:["内嵌：事件属性如 onclick=\"alert()\"；内部：页面 <script> 标签内写代码；外部：建 .js 文件，<script src=\"路径\"> 引入。", "一个页面可嵌入多个 script 标签，从上到下依次执行。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"当 <script> 标签指定了 src 属性引入外部 JS 时，下列做法正确的是？", opts:["标签之间不要再写任何 JS 代码，不会被执行", "标签内可以继续写并和外部代码合并执行", "必须再写一遍外部代码", "src 与内部代码同时生效"], ans:0, hint:"一旦 src 上岗，标签内部就留空。", why:["script 带 src 时浏览器只加载外部文件，标签内部的代码不会执行；要写内部代码就另开一个 script 标签。", "内部代码和外部代码不能塞在同一个带 src 的 script 里。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"alert、confirm、prompt 三个弹窗的返回值，正确的是？", opts:["alert 无返回值；confirm 返回布尔值；prompt 返回输入的字符串（取消返回 null）", "三者都返回布尔值", "三者都返回输入字符串", "prompt 不返回任何值"], ans:0, hint:"alert 只提醒；confirm 是/否；prompt 要你打字。", why:["alert 只有确定按钮，无返回值；confirm 确定 true、取消 false（布尔）；prompt 返回输入字符串，直接确定是空串，取消返回 null。", "document.write 写页面、console.log 打控制台，都不是弹窗。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"在浏览器页面文档中输出内容、以及在控制台调试输出，分别用？", opts:["document.write()；console.log()", "alert()；prompt()", "print()；echo()", "innerHTML()；log()"], ans:0, hint:"写页面用 write，开 F12 看用 log。", why:["document.write() 把内容输出到网页文档；console.log() 输出到浏览器控制台，用于调试。", "alert 是弹窗；echo/print 是 PHP/Shell 输出；innerHTML 是读改元素内容的属性，不是输出函数。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于 JavaScript 标识符（变量名）命名规则，下列错误的是？", opts:["变量名可以数字开头", "只能由大小写字母、数字、下划线 _、$ 组成", "不能是关键字（如 let、var）", "区分大小写，见名知义"], ans:0, hint:"开头不能是数字，字母 _ $ 打头。", why:["标识符可含字母、数字、_、$，不能以数字开头，不能用关键字，且 JS 区分大小写。", "1name 这种数字开头的写法非法；name1 合法。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"“JS 是弱类型语言”在变量上的表现是？", opts:["一个变量可以先存数字、再改成存字符串，类型随值变化", "变量必须先声明固定类型", "一个变量只能存一种类型且不能改", "类型在编译期就锁死"], ans:0, hint:"弱类型 = 不绑死类型，换个值就换类型。", why:["JS 中 let n=100; 之后 n=\"hello\" 也合法，变量类型随所赋的值改变。", "强类型语言才要求变量声明时锁定类型、不能随意改存别的类型。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于 JS 数据类型与 typeof，下列说法正确的是？", opts:["常见有 string、number、boolean、object、undefined；typeof 可检测类型，null 的类型是 object", "null 属于 null 类型", "undefined 属于 number 类型", "typeof 不能检测字符串"], ans:0, hint:"空值 null 是个历史遗留坑，typeof 测出 object。", why:["基础类型 string/number/boolean/undefined，对象类型 object；typeof(变量) 检测类型，未初始化变量值为 undefined。", "null 用 typeof 测出 object（语言历史设计），不是独立 null 类型。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"把字符串转成整数、转成小数分别用？转换失败得到的 NaN 是什么类型？", opts:["parseInt() 整数；parseFloat() 小数；NaN 是 number 类型", "parseInt() 整数；parseFloat() 小数；NaN 是 string", "toInt() 整数；toFloat() 小数；NaN 是 boolean", "Number() 只能转整数；NaN 是 object"], ans:0, hint:"整 parseInt，小 parseFloat；NaN 表示 Not a Number，但它本身归 number。", why:["parseInt() 转整数、parseFloat() 转小数；仅兼容的数字串才能转，不兼容结果为 NaN（Not a Number），typeof NaN 仍是 number。", "字符串与数字相加时 + 会做拼接，所以要先转数值再运算。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关系运算符中 == 与 === 的区别是？", opts:["== 不考虑数据类型只比较值；=== 同时比较值和类型", "== 比较类型，=== 比较值", "两者完全相同", "== 只比较类型，=== 只比较值"], ans:0, hint:"双等号宽松比值，三等号严格比值和类型。", why:["== 会做隐式类型转换后比较值（如 5 == \"5\" 为 true）；=== 严格比较，值和类型都相同才为 true（5 === \"5\" 为 false）。", "对应 !== 是严格不等。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"变量 m=5，关于 m++ 与 ++m，下列说法正确的是？", opts:["m++ 先取当前值参与运算再自增；++m 先自增再取值", "m++ 先自增再取值；++m 后取值", "两者都先自增再取值", "两者都后自增"], ans:0, hint:"后缀 ++ 在后面，先干活再加；前缀 ++ 在前面，先加再干活。", why:["m++（后置）先返回原值再加 1，console.log(m++) 输出 5；++m（前置）先加 1 再返回，console.log(++m) 输出 6。", "单独写一行 n++ 和 ++n 效果相同，区别只在参与表达式时。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于 switch 多分支语句，下列说法正确的是？", opts:["用于等值判断；case 命中后通常配 break 结束，否则会穿透到下一个 case", "适合区间大小比较", "case 之间必须互相穿透", "break 会导致语句报错"], ans:0, hint:"switch 认“等于哪个值”；不写 break 就一路向下穿透。", why:["switch(表达式) 对每个 case 做等值匹配，命中后执行，需要 break 跳出；缺 break 会继续执行后续 case 代码（穿透）。", "区间、大小比较更适合 if...else；default 是所有 case 都不匹配时的兜底。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"循环中 break 与 continue 的区别是？", opts:["break 结束整个循环；continue 结束本次循环，进入下一次", "break 进入下一次；continue 结束整个循环", "两者都结束整个循环", "两者都只结束本次"], ans:0, hint:"break 直接跳出循环；continue 跳过这一回，接着下一回。", why:["break 立即终止并跳出整个循环；continue 只跳过本次循环剩余语句，直接进入下一次循环判断。", "如遍历到 i==3：break 则循环停止；continue 则 3 不处理，继续 4、5。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"关于 JS 数组，下列说法正确的是？", opts:["可用 new Array() 或字面量 [] 创建；length 取元素个数；for-in 遍历下标，for-of 遍历元素", "数组长度必须创建时固定且不可变", "for-in 遍历的是元素值，for-of 遍历的是下标", "数组只能存同一类型数据"], ans:0, hint:"方括号是字面量首选；length 数个数；for-in 给钥匙，for-of 给物品。", why:["new Array(3) 或 [] 字面量创建，arr.length 是元素个数；for-in 拿到下标索引，for-of 拿到元素本身，另有 forEach 回调遍历。", "JS 数组长度可变、可混存不同类型；push 追加元素，includes 判断是否包含。"]},
+/* CSS/JS 基础 */
+{date:"d25", type:"tech", q:"按“有无参数、有无返回值”，函数可分为四类；关于 return 下列说法正确的是？", opts:["分为无参无返回、有参无返回、无参有返回、有参有返回；return 标志函数执行结束", "函数只能有一个参数", "return 后函数还会继续执行后续代码", "有返回值的函数不能写 return"], ans:0, hint:"参数看括号，返回看 return；return 一到，函数即收。", why:["四类：无参无返回、有参无返回、无参有返回、有参有返回；return 把结果交回调用处，同时结束函数。", "数组常用 filter 按条件过滤、push 追加元素、includes 判重；函数体 return 之后的代码不会执行。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 JavaScript 事件，下列说法正确的是？", opts:["事件把函数与元素绑定，函数在事件发生（如点击）前不会执行", "绑定后函数立刻自动执行一次", "事件只能绑定在按钮上", "一个元素只能绑定一个事件"], ans:0, hint:"函数像待命的人，事件触发才动手。", why:["事件允许在元素上注册处理程序，函数不会在事件发生前被执行，等到用户点击/悬停等动作才运行。", "事件可绑定在多种元素上，同一元素也可绑定多个事件。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"下列常用事件配对，正确的是？", opts:["onclick 单击；ondblclick 双击；onmouseover 移入；onmouseout 移出；onchange 内容改变", "onclick 双击；ondblclick 单击", "onmouseover 移出；onmouseout 移入", "onchange 鼠标移出；onfocus 内容改变"], ans:0, hint:"over 进来、out 出去；focus 聚焦、blur 失焦。", why:["onclick 单击、ondblclick 双击、onmouseover 移入、onmouseout 移出、onchange 表单内容改变；另有 onfocus 获得焦点、onblur 失去焦点、onsubmit 表单提交、onkeyup 按键释放。", "keydown 按下、keypress 按下并松开、keyup 释放，三个键盘事件别混。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"DOM 指什么？构成文档的节点不包括下列哪一类？", opts:["Document Object Model 文档对象模型；节点包括文档节点、元素节点、属性节点、文本节点、注释节点", "DOM 是数据库连接模型", "节点只有元素和文字两类", "属性不是节点"], ans:0, hint:"浏览器载入 HTML 后在内存里生成一棵 DOM 树。", why:["DOM 全称 Document Object Model，载入文档后把每个元素、属性、文本、注释都建模成节点；学习 DOM 主要操作元素、属性和文本的增删改读。", "HTML 元素是元素节点，标签属性是属性节点，内部文字是文本节点，注释是注释节点。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"下列获取元素的方法与依据，配对正确的是？", opts:["getElementById 按 id；getElementsByName 按 name；getElementsByTagName 按标签名；querySelector 按 CSS 选择器", "getElementById 按标签名", "querySelector 只能按 id 取值", "getElementsByClassName 不存在"], ans:0, hint:"id 一个，其余按名字/标签/类/选择器；HTML5 新增 querySelector 系列。", why:["getElementById 按 id 取单个；getElementsByName 按 name；getElementsByTagName 按标签名；getElementsByClassName 按类；HTML5 还可用 querySelector(选择器) 取单个、querySelectorAll 取集合。", "querySelector 支持 CSS 选择器写法，如 '#id'、'.class'。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于获取元素的返回结果，下列说法正确的是？", opts:["id 若有同名元素只取第一个；getElementsBy... 返回的是集合（列表/类数组），需按索引取元素", "getElementById 返回集合", "getElementsByTagName 返回单个元素", "querySelectorAll 返回单个元素"], ans:0, hint:"ById 拿一个；By...s 拿一筐。", why:["getElementById 同名只返回第一个；getElementsByName/TagName/ClassName 与 querySelectorAll 返回集合，要用 [0]、遍历等方式取具体元素。", "querySelector 才返回单个元素。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"DOM 中访问元素属性时，下列对应正确的是？", opts:["HTML 的 class 属性对应 DOM 的 className；带连字符的样式要转驼峰，如 font-size 写成 fontSize", "class 属性在 DOM 仍叫 class", "style.font-size 可直接带连字符访问", "id 属性对应 DOM 的 elementId"], ans:0, hint:"class 在 DOM 里改名叫 className；连字符去掉，后一个字母大写。", why:["HTML 的 class 对应 DOM 属性 className；带“-”的属性去掉横线并把下一个字母大写，如 style.fontSize=40px。", "绝大多数字段名 HTML 与 DOM 一致，class 是少数例外之一。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"innerText 与 innerHTML 的区别是？", opts:["innerText 只显示纯文本，不解析内部标签；innerHTML 会解析标签内的 HTML 结构", "innerText 解析 HTML；innerHTML 只给文本", "两者完全相同", "innerHTML 不能读取只写"], ans:0, hint:"innerHTML 认得标签，innerText 只当文字。", why:["innerHTML 会解析并渲染内部 HTML 标签（如写入 <span> 会成为页面元素）；innerText 只把内容当纯文本显示，不解析标签。", "两者都可读可写。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"读取表单输入框内容、判断输入是否不是数字，分别用？", opts:["输入框 .value；isNaN() 判断是否不是数字", "输入框 .text；isNumber()", "输入框 .html；isNull()", "输入框 .value；typeof()==='number'"], ans:0, hint:"表单取值看 value；is NaN 即 Is Not a Number。", why:["表单元素值通过 .value 读取；isNaN(参数) 在“不是数字”时返回 true、是数字时返回 false，常用于提交前校验。", "数字运算前一般先 parseFloat 转数值，再用 isNaN 排查。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 BOM，下列说法正确的是？", opts:["BOM 是 Browser Object Model 浏览器对象模型，BOM 包含 DOM；window 是顶层对象，引用其属性方法可省略 window 名", "BOM 不含 DOM，两者互不相干", "document 是 BOM 的顶层对象", "BOM 只处理数据库"], ans:0, hint:"浏览器大模型包着文档小模型；window 是大家长。", why:["BOM 全称 Browser Object Model，包含 DOM；window 是 BOM 顶层对象，alert()、location、document 等都是它的成员，调用时 window 名可省略。", "document 是 window 的属性，不是顶层对象本身。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"下列属于 window 对象属性和方法的一组是？", opts:["属性 document、screen、navigator、history、location；方法 alert、confirm、prompt、open、setInterval", "window 没有 location 属性", "open 不是 window 方法", "setInterval 属于 BOM 外的独立对象"], ans:0, hint:"属性管环境与地址，方法管弹窗和定时。", why:["window 属性：document、screen、navigator、history、location；方法：alert/confirm/prompt/open/setInterval 等。", "open() 打开新窗口；setInterval() 按周期调用函数。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"实现页面跳转的三种方式是？", opts:["超链接 <a>；window.open(url, 目标)；location.href=\"url\"", "只能用 <a> 链接", "只能用 location.reload()", "history.back() 是跳转新页"], ans:0, hint:"点链接、开新窗、改地址栏，三条路。", why:["方式一超链接 <a href>；方式二 window.open(url, \"_blank/_self\")；方式三 location.href=\"url\" 改当前地址栏跳转。", "location.reload() 是刷新，history.back() 是后退，不是跳到新页面。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"地址栏中，查询字符串 ?username=jack 与片段 #username=mike 分别由哪个属性读取？", opts:["location.search 读查询字符串；location.hash 读哈希片段", "location.hash 读 ? 部分；location.search 读 # 部分", "两者都用 location.href", "location.query 读 ? 部分"], ans:0, hint:"问号 search，井号 hash。", why:["location.search 取 ? 开头的查询字符串（如 ?username=jack&password=123）；location.hash 取 # 开头的哈希片段。", "location.href 是完整地址。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于定时任务 setInterval 与停止方式，下列正确的是？", opts:["setInterval 按指定周期（毫秒）反复调用函数，直到 clearInterval 清除或窗口关闭", "setInterval 只执行一次", "停止定时用 clearTimeout", "setInterval 的周期单位是秒"], ans:0, hint:"间隔循环跑，clear 才停；单位毫秒。", why:["setInterval(函数, 毫秒) 周期性反复执行，返回定时器标识；用 clearInterval(标识) 停止，窗口关闭也会终止。", "setTimeout 才是只延时执行一次；周期单位是毫秒不是秒。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"表单 onsubmit 事件处理函数返回什么时，表单不会提交跳转？用正则校验格式调用哪个方法？", opts:["返回 false 阻止提交；正则用 test() 校验", "返回 true 阻止提交；正则用 match()", "返回 null 提交；正则用 search()", "onsubmit 无法阻止提交；正则用 exec()"], ans:0, hint:"校验不通过就回 false，拦住提交。", why:["<form onsubmit=\"return 校验函数()\">，处理函数返回 false 时表单验证失败、不跳转 action 地址；正则用 /^\\w{4,12}$/.test(值) 判断格式是否匹配。", "match 是字符串调正则，test 是正则调字符串；校验不通过时 return false 并 alert 提示。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 PHP，下列说法正确的是？", opts:["PHP 是广泛使用的开源服务器端脚本语言，代码写在 <?php ?> 代码块内", "PHP 是浏览器端脚本语言", "PHP 代码在客户端直接执行", "PHP 只能写命令行"], ans:0, hint:"PHP 跑在服务器上，处理完把结果发给浏览器。", why:["PHP 是开源服务端脚本语言，嵌入 HTML 中由 <?php ... ?> 代码块包裹，在服务器解析后输出给浏览器。", "JavaScript 才主要在浏览器端运行。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 PHP 注释与书写规范，下列正确的是？", opts:["注释可用 //、#、/* */；一行代码写完要以分号结尾", "PHP 没有 # 注释", "语句结尾必须写句号", "代码和文件名可以用中文命名"], ans:0, hint:"双斜杠、井号、块注释；每句分号收尾。", why:["PHP 支持 // 单行、# 单行、/* */ 多行注释；一行代码以分号 ; 结尾。", "文件夹、文件、变量都不要用中文命名。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"下列 PHP 输出语句与用途，配对正确的是？", opts:["echo 输出字符串；print 与 echo 作用一致；print_r 输出数组/对象；var_dump 带类型和长度输出", "echo 只能输出数组", "var_dump 只能输出字符串", "print_r 不支持数组"], ans:0, hint:"普通输出 echo，看数组 print_r，看详细类型 var_dump。", why:["echo、print 输出字符串；print_r 简洁打印数组/对象；var_dump 输出带数据类型和长度的详细信息；开发主要用 echo 和 print_r。", "var_dump 信息最全，print_r 更简洁。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"PHP 中单引号、双引号、反引号的作用，正确的是？", opts:["单引号只包裹字符串、不解析变量；双引号解析变量；反引号执行系统命令", "单引号解析变量，双引号不解析", "反引号包裹字符串", "双引号只包纯字符"], ans:0, hint:"单引号原样，双引号读变量，反引号当命令跑。", why:["单引号内变量不解析（'姓名:$name' 原样输出）；双引号会解析变量值（\"姓名:$name\" 输出实际值）；反引号 `命令` 用来执行系统命令。", "这一点和 Linux Shell 引号规则相似。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"PHP 字符串拼接推荐使用的运算符是？", opts:["点 .（也可用逗号，推荐点）", "加号 +", "井号 #", "与符号 &"], ans:0, hint:"PHP 拼字符串用点，加号在 PHP 里是算术。", why:["PHP 用点 . 拼接字符串，如 echo $name.\"在\".$school.\"学网安\"；逗号也可在 echo 中分隔，推荐用点。", "JS 里 + 既可加也可拼串，PHP 的 + 是算术加法，别混用。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 PHP 变量命名规则，下列错误的是？", opts:["变量名必须以 $ 开头，且区分大小写，不能以数字开头", "变量由大小写字母、数字、_ 组成", "$name 与 $Name 是同一个变量", "变量必须 $ 打头"], ans:0, hint:"PHP 变量带美元符，大小写敏感。", why:["PHP 变量以 $ 开头，由字母、数字、_ 组成，不能数字开头，区分大小写（$name 和 $Name 是不同变量）。", "JS 变量不带 $ 强制开头（$ 只是合法字符），PHP 必须 $ 开头。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"关于 PHP 数据类型与数组，下列说法正确的是？", opts:["有字符串、数字（整型/浮点）、布尔、数组；布尔 true 输出 1，false 输出空；数组分索引数组与关联数组", "布尔 false 会输出 0", "数组只能用数字下标", "关联数组只能用 array() 不能用 []"], ans:0, hint:"true 印 1，false 啥也不印；关联数组用键名取值。", why:["类型含字符串、整型/浮点数字、布尔、数组等；布尔 true 输出 1、false 什么都不输出；索引数组 [] 按下标，关联数组 array(\"name\"=>\"值\") 按键访问 $arr[\"name\"]。", "关联数组类似 Redis 的 hash 结构。"]},
+/* JS2/PHP 基础 */
+{date:"d26", type:"tech", q:"print_r 与 var_dump 在输出数组时的区别是？", opts:["print_r 简洁显示键值；var_dump 额外给出数据类型与元素长度", "两者输出完全一致", "print_r 给出类型，var_dump 只给键值", "var_dump 不能打印数组"], ans:0, hint:"想看清爽用 print_r，想查类型细节用 var_dump。", why:["print_r 简洁打印数组结构与键值；var_dump 输出每个元素的类型（int/string/bool）和长度，调试排错更详细。", "两者都可打印数组与对象。"]}
 ];
 
 const COMPARE = [
@@ -2750,6 +2842,32 @@ const COMPARE = [
     ["下拉 <option>","select 里的可选项；一个 option 对应一个值"],
     ["行内 <span>","跨度标签，圈出一小段文字单独设样式，不换行"],
     ["表格 <caption>","表格标题；配合 <table>、<tr> 行、<td> 列使用"]
+  ]},
+  {title:"🎨 CSS 入门（12-17）", rows:[
+    ["div / span","div 块级容器，独占一行、用于布局；span 行内容器，只圈住行内一小段文字"],
+    ["三种引入","行内 style 属性（单元素）；内部 <style>（当前页面）；外部 .css 由 <link> 引入（多页复用）"],
+    ["三种选择器","元素选择器（标签名）；类选择器 .class / class 引用，可复用；ID 选择器 #id，页面唯一"],
+    ["外部样式引入","<link rel=\"stylesheet\" href=\"样式文件路径\">，放在 <head> 中"],
+    ["网页三层","结构 HTML；表现 CSS；行为 JavaScript"]
+  ]},
+  {title:"⚡ JavaScript 易混对照（12-17/18）", rows:[
+    ["== / ===","== 宽松比较值（会转类型）；=== 严格比较值和类型"],
+    ["m++ / ++m","后置 m++ 先取原值再自增；前置 ++m 先自增再取值"],
+    ["break / continue","break 跳出整个循环；continue 结束本次、进入下一次"],
+    ["for-in / for-of","for-in 遍历数组下标（键）；for-of 遍历元素值"],
+    ["innerText / innerHTML","innerText 纯文本不解析标签；innerHTML 解析内部 HTML 结构"],
+    ["alert / confirm / prompt","alert 无返回；confirm 返回布尔；prompt 返回输入字符串（取消为 null）"],
+    ["DOM / BOM","DOM 文档对象模型管元素；BOM 浏览器对象模型管窗口，BOM 包含 DOM，window 为顶层"],
+    ["setInterval / clearInterval","setInterval 按毫秒周期反复执行；clearInterval 按返回标识停止"]
+  ]},
+  {title:"🐘 PHP 基础（12-18）", rows:[
+    ["代码块","<?php ... ?>；服务器端脚本，一行代码以分号结尾；注释 //、#、/* */"],
+    ["单 / 双引号","单引号不解析变量；双引号解析变量；反引号 `命令` 执行系统命令"],
+    ["字符串拼接","用点 .（推荐）；逗号也可在 echo 中分隔；PHP 的 + 是算术加法"],
+    ["变量规则","$ 开头；字母/数字/_ 组成；不能数字开头；区分大小写"],
+    ["输出语句","echo / print 输出字符串；print_r 简洁打印数组；var_dump 带类型和长度"],
+    ["索引 / 关联数组","索引数组 [] 按下标取值；关联数组 array(\"键\"=>\"值\") 按键名 $arr[\"键\"] 取值"],
+    ["布尔输出","true 输出 1；false 什么都不输出（空）"]
   ]}
 ];
 
