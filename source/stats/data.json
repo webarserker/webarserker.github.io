@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20 22:32",
+  "updated": "2026-12-21 22:32",
   "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源）；CSDN/博客园后台本轮真实读取；掘金创作者数据页风控不可读；小红书已按用户要求停止自动抓取，沿用上次快照、不计入总数。所有数字均为真实抓取，未估算注水。",
-  "total": 8219,
+  "total": 8481,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 2994,
+      "views": 3020,
       "ok": true,
       "note": "后台真实读取，11 篇已发布；粉丝数后台未渲染新值，沿用上次"
     },
@@ -29,14 +29,14 @@
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "创作者数据页仅渲染空壳（风控/未加载），暂无法读取，不计入总数"
+      "note": "站点风控（访问异常，请稍后再试），暂无法读取，不计入总数"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5225,
+      "views": 5461,
       "ok": true,
-      "note": "阅读 · 含首页归档；今日 PV 462、UV 106"
+      "note": "阅读 · 含首页归档；今日 PV 477、UV 87"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-18",
       "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
       "views": {
-        "csdn": 284,
+        "csdn": 292,
         "cnblogs": 0,
-        "site": 224
+        "site": 232
       }
     },
     {
@@ -57,7 +57,7 @@
       "views": {
         "csdn": 382,
         "cnblogs": 0,
-        "site": 126
+        "site": 128
       }
     },
     {
@@ -67,7 +67,7 @@
       "views": {
         "csdn": 183,
         "cnblogs": 0,
-        "site": 114
+        "site": 119
       }
     },
     {
@@ -75,9 +75,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 322,
+        "csdn": 323,
         "cnblogs": 0,
-        "site": 78
+        "site": 82
       }
     },
     {
@@ -87,7 +87,7 @@
       "views": {
         "csdn": 273,
         "cnblogs": 0,
-        "site": 81
+        "site": 84
       }
     },
     {
@@ -95,9 +95,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
       "views": {
-        "csdn": 326,
+        "csdn": 328,
         "cnblogs": 0,
-        "site": 80
+        "site": 83
       }
     },
     {
@@ -107,7 +107,7 @@
       "views": {
         "csdn": 333,
         "cnblogs": 0,
-        "site": 75
+        "site": 74
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 374,
         "cnblogs": 0,
-        "site": 56
+        "site": 62
       }
     },
     {
@@ -125,9 +125,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
       "views": {
-        "csdn": 170,
+        "csdn": 171,
         "cnblogs": 0,
-        "site": 49
+        "site": 54
       }
     },
     {
@@ -135,9 +135,9 @@
       "date": "2026-12-16",
       "url": "https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/",
       "views": {
-        "csdn": 156,
+        "csdn": 170,
         "cnblogs": 0,
-        "site": 60
+        "site": 68
       }
     },
     {
@@ -147,7 +147,7 @@
       "views": {
         "csdn": 191,
         "cnblogs": 0,
-        "site": 32
+        "site": 35
       }
     }
   ],
