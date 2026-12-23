@@ -298,7 +298,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.37</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.38</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3339,8 +3339,8 @@ function ansEq(q, pick){
   const b=(pick==null?[]:(Array.isArray(pick)?pick:[pick]));
   return ansArr(q).slice().sort().join(",")===b.slice().sort().join(",");
 }
-function ansLetters(q){ return ansArr(q).map(i=>"ABCD"[i]).join(""); }
-function ansLettersD(q){ return ansArr(q).map(i=>"ABCD"[i]).join("、"); }
+function ansLetters(q){ return ansArr(q).map(i=>"ABCDE"[i]).join(""); }
+function ansLettersD(q){ return ansArr(q).map(i=>"ABCDE"[i]).join("、"); }
 function ansText(q){ return ansArr(q).map(i=>q.opts[i]).join("；"); }
 function qType(q){ if(isMulti(q)) return "多选题"; if(q.opts.length===2 && q.opts[0]==="正确" && q.opts[1]==="错误") return "判断题"; return "单选题"; }
 /* 作答/提交后自动展开解析（非大考） */
@@ -3420,7 +3420,7 @@ function renderCards(){
           else if(inPick) mark="wrong";
         } else if(inPick){ on=" on"; }
         const dis=done&&!examMode?"disabled":"";
-        optsHtml+=`<div class="opt ${dis}${on} ${mark}" data-id="${q._id}" data-k="${k}" data-multi="${multi?1:0}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
+        optsHtml+=`<div class="opt ${dis}${on} ${mark}" data-id="${q._id}" data-k="${k}" data-multi="${multi?1:0}"><span class="k">${"ABCDE"[k]}</span><span>${esc(op)}</span></div>`;
       });
       body=`<div class="opts">${optsHtml}</div>`;
     }else{
@@ -3539,7 +3539,7 @@ function updateMeta(){
 function askDoubao(id){
   const q=QUESTIONS[id];
   const lines=["我在刷 Linux/MySQL 课堂笔记题目，这道题不会，请先给我一点提示，不要直接给答案：","","【题目】"+q.q,
-    ...q.opts.map((op,k)=>`${"ABCD"[k]}. ${op}`),"","笔记范围："+NOTES[q.date].date+" "+NOTES[q.date].title,"我自己的初步思路/疑问："];
+    ...q.opts.map((op,k)=>`${"ABCDE"[k]}. ${op}`),"","笔记范围："+NOTES[q.date].date+" "+NOTES[q.date].title,"我自己的初步思路/疑问："];
   copyText(lines.join("\n"));
   toast("题干已复制，去豆包对话框粘贴提问即可");
 }
@@ -3583,7 +3583,7 @@ function submit(){
     </div>
     ${wrongList.length?`<div class="wrong-list"><h3>❌ 错题回顾</h3>${
       wrongList.map(q=>{
-        const yourPick=curMode==="choice"&&answers[q._id]!==undefined?(Array.isArray(answers[q._id])?answers[q._id].map(i=>"ABCD"[i]).join(""):"ABCD"[answers[q._id]]):"未作答";
+        const yourPick=curMode==="choice"&&answers[q._id]!==undefined?(Array.isArray(answers[q._id])?answers[q._id].map(i=>"ABCDE"[i]).join(""):"ABCDE"[answers[q._id]]):"未作答";
         return `<div class="wrong-item"><b>第 ${batch.indexOf(q)+1} 题：</b>${q.q}<br>你的情况：${yourPick} ｜ 正确答案：${ansLetters(q)}. ${esc(ansText(q))}<br><span style="color:#059669">${whyHtml(q)}</span></div>`;
       }).join("")}</div>`:""}
     <div class="history"><h3>📈 最近成绩</h3><table><thead><tr><th>时间</th><th>类型</th><th>得分</th><th>正确率</th></tr></thead><tbody>${histRows}</tbody></table></div>`;
@@ -3764,7 +3764,7 @@ function renderWordCard(){
         if(op===opts[ans]) mark="correct";
         else if(pick&&op===pick) mark="wrong";
       }
-      return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
+      return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${esc(op)}</span></div>`;
     }).join("");
     stage.innerHTML=`<div class="word-question">${dir==="zh" ? qText : esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="wFb"></div><div id="wDetail"></div>`;
     stage.querySelectorAll(".opt").forEach(el=>{
@@ -4110,7 +4110,7 @@ function renderCmdQuiz(){
       if(op===opts[ans]) mark="correct";
       else if(pick&&op===pick) mark="wrong";
     }
-    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${esc(op)}</span></div>`;
   }).join("");
   stage.innerHTML=`<div class="word-question">${esc(qText)}</div><div class="word-sub">${esc(sub)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="cFb"></div><div id="cDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
@@ -4219,7 +4219,7 @@ function renderNetQuiz(){
       if(k===q.ans) mark="correct";
       else if(pick===k) mark="wrong";
     }
-    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(op)}</span></div>`;
+    return `<div class="opt ${answered?"disabled":""} ${mark}" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${esc(op)}</span></div>`;
   }).join("");
   stage.innerHTML=`<div class="word-question">${esc(q.q)}</div><div class="opts">${optsHtml}</div><div class="word-feedback" id="nFb"></div><div id="nDetail"></div>`;
   stage.querySelectorAll(".opt").forEach(el=>{
