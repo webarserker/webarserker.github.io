@@ -301,7 +301,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.46</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.47</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3079,7 +3079,7 @@ const QUESTIONS = [
 {date:"g7", keepOrder:true, type:"tech", qtype:"single", q:"BurpSuite基于（ ）语言开发。", opts:["Perl", "Python", "Java", "Ruby"], ans:2, multi:false, hint:"Burp 用 Java", why:["BurpSuite 基于 Java 开发。"]},
 {date:"g2", keepOrder:true, type:"tech", qtype:"judge", q:"Nmap向目标端口发送TCP FIN报文，对于Windows系统的目标机，如果目标机未响应，则说明目标端口处于开放状态或被防火墙屏蔽；如果目标机返回TCP RST+ACK报文，则说明目标端口处于关闭状态。（ ）", opts:["正确", "错误"], ans:1, multi:false, hint:"FIN 扫描 Windows 判定", why:["FIN 扫描（发 TCP FIN 报文）这套判定说法对 Windows 目标机并不成立，和标准扫描结果对不上，所以题干说法错误。"]},
 {date:"g7", keepOrder:true, type:"tech", qtype:"judge", q:"在Nmap中，可以用-p选项指定扫描的目标端口，默认情况下，Nmap会扫描由-p选项指定的全部TCP和UDP端口。（ ）", opts:["正确", "错误"], ans:1, multi:false, hint:"-p 只指定 TCP 端口", why:["-p 指定端口，默认扫 TCP；UDP 要单独 -sU，不是全部 TCP+UDP，故错。"]},
-{date:"g7", keepOrder:true, type:"tech", qtype:"multi", q:"Nmap支持的主机发现方法包括（ ）。", opts:["TCP ACK", "ICMP ECHO", "TCP SYN", "ICMP TIMESTAMP"], ans:[0, 1, 2, 3], multi:true, hint:"nmap 主机发现方法", why:["TCP ACK、ICMP ECHO、TCP SYN、ICMP TIMESTAMP 都是 nmap 主机发现方法。"]},
+{date:"g7", keepOrder:true, type:"tech", qtype:"multi", q:"Nmap支持的主机发现方法包括（ ）。", opts:["TCP ACK", "ICMP ECHO", "TCP SYN", "ICMP TIMESTAMP"], ans:[0, 1, 2, 3], multi:true, hint:"主机发现就是判断目标“活没活”。Nmap 会从 ICMP 层和 TCP 层分别发探测包，看哪种报文能收到回应，能收到就说明主机在线。", why:["主机发现（host discovery）的目的：先判断目标 IP 上的主机是否存活，存活的才继续扫端口，没响应的就先跳过。", "ICMP 层探测：ECHO 就是普通 ping 回声请求（-PE）；TIMESTAMP 是 ICMP 时间戳请求（-PP），绕过只拦普通 ping 的环境。", "TCP 层探测：ACK（-PA）向端口发 ACK 包看是否回 RST/ACK；SYN（-PS）走半开握手发 SYN，类似未完成的三次握手探测。", "这四种报文 Nmap 都能用来探活，所以 A、B、C、D 全选。"]},
 {date:"g7", keepOrder:true, type:"tech", qtype:"single", q:"在Nmap中，可以利用（ ）选项指定扫描过程中所用的NSE脚本名称。", opts:["--script", "--script-name", "--script-args", "--script-file"], ans:0, multi:false, hint:"--script 指定 NSE", why:["--script 指定 NSE 脚本名称；--script-args 传脚本参数。"]},
 {date:"g7", keepOrder:true, type:"tech", qtype:"single", q:"在Nmap中，用于操作系统侦测的选项是（ ）。", opts:["-T", "-O", "-OS", "-W"], ans:1, multi:false, hint:"-O 操作系统侦测", why:["-O 做操作系统侦测；-T 是时序，-OS 不是标准选项。"]},
 {date:"g7", keepOrder:true, type:"tech", qtype:"single", q:"在Nmap端口扫描相关的选项中，（ ）单独使用时，主要用于探测防火墙是否对目标端口进行了过滤，而无法用于判定端口是否处于开放状态。", opts:["-sP", "-sS", "-sT", "-sA"], ans:3, multi:false, hint:"-sA 测过滤", why:["-sA（ACK 扫描）主要判断端口是否被防火墙过滤，不能判定开放/关闭。"]},
