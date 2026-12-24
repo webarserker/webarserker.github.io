@@ -308,7 +308,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.61</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.62</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3728,6 +3728,8 @@ let curMode = "choice";
 let examMode = false;
 let qFavOnly = false;
 let orderOffset = 0;   // 顺序模式：当前取到题库的第几个（翻页指针）
+let poolTotal = 0;     // 当前范围题库总题数（顺序进度展示用）
+let orderDone = 0;     // 顺序模式：本批之前已刷的题数
 
 /* ---------- 背单词状态（独立出题系统，与刷题互不影响） ---------- */
 let wSelected = new Set([WORDS[0].gid]);  // 背词范围：默认只练第一组，勾选独立于刷题
@@ -3886,12 +3888,14 @@ function poolQuestions(){
 function pickBatch(sizeOverride){
   const pool=poolQuestions();
   const size=sizeOverride||Math.min(parseInt($("batchSize").value),pool.length);
+  poolTotal=pool.length;
   if(!examMode && $("orderSelect").value==="order"){
     if(orderOffset>=pool.length) orderOffset=0;   // 刷到末尾回到开头
+    orderDone=orderOffset;                        // 本批之前已刷的全局题数
     batch=pool.slice(orderOffset, orderOffset+size).map(q=>{shuffleQOpts(q);return q;});
     orderOffset+=batch.length;
   } else {
-    orderOffset=0;
+    orderOffset=0; orderDone=0;
     batch=shuffle(pool).slice(0,size).map(q=>{shuffleQOpts(q);return q;});
   }
   answers={}; submitted={}; dictSelf={};
@@ -4137,8 +4141,16 @@ function updateMeta(){
   const done=Object.keys(answers).length+Object.keys(dictSelf).length, total=batch.length;
   let correct=0;
   batch.forEach(q=>{ if(curMode==="choice"){ if(ansEq(q,answers[q._id])) correct++; } else if(dictSelf[q._id]==="ok") correct++; });
-  $("metaText").textContent=`已答 ${done} / ${total} 题`;
-  $("metaScore").textContent=examMode?`大考作答 ${done}/${total}`:`答对 / 掌握 ${correct} · 未过关 ${done-correct}`;
+  const ordered=!examMode && $("orderSelect").value==="order";
+  if(ordered){
+    const doneAll=Math.min(poolTotal, orderDone+done);
+    const left=Math.max(0, poolTotal-doneAll);
+    $("metaText").textContent=`已刷 ${doneAll} / 共 ${poolTotal} 题`;
+    $("metaScore").textContent=`答对 / 掌握 ${correct} · 未过关 ${done-correct} · 剩余 ${left} 题`;
+  } else {
+    $("metaText").textContent=`已答 ${done} / ${total} 题`;
+    $("metaScore").textContent=examMode?`大考作答 ${done}/${total}`:`答对 / 掌握 ${correct} · 未过关 ${done-correct}`;
+  }
   $("barFill").style.width=(done/total*100)+"%";
 }
 
