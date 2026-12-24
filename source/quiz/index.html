@@ -489,7 +489,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.86</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.87</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -581,6 +581,7 @@ title: 尖峰刷题系统
               <option value="5">5 题（晨考）</option>
               <option value="10" selected>10 题</option>
               <option value="20">20 题（一批）</option>
+              <option value="50">50 题（长批）</option>
             </select>
           </label>
         </div>
@@ -4089,17 +4090,48 @@ const TERMS = {
   "密钥": "加密/解密所用的秘密参数。",
   "Shell": "命令解释器，执行系统命令的交互环境；拿 shell 即获得命令执行能力。",
   "进程": "正在运行的程序实例，占用内存和 CPU。",
-  "端口": "网络上区分不同服务的编号，如 80/443/3306。"
+  "端口": "网络上区分不同服务的编号，如 80/443/3306。",
+  "IP": "网络上每台主机的协议地址（如 192.168.1.1），用来在网络里定位主机。",
+  "TCP": "面向连接的传输协议，三次握手建立连接，有确认和重传、传输可靠，用于网页和文件。",
+  "UDP": "无连接的传输协议，不保证送达但速度快，多用于视频、域名查询。",
+  "HTTP": "超文本传输协议，浏览器和 Web 服务之间请求/响应所遵循的协议。",
+  "DNS": "域名解析服务，把域名翻译成对应的 IP 地址。",
+  "ICMP": "互联网控制报文协议，ping 判断主机通不通就是靠它。",
+  "ARP": "地址解析协议，把 IP 地址解析成网卡的 MAC 地址。",
+  "MAC": "网卡的硬件地址，在二层网络里标识一台设备。",
+  "DHCP": "动态主机配置协议，开机自动给设备分配 IP 地址。",
+  "VLAN": "虚拟局域网，把一台交换机在逻辑上划分成多个互不干扰的网段。",
+  "SSH": "加密的远程登录协议，用来命令行连接并管理服务器。",
+  "SYN": "TCP 握手发起标志位，客户端用它请求建立连接。",
+  "ACK": "TCP 确认应答标志位，表示已经收到对方报文。",
+  "FIN": "TCP 关闭连接标志位，用于四次挥手断开连接。",
+  "SIEM": "日志采集与关联分析平台，把零散日志汇聚、关联成告警。",
+  "UEBA": "用户与实体行为分析，靠行为基线发现异常账号或异常操作。",
+  "EDR": "端点检测与响应，监控主机行为并能隔离、阻断威胁。",
+  "SOAR": "安全编排自动化，把重复性处置做成剧本自动执行，减轻人工负担。",
+  "Playbook": "处置剧本，规定某一类事件按哪些步骤一步步处置。",
+  "USE CASE": "检测用例，从海量日志里识别出真实威胁的规则或场景。",
+  "MSS": "托管安全服务，把 7×24 监测和处置外包给专业安全团队。",
+  "OWASP": "开放式 Web 应用安全计划，公布常见 Web 漏洞与防护标准。",
+  "CIA": "信息安全三要素——机密性、完整性、可用性。",
+  "沙箱": "隔离的样本运行环境，先观察可疑程序的行为是否恶意，再决定放行。",
+  "CIS": "CIS Benchmarks，操作系统和设备的安全配置基线标准。",
+  "AWVS": "Web 漏洞扫描工具，自动爬站查找注入、弱口令等漏洞。",
+  "ZAP": "开源 Web 抓包与漏洞测试工具，用来分析和篡改 HTTP 请求。",
+  "RDB": "Redis 定时生成的数据快照文件，体积小、恢复快。",
+  "AOF": "Redis 追加写命令的日志，更安全但文件更大、恢复要重放命令。",
+  "PAM": "Linux 可插拔认证模块，登录、su、sudo、sshd 等认证统一走它。"
 };
 const TERM_KEYS=Object.keys(TERMS).sort((a,b)=>b.length-a.length);
-/* 把术语包成悬停可看解释的元素；先 esc 转义，再匹配词典（不破坏已有标签） */
+const TERM_LOW=Object.fromEntries(TERM_KEYS.map(k=>[k.toLowerCase(),k]));
+const TERM_RE=new RegExp("(?:"+TERM_KEYS.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+/* 把术语包成悬停可看解释的元素；单次合并正则扫描，插入的标签不会被二次包裹 */
 function termTip(s){
-  let t=esc(String(s==null?"":s));
-  for(const word of TERM_KEYS){
-    const te=esc(word).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    t=t.replace(new RegExp(te,"gi"), m=>`<span class="term">${m}<span class="term-pop">${esc(TERMS[word])}</span></span>`);
-  }
-  return t;
+  const t=esc(String(s==null?"":s));
+  return t.replace(TERM_RE, m=>{
+    const key=TERM_LOW[m.toLowerCase()]||TERM_KEYS[0];
+    return `<span class="term">${m}<span class="term-pop">${esc(TERMS[key])}</span></span>`;
+  });
 }
 
 /* 术语解释单例浮层：挂 body 用 fixed 定位，避免被题目卡片 backdrop-filter 层叠上下文压住/裁剪 */
