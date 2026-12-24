@@ -43,12 +43,15 @@ title: 尖峰刷题系统
 
   .controls{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;box-shadow:var(--shadow)}
   .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
+  .controls-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .controls-head h3{margin-bottom:0}
   .timeline{position:relative;margin:0 0 16px;padding-left:18px;border-left:2px solid var(--line)}
   .chips-group{margin-bottom:16px}
-  .chips-group-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 2px;margin-bottom:10px;user-select:none}
-  .cg-title{font-size:13px;font-weight:700;color:var(--sub)}
+  .chips-group-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 12px;margin-bottom:10px;border-radius:12px;user-select:none;transition:.15s}
+  .chips-group-head:hover{background:var(--panel2)}
+  .cg-title{font-size:13.5px;font-weight:700;color:var(--sub)}
   .cg-count{font-size:12px;color:var(--accent2);font-weight:700}
-  .cg-arrow{margin-left:auto;color:var(--sub);font-size:12px;transition:transform .15s}
+  .cg-arrow{margin-left:auto;color:var(--accent2);font-size:15px;font-weight:800;transition:transform .15s;line-height:1}
   .chips-group.collapsed .cg-arrow{transform:rotate(-90deg)}
   .chips-group.collapsed .chips{display:none}
   .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
@@ -84,7 +87,7 @@ title: 尖峰刷题系统
   .btn{border:none;border-radius:15px;padding:11px 20px;cursor:pointer;font-weight:700;transition:.16s}
   .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 16px rgba(192,132,252,.32)}
   .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 8px 22px rgba(192,132,252,.42)}
-  .btn-ghost{background:var(--panel2);backdrop-filter:blur(8px);color:var(--txt);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+  .btn-ghost{background:var(--panel2);backdrop-filter:blur(8px);color:var(--txt);border:1.5px solid rgba(168,85,247,.28);box-shadow:var(--shadow-soft)}
   .btn-ghost:hover{border-color:var(--accent);transform:translateY(-1px)}
   .btn-warn{background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.4)}
   .btn-exam{background:linear-gradient(120deg,#fb7185,#a855f7);color:#fff;box-shadow:0 5px 16px rgba(168,85,247,.3)}
@@ -340,7 +343,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.67</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.68</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -358,7 +361,10 @@ title: 尖峰刷题系统
 
   <section id="quizView">
     <section class="controls" id="quizControls">
-      <h3>① 选择刷题范围（可多选）</h3>
+      <div class="controls-head">
+        <h3>① 选择刷题范围（可多选）</h3>
+        <button type="button" class="linkbtn" id="collapseAllBtn">📂 全部折叠</button>
+      </div>
       <div class="timeline">
         <div class="chips-group collapsed" id="historyGroup">
           <div class="chips-group-head" id="historyHead">
@@ -3944,8 +3950,19 @@ $("tabCmd").onclick=()=>switchView("cmd");
 $("tabTable").onclick=()=>switchView("table");
 $("tabNet").onclick=()=>switchView("net");
 $("tabErr").onclick=()=>switchView("err");
-$("historyHead").onclick=()=>$("historyGroup").classList.toggle("collapsed");
-$("recentHead").onclick=()=>$("recentGroup").classList.toggle("collapsed");
+function syncCollapseBtn(){
+  const groups=[$("historyGroup"),$("recentGroup")];
+  const anyOpen=groups.some(g=>!g.classList.contains("collapsed"));
+  $("collapseAllBtn").textContent=anyOpen?"📂 全部折叠":"📂 全部展开";
+}
+$("historyHead").onclick=()=>{$("historyGroup").classList.toggle("collapsed");syncCollapseBtn();};
+$("recentHead").onclick=()=>{$("recentGroup").classList.toggle("collapsed");syncCollapseBtn();};
+$("collapseAllBtn").onclick=()=>{
+  const groups=[$("historyGroup"),$("recentGroup")];
+  const anyOpen=groups.some(g=>!g.classList.contains("collapsed"));
+  groups.forEach(g=>g.classList.toggle("collapsed",anyOpen));
+  syncCollapseBtn();
+};
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); syncQWrongBtn(); }
 
