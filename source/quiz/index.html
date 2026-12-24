@@ -167,9 +167,9 @@ title: 尖峰刷题系统
   .head-l{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
   .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
   .term{position:relative;color:var(--accent);border-bottom:1px dashed var(--accent);cursor:help;font-weight:600}
-  .term .term-pop{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#131720;color:#f5f7fa;border:1px solid rgba(168,85,247,.3);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:400;line-height:1.55;white-space:normal;width:max-content;max-width:270px;z-index:60;opacity:0;pointer-events:none;transition:.15s;box-shadow:0 10px 24px rgba(0,0,0,.32);text-align:left}
-  .term .term-pop::before{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#131720}
-  .term:hover .term-pop,.term:focus-within .term-pop{opacity:1;pointer-events:auto}
+  .term .term-pop{display:none}
+  #termFloat{position:fixed;left:0;top:0;z-index:10000;max-width:280px;background:#131720;color:#f5f7fa;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:400;line-height:1.6;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .14s,transform .14s,visibility .14s;pointer-events:none;text-align:left}
+  #termFloat.show{opacity:1;visibility:visible;transform:translateY(0)}
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.14s}
   .opt:hover{border-color:var(--accent);background:var(--panel);transform:translateY(-1px);box-shadow:var(--shadow-soft)}
@@ -204,6 +204,35 @@ title: 尖峰刷题系统
   .history{margin-top:16px;text-align:left}
   .history h3{font-size:15px;margin-bottom:10px}
   .history table{font-size:13px}
+
+  /* v0.9.81 成绩图表 */
+  .result-hero{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin:4px 0 6px}
+  .donut{position:relative;width:128px;height:128px;flex:none}
+  .donut svg{transform:rotate(-90deg);display:block}
+  .donut .d-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .donut .d-pct{font-size:27px;font-weight:900;color:#14181f;line-height:1}
+  .donut .d-lab{font-size:11px;color:#8a94a6;font-weight:700;margin-top:3px}
+  .hero-text{text-align:left;min-width:210px}
+  .hero-text .h-score{font-size:22px;font-weight:900;color:#14181f}
+  .hero-text .h-msg{color:#6b7280;font-size:13.5px;margin-top:6px;line-height:1.6}
+  .chart-card{background:#f7f9fc;border:1px solid #e7ebf1;border-radius:14px;padding:16px 18px;margin-top:16px;text-align:left}
+  .chart-card h4{font-size:13.5px;font-weight:800;color:#14181f;margin-bottom:14px}
+  .bars{display:flex;align-items:stretch;gap:8px;height:132px;overflow-x:auto;padding-top:4px}
+  .bar-col{flex:1 0 36px;max-width:48px;display:flex;flex-direction:column;align-items:center;height:100%}
+  .bar-val{font-size:10.5px;font-weight:800;color:#6b7280;line-height:1.2}
+  .bar-track{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0}
+  .bar{width:100%;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:4px;transition:height .5s ease}
+  .bar.exam{background:linear-gradient(180deg,#4b5563,#111827)}
+  .bar-x{font-size:10px;color:#9aa3b2;margin-top:6px;white-space:nowrap;line-height:1.2}
+  .bars-empty{font-size:12.5px;color:#8a94a6;padding:18px 0;text-align:center}
+  .type-rows{display:flex;flex-direction:column;gap:12px}
+  .type-row{display:grid;grid-template-columns:52px 1fr 78px;align-items:center;gap:11px;font-size:12.5px}
+  .type-row .t-name{color:#4b5563;font-weight:700}
+  .t-track{height:9px;border-radius:99px;background:#e9edf4;overflow:hidden}
+  .t-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
+  .t-fill.mid{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .t-fill.low{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+  .type-row .t-num{color:#6b7280;font-weight:700;text-align:right;white-space:nowrap}
 
   .cmp-group,.cmd-group{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
   .cmp-group h3,.cmd-group h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
@@ -397,7 +426,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.80</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.81</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -4010,6 +4039,47 @@ function termTip(s){
   return t;
 }
 
+/* 术语解释单例浮层：挂 body 用 fixed 定位，避免被题目卡片 backdrop-filter 层叠上下文压住/裁剪 */
+(function(){
+  const float=document.createElement("div");
+  float.id="termFloat";
+  document.body.appendChild(float);
+  let anchor=null, hideTimer=null;
+  function place(el){
+    const r=el.getBoundingClientRect(), f=float.getBoundingClientRect();
+    const gap=9, pad=8;
+    let top=r.top-f.height-gap, below=false;
+    if(top<pad){ top=r.bottom+gap; below=true; }
+    let left=r.left+r.width/2-f.width/2;
+    left=Math.max(pad, Math.min(left, window.innerWidth-f.width-pad));
+    float.style.top=top+"px";
+    float.style.left=left+"px";
+    float.classList.toggle("below",below);
+  }
+  function show(el){
+    const pop=el.querySelector(".term-pop");
+    if(!pop) return;
+    clearTimeout(hideTimer);
+    anchor=el;
+    float.textContent=pop.textContent;
+    float.classList.add("show");
+    place(el);
+  }
+  function scheduleHide(){ clearTimeout(hideTimer); hideTimer=setTimeout(()=>{float.classList.remove("show");anchor=null;},120); }
+  function hideNow(){ clearTimeout(hideTimer); float.classList.remove("show"); anchor=null; }
+  document.addEventListener("mouseover",e=>{ const t=e.target.closest&&e.target.closest(".term"); if(t) show(t); });
+  document.addEventListener("mouseout",e=>{ const t=e.target.closest&&e.target.closest(".term"); if(t && (!e.relatedTarget || !t.contains(e.relatedTarget))) scheduleHide(); });
+  document.addEventListener("focusin",e=>{ const t=e.target.closest&&e.target.closest(".term"); if(t) show(t); });
+  document.addEventListener("focusout",e=>{ const t=e.target.closest&&e.target.closest(".term"); if(t) scheduleHide(); });
+  document.addEventListener("click",e=>{
+    const t=e.target.closest&&e.target.closest(".term");
+    if(t){ e.preventDefault(); if(anchor===t && float.classList.contains("show")) hideNow(); else show(t); }
+    else if(!e.target.closest("#termFloat")) hideNow();
+  });
+  window.addEventListener("scroll",hideNow,true);
+  window.addEventListener("resize",hideNow);
+})();
+
 /* ===================== 视图切换 ===================== */
 const VIEW_KEY="sn_view_v1";
 const VIEW_LIST=["quiz","card","err","all","cmd","table","net"];
@@ -4456,9 +4526,12 @@ function submit(){
   const done=Object.keys(answers).length+Object.keys(dictSelf).length;
   if(done<batch.length){ if(!confirm(`还有 ${batch.length-done} 题未作答，确定交卷吗？`)) return; }
   let correct=0; const wrongList=[];
+  const typeStat={single:{name:"单选",n:0,ok:0},multi:{name:"多选",n:0,ok:0},judge:{name:"判断",n:0,ok:0}};
   batch.forEach(q=>{
     const isOk=curMode==="choice"?ansEq(q,answers[q._id]):dictSelf[q._id]==="ok";
     if(isOk) correct++; else wrongList.push(q);
+    const tk=q.qtype==="multi"?"multi":(q.qtype==="judge"?"judge":"single");
+    typeStat[tk].n++; if(isOk) typeStat[tk].ok++;
     // 大考也记录轨迹
     if(!examMode){ recordAnswer(q._id, isOk, curMode); }
     else { recordAnswer(q._id, isOk, "exam"); }
@@ -4473,13 +4546,33 @@ function submit(){
                     :(rate>=90?"很棒，掌握得很扎实！":rate>=60?"还不错，错题再巩固一下。":"别灰心，看完解析再来一批。");
   const whyHtml=q=>Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
   const histRows=exams.slice(-5).reverse().map((e,i)=>`<tr><td>${new Date(e.t).toLocaleString()}</td><td>${e.mode==="exam"?"大考":"练习"}</td><td>${e.correct}/${e.total}</td><td>${e.rate}%</td></tr>`).join("");
+  const ringColor=rate>=80?"#10b981":(rate>=60?"#6366f1":"#f43f5e");
+  const RC=2*Math.PI*52;
+  const donutHtml=`<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="#e9edf4" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="${ringColor}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${(RC*(1-rate/100)).toFixed(1)}"/></svg><div class="d-center"><span class="d-pct">${rate}%</span><span class="d-lab">正确率</span></div></div>`;
+  const recent=exams.slice(-10);
+  const barsHtml=recent.length?`<div class="bars">${recent.map(e=>{
+      const d=new Date(e.t), x=`${d.getMonth()+1}/${d.getDate()}`;
+      return `<div class="bar-col" title="${d.toLocaleString()} ${e.correct}/${e.total} ${e.rate}%"><span class="bar-val">${e.rate}</span><div class="bar-track"><div class="bar${e.mode==="exam"?" exam":""}" style="height:${Math.max(4,e.rate)}%"></div></div><span class="bar-x">${x}</span></div>`;
+    }).join("")}</div>`:`<div class="bars-empty">还没有历史成绩</div>`;
+  const typeRows=Object.values(typeStat).filter(t=>t.n>0);
+  const typeHtml=typeRows.length?`<div class="chart-card"><h4>📊 题型表现</h4><div class="type-rows">${typeRows.map(t=>{
+      const r=Math.round(t.ok/t.n*100), cls=r>=80?"":(r>=60?"mid":"low");
+      return `<div class="type-row"><span class="t-name">${t.name}</span><div class="t-track"><div class="t-fill ${cls}" style="width:${r}%"></div></div><span class="t-num">${t.ok}/${t.n} · ${r}%</span></div>`;
+    }).join("")}</div></div>`:"";
+  const chartsHtml=`<div class="chart-card"><h4>📈 最近 ${recent.length} 次正确率${examMode?"（深色柱为大考）":""}</h4>${barsHtml}</div>${typeHtml}`;
   area.innerHTML=`
-    <div class="score">${correct} / ${batch.length}</div>
-    <div class="sub">${examMode?"🎯 大考":"本次"}正确率 ${rate}% ｜ ${msg}</div>
+    <div class="result-hero">
+      ${donutHtml}
+      <div class="hero-text">
+        <div class="h-score">${correct} / ${batch.length} 题</div>
+        <div class="h-msg">${examMode?"🎯 大考":"本次练习"}｜${msg}</div>
+      </div>
+    </div>
     <div class="btns">
       <button type="button" class="btn btn-primary" id="againBtn2">重新生成一批</button>
       ${wrongList.length?`<button type="button" class="btn btn-warn" id="wrongBtn2">只刷未掌握（${wrongList.length}）</button>`:""}
     </div>
+    ${chartsHtml}
     ${wrongList.length?`<div class="wrong-list"><h3>❌ 错题回顾</h3>${
       wrongList.map(q=>{
         const yourPick=curMode==="choice"&&answers[q._id]!==undefined?(Array.isArray(answers[q._id])?answers[q._id].map(i=>"ABCDE"[i]).join(""):"ABCDE"[answers[q._id]]):"未作答";
