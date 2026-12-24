@@ -65,6 +65,10 @@ title: 尖峰刷题系统
   .btn-exam{background:linear-gradient(120deg,#fb7185,#a855f7);color:#fff;box-shadow:0 5px 16px rgba(168,85,247,.3)}
   .stat-pill{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
   .stat-pill b{color:var(--accent)}
+  .stat-pill.search-hit{font-size:13px;padding:6px 14px}
+  .stat-pill.search-hit .hit-label{font-weight:700;color:var(--accent);letter-spacing:.5px}
+  .stat-pill.search-hit b{font-size:15px;font-weight:700}
+  .stat-pill.search-hit .hit-sub{color:var(--sub);font-size:12px;font-weight:400}
 
   .meta-sticky{position:sticky;top:0;z-index:30;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 12px;box-shadow:0 4px 14px rgba(192,132,252,.12)}
   .meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin:0 0 10px;gap:10px;flex-wrap:wrap}
@@ -304,7 +308,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.57</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.58</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -4031,7 +4035,7 @@ function renderQuizSearch(){
   if(!scored.length){ box.innerHTML=`<div class="empty">没搜到包含「${esc(raw)}」的题目。</div>`; return; }
   const LIMIT=30;
   const shown=scored.slice(0,LIMIT);
-  let head=`<div class="stat-pill">命中 <b>${scored.length}</b> 题${scored.length>LIMIT?`（按相关度展示前 ${LIMIT}）`:''}</div>`;
+  let head=`<div class="stat-pill search-hit"><span class="hit-label">命中</span>&nbsp;<b>${scored.length}</b>&nbsp;题${scored.length>LIMIT?`<span class="hit-sub">（按相关度展示前 ${LIMIT}）</span>`:''}</div>`;
   if(scored.length>LIMIT) head+=`<p class="note-tip">结果较多，已优先展示题干、选项命中最相关的题目；再补一两个关键词可缩小范围。</p>`;
   box.innerHTML=head+shown.map((x,i)=>searchCardHtml(x.q,i,tokens)).join("");
 }
