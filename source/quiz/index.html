@@ -231,6 +231,31 @@ title: 尖峰刷题系统
   textarea:focus{outline:none;border-color:var(--accent)}
   .selfeval{display:flex;gap:10px;margin-top:10px}
 
+  /* ===== v0.9.86 做题/搜题卡片舒展重排（仅作答区，不影响背词与成绩图表） ===== */
+  #quizArea .card{padding:26px 28px;border-radius:20px;margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(16,24,40,.05),0 22px 46px -26px rgba(30,41,59,.30)}
+  #quizArea .card .top{margin-bottom:15px}
+  #quizArea .qno{font-size:14.5px}
+  #quizArea .qtext{font-size:17.5px;line-height:1.72;font-weight:700;color:#14181f;margin:4px 0 19px;letter-spacing:.1px}
+  #quizArea .opts{gap:13px}
+  #quizArea .opt{padding:15px 18px;border-radius:15px;font-size:15px;line-height:1.62;gap:13px;align-items:flex-start}
+  #quizArea .opt .k{width:28px;height:28px;font-size:13.5px;margin-top:1px}
+  #quizArea .opt>span:last-child{flex:1;min-width:0}
+  #quizArea .actions{margin-top:18px;gap:16px;row-gap:10px}
+  #quizArea .linkbtn{font-size:13.5px}
+  #quizArea .ans-tag{font-size:14px;padding:9px 15px;border-radius:11px;margin-top:15px}
+  #quizArea .box{font-size:14px;line-height:1.72;padding:14px 16px;border-radius:0 12px 12px 0;margin-top:14px}
+  #quizArea .box .lab{font-size:13.5px;margin-bottom:6px}
+  #quizArea .search-hit{margin:2px 0 16px}
+  #quizSearchResult .note-tip{margin:0 0 14px}
+  @media(max-width:640px){
+    #quizArea .card{padding:20px 17px;border-radius:17px;margin-bottom:15px}
+    #quizArea .qtext{font-size:16px;margin-bottom:16px}
+    #quizArea .opt{padding:13px 14px;font-size:14.5px;gap:11px}
+    #quizArea .opt .k{width:25px;height:25px;font-size:12.5px}
+    #quizArea .actions{gap:13px}
+  }
+
   .result{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;margin-top:10px;box-shadow:var(--shadow)}
   .result .score{font-size:34px;font-weight:800;color:var(--accent)}
   .result .sub{color:var(--sub);margin:8px 0 18px}
@@ -259,8 +284,8 @@ title: 尖峰刷题系统
   .bar-col{flex:1 0 36px;max-width:48px;display:flex;flex-direction:column;align-items:center;height:100%}
   .bar-val{font-size:10.5px;font-weight:800;color:#6b7280;line-height:1.2}
   .bar-track{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0}
-  .bar{width:100%;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:4px;transition:height .5s ease}
-  .bar.exam{background:linear-gradient(180deg,#4b5563,#111827)}
+  .bars .bar{width:100%;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:4px;transition:height .5s ease}
+  .bars .bar.exam{background:linear-gradient(180deg,#4b5563,#111827)}
   .bar-x{font-size:10px;color:#9aa3b2;margin-top:6px;white-space:nowrap;line-height:1.2}
   .bars-empty{font-size:12.5px;color:#8a94a6;padding:18px 0;text-align:center}
   .type-rows{display:flex;flex-direction:column;gap:12px}
@@ -464,7 +489,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.85</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.86</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -585,7 +610,6 @@ title: 尖峰刷题系统
           <button type="button" class="search-clear" id="quizSearchClear" aria-label="清空搜索">×</button>
         </div>
       </div>
-      <div id="quizSearchResult"></div>
       <p class="note-tip">轨迹说明：每题会记录第 1、2、3… 次作答的时间与对错，连续答对 2 次才算「掌握」毕业；答错越多、越久没复习的题，下次越优先出。刷完一批后点「导出答题记录 JSON」，把文件发给我，我据此分析你的薄弱点并生成下一批新题。</p>
     </section>
     </div><!-- /.bento-row -->
@@ -600,6 +624,7 @@ title: 尖峰刷题系统
         <div class="bar"><i id="barFill"></i></div>
       </div>
       <div id="cards" style="margin-top:16px"></div>
+      <div id="quizSearchResult"></div>
       <div class="actions">
         <button type="button" class="btn btn-primary" id="submitBtn">交卷查看结果</button>
         <button type="button" class="btn btn-ghost" id="againBtn" style="display:none">重新生成一批</button>
@@ -4302,6 +4327,14 @@ function startBatch(isExam){
   $("quizArea").style.display="block";
   $("quizControls").style.display="block";
   $("examBanner").style.display=examMode?"block":"none";
+  // 重新出题时退出搜题态，避免搜索结果与新批次卡片同屏
+  const _si=$("quizSearch");
+  if(_si){ _si.value=""; $("quizSearchClear").classList.remove("show"); }
+  const _sr=$("quizSearchResult");
+  if(_sr){ _sr.innerHTML=""; _sr.style.display="none"; }
+  $("cards").style.display="";
+  const _sm=document.querySelector("#quizArea .meta-sticky"); if(_sm) _sm.style.display="";
+  const _sa=document.querySelector("#quizArea > .actions"); if(_sa) _sa.style.display="";
   $("reshuffleBtn").style.display="";
   syncQWrongBtn();
   syncFavOnlyBtn();
@@ -4435,21 +4468,42 @@ function searchCardHtml(q, idx, tokens){
     ${whyHtml?`<div class="box why"><span class="lab">解析</span>${whyHtml}</div>`:""}
   </div>`;
 }
+function setQuizChromeForSearch(searching){
+  const meta=document.querySelector("#quizArea .meta-sticky");
+  const submitActions=document.querySelector("#quizArea > .actions");
+  if(meta) meta.style.display=searching?"none":"";
+  if(submitActions) submitActions.style.display=searching?"none":"";
+  $("cards").style.display=searching?"none":"";
+}
+/* 搜索结果渲染在全宽做题区；仅当结果区明显位于视口下方时才平滑带到位，输入中不反复跳 */
+function maybeScrollToSearch(){
+  requestAnimationFrame(()=>{
+    const r=$("quizSearchResult").getBoundingClientRect();
+    if(r.top>window.innerHeight*0.55) $("quizArea").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
 function renderQuizSearch(){
   const raw=$("quizSearch").value.trim();
   const box=$("quizSearchResult");
   $("quizSearchClear").classList.toggle("show", !!raw);
-  if(!raw){ box.innerHTML=""; box.style.display="none"; $("quizArea").style.display=batch.length?"block":"none"; return; }
+  if(!raw){
+    box.innerHTML=""; box.style.display="none";
+    setQuizChromeForSearch(false);
+    $("quizArea").style.display=batch.length?"block":"none";
+    return;
+  }
   const tokens=searchTokens(raw);
   const scored=QUESTIONS.map(q=>({q,s:searchScore(q,tokens)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  $("quizArea").style.display="block";
+  setQuizChromeForSearch(true);
   box.style.display="block";
-  $("quizArea").style.display="none";
-  if(!scored.length){ box.innerHTML=`<div class="empty">没搜到包含「${esc(raw)}」的题目。</div>`; return; }
+  if(!scored.length){ box.innerHTML=`<div class="empty">没搜到包含「${esc(raw)}」的题目。</div>`; maybeScrollToSearch(); return; }
   const LIMIT=30;
   const shown=scored.slice(0,LIMIT);
   let head=`<div class="stat-pill search-hit"><span class="hit-label">命中</span>&nbsp;<b>${scored.length}</b>&nbsp;题${scored.length>LIMIT?`<span class="hit-sub">（按相关度展示前 ${LIMIT}）</span>`:''}</div>`;
   if(scored.length>LIMIT) head+=`<p class="note-tip">结果较多，已优先展示题干、选项命中最相关的题目；再补一两个关键词可缩小范围。</p>`;
   box.innerHTML=head+shown.map((x,i)=>searchCardHtml(x.q,i,tokens)).join("");
+  maybeScrollToSearch();
 }
 
 function bindCardEvents(){
