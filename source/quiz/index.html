@@ -85,6 +85,10 @@ title: 尖峰刷题系统
   .qtype{color:#7c3aed;border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.08);font-weight:600}
   .head-l{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
   .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
+  .term{position:relative;color:var(--accent);border-bottom:1px dashed var(--accent);cursor:help;font-weight:600}
+  .term .term-pop{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#20242f;color:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:400;line-height:1.55;white-space:normal;width:max-content;max-width:270px;z-index:50;opacity:0;pointer-events:none;transition:.15s;box-shadow:0 10px 24px rgba(0,0,0,.28);text-align:left}
+  .term .term-pop::before{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#20242f}
+  .term:hover .term-pop,.term:focus-within .term-pop{opacity:1;pointer-events:auto}
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.14s}
   .opt:hover{border-color:var(--accent);background:var(--panel);transform:translateY(-1px);box-shadow:var(--shadow-soft)}
@@ -308,7 +312,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.62</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.63</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -3757,6 +3761,106 @@ function bindTagCloud(box, selKey, rerender){
 const $ = id => document.getElementById(id);
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+/* 专业术语词典：鼠标悬停在题面/选项/解析里的术语上，弹出一句诠释 */
+const TERMS = {
+  "访问控制维度": "访问控制关注「谁能访问、能访问到什么范围」，如口令强度、权限粒度、职责分离等。",
+  "访问控制粒度": "把权限拆到多细：是能访问整个库、某张表，还是只能操作某几个字段；粒度越细越安全。",
+  "基线管理": "为系统/账号/权限设定一套安全基准线，再逐项核查配置是否达标（如口令强度、超时锁定、最小权限）。",
+  "职责分离": "把关键操作拆给不同人/不同角色，避免一人既审批又执行、既开发又运维，降低滥用和舞弊风险。",
+  "权限分离": "按最小需要把权限拆开授予，不把管理员、业务、审计等权限叠在同一个账号上。",
+  "最小权限": "账号只授予完成本职工作所必需的最小权限，不多给；业务账号不给管理员权限。",
+  "账号自动锁定": "连续输错口令达到次数后自动锁定账号一段时间，防止口令被暴力破解；属账号安全策略，不是访问控制粒度。",
+  "口令复杂度": "口令要达到的强度要求：长度、大小写、数字、特殊字符混合，避免弱口令。",
+  "SOC": "安全运营中心（Security Operations Center），集中监测告警、做威胁分析与应急处置。",
+  "蜜罐": "伪装成有价值的诱饵主机/服务，诱骗攻击方来打，从而捕捉其手法、采集溯源证据。",
+  "溯源": "攻击发生后回溯攻击路径、攻击者身份和入口，还原入侵全过程。",
+  "WAF": "Web 应用防火墙，部署在 Web 前，按规则拦截 SQL 注入、XSS 等恶意请求。",
+  "IDS": "入侵检测系统，只监测告警、不阻断流量。",
+  "IPS": "入侵防御系统，能检测并在链路上直接阻断恶意流量。",
+  "NGFW": "下一代防火墙，融合端口/策略、应用识别、入侵防御等能力的高级防火墙。",
+  "APT": "高级持续性威胁，有组织、长周期、定向渗透的高级攻击。",
+  "webshell": "Web shell，攻击者传上去的命令执行网页后门，可在 Web 上操作服务器。",
+  "payload": "攻击载荷，真正起到作用的那段代码/指令（如注入语句、反弹 shell 命令）。",
+  "EXP": "Exploit，漏洞利用程序，把某个漏洞打穿的具体代码或步骤。",
+  "内网渗透": "突破边界后，在内网机器之间横向移动、提权、扩散的过程。",
+  "提权": "从低权限账号升到 root/管理员等高权限，拿到更多操作能力。",
+  "RCE": "远程命令执行，攻击者能在目标服务器上直接执行命令。",
+  "SRC": "Security Response Center，厂商安全应急响应中心，接收外部漏洞上报。",
+  "0Day": "尚未公开、厂商还没补丁的漏洞。",
+  "SQL注入": "用户输入被拼进 SQL 语句被当成代码执行，从而脱库、改数据或拿权限。",
+  "时间盲注": "看不到回显，靠 SQL 条件让页面延迟（如 sleep）来逐位猜解数据。",
+  "布尔盲注": "看不到数据回显，只看页面返回 True/False 两种状态，逐位猜解。",
+  "联合查询": "用 UNION SELECT 把攻击者构造的结果拼进正常查询，借回显位带出数据。",
+  "堆叠注入": "用分号在一条语句后再接执行多条 SQL 语句。",
+  "报错注入": "故意触发数据库报错，把查询结果塞进报错信息里返回出来。",
+  "万能密码": "靠 or 1=1、注释等拼出使登录条件恒真的输入，绕过密码校验。",
+  "越权": "绕过权限控制，访问/操作了自己本不该碰的账号或数据。",
+  "水平越权": "同级用户之间互看互操作对方的数据（如改别人订单）。",
+  "垂直越权": "普通用户越到管理员权限，执行管理操作。",
+  "XSS": "跨站脚本，攻击者把脚本注入页面，在其他用户浏览器里执行。",
+  "CSRF": "跨站请求伪造，借用户已登录的身份诱导其点链接，代其发起请求。",
+  "SSRF": "服务端请求伪造，让服务器代替攻击者去访问内网/本地资源。",
+  "目录遍历": "用 ../ 等路径穿越跳出 Web 目录，读取服务器上的任意文件。",
+  "文件上传": "绕过类型/后缀校验，把 webshell 等可执行文件传到服务器上。",
+  "文件包含": "把可控文件名 include 进脚本，从而包含木马或读取敏感文件。",
+  "渗透测试": "在授权前提下模拟攻击者手法，检验系统漏洞和防护水平。",
+  "应急响应": "入侵/事件发生后的处置：遏制、清除、恢复、溯源和复盘。",
+  "等保": "网络安全等级保护，按级别对信息系统做安全建设与测评。",
+  "Redis": "内存数据库，常用作缓存；默认无密码、暴露公网时常被打成内网入口。",
+  "MySQL": "关系型数据库，数据按表存储，用 SQL 操作。",
+  "UNION": "SQL 合并查询，把两条 SELECT 的结果纵向拼在一起。",
+  "子查询": "嵌套在另一条 SQL 里的 SELECT 语句，结果作为外层条件或数据。",
+  "索引": "为表上的字段建立的快速查找结构，加快查询，用多了会拖慢写入。",
+  "外键": "表之间关联的约束字段，保证两张表数据一致性。",
+  "视图": "基于查询结果的虚拟表，本身不存数据，方便复用和限定可见范围。",
+  "DDL": "数据定义语言，建表/改表/删表等结构操作（CREATE/ALTER/DROP）。",
+  "DML": "数据操纵语言，增删改数据（INSERT/UPDATE/DELETE）。",
+  "DQL": "数据查询语言，即 SELECT 查询。",
+  "DCL": "数据控制语言，授权与回收权限（GRANT/REVOKE）。",
+  "GRANT": "给账号授予权限的 SQL 语句。",
+  "REVOKE": "从账号收回权限的 SQL 语句。",
+  "flush privileges": "刷新权限表，让对账号/权限的改动立即生效。",
+  "SQLMAP": "自动化 SQL 注入工具，可探测、脱库、拿 shell。",
+  "BurpSuite": "Web 抓包改包工具，用于分析和篡改 HTTP 请求/响应。",
+  "Nmap": "网络探测/端口扫描工具，用来发现存活主机和开放端口。",
+  "CVE": "公开漏洞的统一编号，如 CVE-2021-XXXX。",
+  "漏洞": "系统设计或实现上的缺陷，可被攻击者利用造成危害。",
+  "弱口令": "过于简单、易猜的口令（如 123456、admin），极易被爆破。",
+  "暴力破解": "用字典穷举尝试口令直到猜对。",
+  "撞库": "拿其他平台泄露的账号密码批量尝试登录本站。",
+  "后门": "攻击者留下的隐蔽入口，可绕正常认证重新进入系统。",
+  "持久化": "入侵后保证系统重启或清理后仍能保留访问权限的手法。",
+  "社工": "社会工程学，靠骗人和诱导而非技术手段套取信息或进入系统。",
+  "钓鱼": "伪装成可信来源（邮件/链接）诱骗受害者交出账号或点木马。",
+  "Cookie": "浏览器本地保存的小数据，常携带登录标识。",
+  "Session": "服务器保存的会话状态，记录当前登录用户。",
+  "Token": "身份令牌，登录后用来在后续请求中证明身份的凭证串。",
+  "HTTPS": "加密的 HTTP，用 TLS/SSL 保证传输机密性和完整性。",
+  "TLS": "传输层安全协议，负责 HTTPS 里的加密通道。",
+  "SSL": "TLS 的旧称，加密传输协议。",
+  "RSA": "常用非对称加密算法，公钥加密、私钥解密，也可做签名。",
+  "MD5": "一种哈希算法，常用于校验完整性，已不宜单独做口令存储。",
+  "SHA": "安全哈希算法族（如 SHA-256），把任意数据压成固定长度摘要。",
+  "哈希": "把任意输入映射成定长摘要的单向运算，不可逆、不可还原原文。",
+  "对称加密": "加解密用同一把密钥，速度快，如 DES/AES。",
+  "非对称加密": "用公钥/私钥一对密钥，公钥加密私钥解密，如 RSA。",
+  "数字签名": "用私钥签名、公钥验签，证明内容未被篡改且来自本人。",
+  "密钥": "加密/解密所用的秘密参数。",
+  "Shell": "命令解释器，执行系统命令的交互环境；拿 shell 即获得命令执行能力。",
+  "进程": "正在运行的程序实例，占用内存和 CPU。",
+  "端口": "网络上区分不同服务的编号，如 80/443/3306。"
+};
+const TERM_KEYS=Object.keys(TERMS).sort((a,b)=>b.length-a.length);
+/* 把术语包成悬停可看解释的元素；先 esc 转义，再匹配词典（不破坏已有标签） */
+function termTip(s){
+  let t=esc(String(s==null?"":s));
+  for(const word of TERM_KEYS){
+    const te=esc(word).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    t=t.replace(new RegExp(te,"gi"), m=>`<span class="term">${m}<span class="term-pop">${esc(TERMS[word])}</span></span>`);
+  }
+  return t;
+}
+
 /* ===================== 视图切换 ===================== */
 const VIEW_KEY="sn_view_v1";
 const VIEW_LIST=["quiz","card","err","all","cmd","table","net"];
@@ -3957,20 +4061,20 @@ function renderCards(){
           else if(inPick) mark="wrong";
         } else if(inPick){ on=" on"; }
         const dis=done&&!examMode?"disabled":"";
-        optsHtml+=`<div class="opt ${dis}${on} ${mark}" data-id="${q._id}" data-k="${k}" data-multi="${multi?1:0}"><span class="k">${"ABCDE"[k]}</span><span>${esc(op)}</span></div>`;
+        optsHtml+=`<div class="opt ${dis}${on} ${mark}" data-id="${q._id}" data-k="${k}" data-multi="${multi?1:0}"><span class="k">${"ABCDE"[k]}</span><span>${termTip(op)}</span></div>`;
       });
       body=`<div class="opts">${optsHtml}</div>`;
     }else{
       const revealed=dictSelf[q._id]!==undefined;
       body=`<textarea id="ta-${q._id}" placeholder="凭记忆写出答案要点 / 命令，写完点「对照参考答案」…" ${revealed?"disabled":""}></textarea>
         <div class="actions"><button type="button" class="linkbtn" data-act="reveal" data-id="${q._id}">📖 对照参考答案</button></div>
-        <div class="box why" id="ref-${q._id}" style="display:none"><span class="lab">参考答案：${ansLetters(q)}. ${esc(ansText(q))}</span><div>${q.why.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
+        <div class="box why" id="ref-${q._id}" style="display:none"><span class="lab">参考答案：${ansLetters(q)}. ${termTip(ansText(q))}</span><div>${q.why.map(p=>`<p>${termTip(p)}</p>`).join("")}</div></div>
         <div class="selfeval" id="eval-${q._id}" style="display:${revealed?"flex":"none"}">
           <button type="button" class="btn btn-primary" data-eval="ok" data-id="${q._id}">✅ 掌握了</button>
           <button type="button" class="btn btn-warn" data-eval="no" data-id="${q._id}">❌ 还不会</button>
         </div>`;
     }
-    const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${esc(p)}</p>`).join(""):esc(q.why);
+    const whyHtml=Array.isArray(q.why)?q.why.map(p=>`<p>${termTip(p)}</p>`).join(""):termTip(q.why);
     const showWhy=curMode==="choice";
     const answered=curMode==="choice" ? (isMulti(q)?submitted[q._id]===true:answers[q._id]!==undefined) : false;
     const _picked=answers[q._id];
@@ -3978,7 +4082,7 @@ function renderCards(){
     const cardOk=answered&&!examMode?ansEq(q,_your):null;
     card.innerHTML=`
       <div class="top"><span class="head-l"><span class="qno">第 ${idx+1} 题</span><span class="tag qtype">${qType(q)}</span></span><span>${typeTag} <span class="tag">${NOTES[q.date].tag||NOTES[q.date].date}</span></span></div>
-      <div class="qtext">${esc(q.q)}</div>${body}
+      <div class="qtext">${termTip(q.q)}</div>${body}
       <div class="actions">
         ${isMulti(q)?`<button type="button" class="btn btn-primary" data-act="multiSubmit" data-id="${q._id}" ${submitted[q._id]?"disabled":""}>✅ 提交答案（可多选）</button>`:""}
         <button type="button" class="linkbtn" data-act="hint" data-id="${q._id}">💡 提示</button>
@@ -3987,7 +4091,7 @@ function renderCards(){
         <button type="button" class="linkbtn ${isFav("q_"+q._id)?"":"fav-off"}" data-act="fav" data-id="${q._id}">${isFav("q_"+q._id)?"⭐ 已收藏":"☆ 收藏"}</button>
       </div>
       <div class="box why" id="mfb-${q._id}" style="display:none;margin-top:10px"></div>
-      <div class="box" id="hint-${q._id}" style="display:${openHintIds.has(String(q._id))?'block':'none'}"><span class="lab">提示</span>${esc(q.hint)}</div>
+      <div class="box" id="hint-${q._id}" style="display:${openHintIds.has(String(q._id))?'block':'none'}"><span class="lab">提示</span>${termTip(q.hint)}</div>
       ${showWhy?`<div class="box why" id="why-${q._id}" style="display:${openWhyIds.has(String(q._id))?'block':'none'}"><span class="lab">解析</span>${whyHtml}</div>`:""}
       ${!examMode && answered ? (cardOk
         ? `<div class="ans-tag">✅ 回答正确：${ansLettersD(q)}</div>`
