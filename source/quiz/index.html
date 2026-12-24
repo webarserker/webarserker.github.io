@@ -77,21 +77,47 @@ title: 尖峰刷题系统
   .chip.on .chip-date{color:rgba(255,255,255,.8)}
   .chip.on .cnt{color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 8px}
   .chip.on:hover{border-color:var(--accent2)}
-  .zone{background:#fff;border:1px solid #e4dbef;border-radius:18px;padding:18px 20px;margin:16px 0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(110,95,140,.07),0 10px 28px rgba(110,95,140,.10)}
-  .zone-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .zone-head h3{font-size:14.5px;font-weight:700;margin:0;color:var(--txt)}
-  .zone-badge{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 3px 8px rgba(110,95,140,.25)}
-  .zone-1{background:#fff;border:1px solid #e4dbef;border-left:4px solid #3b82f6}
-  .zone-1 .zone-badge{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
-  .zone-2{background:#fff;border:1px solid #e4dbef;border-left:4px solid #8b5cf6}
-  .zone-2 .zone-badge{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
-  .zone-3{background:#fff;border:1px solid #e4dbef;border-left:4px solid #f43f5e}
-  .zone-3 .zone-badge{background:linear-gradient(135deg,#ef4444,#fb7185)}
-  .zone-flow{display:flex;flex-direction:column;align-items:center;margin:2px 0;color:#8b5a2b}
-  .zone-flow .route-line{width:2px;height:12px;border-left:2px dashed #c9a876}
-  .zone-flow .route-arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #a0763f;margin-top:-1px}
-  .zone-flow .node{width:9px;height:9px;border-radius:50%;background:#a0763f;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9a876;margin:1px 0}
+  .zone{background:#fff;border:1px solid #e7ebf1;border-radius:18px;padding:22px 24px;margin:16px 0;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 40px -22px rgba(30,41,59,.28)}
+  .zone-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .zone-head h3{font-size:15.5px;font-weight:800;margin:0;color:#14181f;letter-spacing:.2px}
+  .zone-badge{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+  .zone-flow{display:none}
   .zone-head .linkbtn{margin-left:auto}
+  #quizControls,#filterZone,#actionZone{scroll-margin-top:14px}
+
+  /* v0.9.80 步骤轨道 + Bento 主次布局 */
+  .step-track{display:flex;align-items:center;background:#fff;border:1px solid #e7ebf1;border-radius:16px;padding:13px 22px;margin:16px 0 4px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 32px -22px rgba(30,41,59,.3)}
+  .st-item{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#8a94a6;font-size:13.5px;font-weight:800;white-space:nowrap;transition:color .15s}
+  .st-item:hover{color:var(--accent)}
+  .st-num{width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+  .st-line{flex:1;height:2px;border-radius:2px;margin:0 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 28%,#eef1f6),#eef1f6)}
+  .bento-row{display:grid;grid-template-columns:minmax(290px,5fr) minmax(0,7fr);gap:16px;align-items:start;margin:16px 0}
+  .bento-row .zone{margin:0}
+  .bento-row .panel-grid{grid-template-columns:1fr;gap:13px}
+  .bento-row .btn-row{margin-top:0}
+  @media(max-width:820px){
+    .bento-row{grid-template-columns:1fr}
+    .step-track{padding:11px 15px}
+    .st-line{margin:0 9px}
+    .st-item .st-label{font-size:12.5px}
+  }
+  /* 题库选中：浅底 + 右上对勾（仅刷题视图，不影响背词模块） */
+  #quizView .chip{border-radius:13px}
+  #quizView .chip.on{border:1.5px solid color-mix(in srgb,var(--accent) 45%,#fff);background:color-mix(in srgb,var(--accent) 8%,#fff);box-shadow:0 10px 20px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+  #quizView .chip.on b{color:#14181f;padding-right:20px}
+  #quizView .chip.on span,#quizView .chip.on .chip-date{color:#8a94a6}
+  #quizView .chip.on .cnt{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,#fff);border-radius:8px;padding:1px 8px}
+  #quizView .chip.on::after{content:"\2713";position:absolute;top:9px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+  /* 主按钮/大考/次按钮/检索块收敛为干净质感 */
+  #quizView .btn-primary{background:var(--accent);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--accent) 75%,transparent)}
+  #quizView .btn-primary:hover{filter:brightness(1.05);box-shadow:0 14px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+  #quizView .btn-ghost{background:#fff;border:1.5px solid #e3e8f0;color:#3d4655;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  #quizView .btn-exam{background:#14181f;box-shadow:0 12px 24px -12px rgba(20,24,31,.75)}
+  #quizView .btn-exam:hover{filter:brightness(1.18)}
+  #quizView .search-block{background:#f7f9fc;border:1px solid #e7ebf1;border-radius:14px}
+  #quizView .search-block-title{color:#3d4655}
+  #quizView .search-box{background:#fff;border:1.5px solid #e3e8f0;box-shadow:none}
+  #quizView .search-box:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
   .search-block{margin-top:14px;background:var(--panel2);border:1px dashed rgba(168,85,247,.35);border-radius:16px;padding:14px 16px}
   .search-block-title{font-size:13px;font-weight:700;color:#a855f7;margin-bottom:10px}
   .search-block .search-wrap{margin-bottom:0}
@@ -371,7 +397,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.79</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.80</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -394,6 +420,13 @@ title: 尖峰刷题系统
   </div>
 
   <section id="quizView">
+    <nav class="step-track" aria-label="刷题配置步骤">
+      <a class="st-item" href="#quizControls"><span class="st-num">1</span><span class="st-label">选择题库</span></a>
+      <span class="st-line" aria-hidden="true"></span>
+      <a class="st-item" href="#filterZone"><span class="st-num">2</span><span class="st-label">筛选条件</span></a>
+      <span class="st-line" aria-hidden="true"></span>
+      <a class="st-item" href="#actionZone"><span class="st-num">3</span><span class="st-label">生成题目</span></a>
+    </nav>
     <section class="zone zone-1" id="quizControls">
       <div class="zone-head">
         <span class="zone-badge">1</span>
@@ -420,7 +453,8 @@ title: 尖峰刷题系统
       </div>
     </section>
     <div class="zone-flow" aria-hidden="true"><span class="route-line"></span><span class="node"></span><span class="route-arrow"></span></div>
-    <section class="zone zone-2">
+    <div class="bento-row">
+    <section class="zone zone-2" id="filterZone">
       <div class="zone-head"><span class="zone-badge">2</span><h3>设置筛选条件</h3></div>
       <div class="panel-grid">
           <label class="field">类别
@@ -460,7 +494,7 @@ title: 尖峰刷题系统
         </div>
     </section>
     <div class="zone-flow" aria-hidden="true"><span class="route-line"></span><span class="node"></span><span class="route-arrow"></span></div>
-    <section class="zone zone-3">
+    <section class="zone zone-3" id="actionZone">
       <div class="zone-head"><span class="zone-badge">3</span><h3>生成题目</h3></div>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="startBtn">开始出题</button>
@@ -487,6 +521,7 @@ title: 尖峰刷题系统
       <div id="quizSearchResult"></div>
       <p class="note-tip">轨迹说明：每题会记录第 1、2、3… 次作答的时间与对错，连续答对 2 次才算「掌握」毕业；答错越多、越久没复习的题，下次越优先出。刷完一批后点「导出答题记录 JSON」，把文件发给我，我据此分析你的薄弱点并生成下一批新题。</p>
     </section>
+    </div><!-- /.bento-row -->
 
     <section id="quizArea" style="display:none">
       <div class="exam-banner" id="examBanner" style="display:none">🎯 大考进行中：中途不显示对错，答完全部题目后统一交卷评分。</div>
