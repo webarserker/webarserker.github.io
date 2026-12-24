@@ -43,7 +43,14 @@ title: 尖峰刷题系统
 
   .controls{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;box-shadow:var(--shadow)}
   .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
-  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .chips-group{margin-bottom:16px}
+  .chips-group-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 2px;margin-bottom:10px;user-select:none}
+  .cg-title{font-size:13px;font-weight:700;color:var(--sub)}
+  .cg-count{font-size:12px;color:var(--accent2);font-weight:700}
+  .cg-arrow{margin-left:auto;color:var(--sub);font-size:12px;transition:transform .15s}
+  .chips-group.collapsed .cg-arrow{transform:rotate(-90deg)}
+  .chips-group.collapsed .chips{display:none}
   .chip{border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(8px);border-radius:16px;padding:12px 14px;cursor:pointer;user-select:none;font-size:13px;transition:.16s;display:flex;flex-direction:column;gap:3px}
   .chip:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-soft)}
   .chip b{font-size:13.5px;letter-spacing:.2px}
@@ -51,7 +58,10 @@ title: 尖峰刷题系统
   .chip .cnt{font-style:normal;color:var(--accent2);font-weight:700;margin-left:4px}
   .chip--date{border-color:#dbeafe;background:rgba(219,234,254,.35)}
   .chip--topic{border-color:#e9d5ff;background:rgba(233,213,255,.28)}
-  .chip.on{border-color:var(--accent2);background:linear-gradient(120deg,rgba(244,114,182,.12),rgba(192,132,252,.12));color:var(--txt);box-shadow:0 4px 12px rgba(192,132,252,.22)}
+  .chip.on{border-color:transparent;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;transform:scale(1.02);box-shadow:0 6px 18px rgba(168,85,247,.38)}
+  .chip.on span{color:rgba(255,255,255,.92)}
+  .chip.on .cnt{color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 8px}
+  .chip.on:hover{border-color:transparent}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   .filter-group{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:rgba(255,255,255,.45);border:1px dashed var(--line);border-radius:16px;padding:13px 15px}
   .filter-group + .filter-group{margin-top:12px}
@@ -325,7 +335,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.65</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.66</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -344,7 +354,22 @@ title: 尖峰刷题系统
   <section id="quizView">
     <section class="controls" id="quizControls">
       <h3>① 选择刷题范围（可多选）</h3>
-      <div class="chips" id="chips"></div>
+      <div class="chips-group" id="topicGroup">
+        <div class="chips-group-head" id="topicHead">
+          <span class="cg-title">🎯 SCSA-S 专题分组</span>
+          <span class="cg-count" id="topicCount"></span>
+          <span class="cg-arrow">▾</span>
+        </div>
+        <div class="chips" id="topicChips"></div>
+      </div>
+      <div class="chips-group collapsed" id="dateGroup">
+        <div class="chips-group-head" id="dateHead">
+          <span class="cg-title">🗂️ 早期日期笔记</span>
+          <span class="cg-count" id="dateCount"></span>
+          <span class="cg-arrow">▾</span>
+        </div>
+        <div class="chips" id="dateChips"></div>
+      </div>
       <div class="filter-group">
         <label>类别</label>
         <select id="typeSelect" onchange="syncQWrongBtn()">
@@ -3906,22 +3931,32 @@ $("tabCmd").onclick=()=>switchView("cmd");
 $("tabTable").onclick=()=>switchView("table");
 $("tabNet").onclick=()=>switchView("net");
 $("tabErr").onclick=()=>switchView("err");
+$("topicHead").onclick=()=>$("topicGroup").classList.toggle("collapsed");
+$("dateHead").onclick=()=>$("dateGroup").classList.toggle("collapsed");
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); syncQWrongBtn(); }
 
 let _noteCnt=null;
 function renderChips(){
   if(!_noteCnt){ _noteCnt={}; QUESTIONS.forEach(q=>{_noteCnt[q.date]=(_noteCnt[q.date]||0)+1;}); }
-  const box=$("chips"); box.innerHTML="";
+  const topicBox=$("topicChips"), dateBox=$("dateChips");
+  topicBox.innerHTML=""; dateBox.innerHTML="";
+  let topicSel=0, dateSel=0, topicN=0, dateN=0;
   Object.keys(NOTES).forEach(key=>{
     const n=NOTES[key];
     const div=document.createElement("div");
     const grp=n.tag?"chip--topic":"chip--date";
-    div.className="chip "+grp+(selected.has(key)?" on":"");
+    const on=selected.has(key);
+    div.className="chip "+grp+(on?" on":"");
     div.innerHTML=`<b>${n.tag||n.date}</b><span>${n.title} <em class="cnt">${_noteCnt[key]||0} 题</em></span>`;
     div.onclick=()=>toggleSel(key);
-    box.appendChild(div);
+    (n.tag?topicBox:dateBox).appendChild(div);
+    if(n.tag) topicN++; else dateN++;
+    if(on){ if(n.tag) topicSel++; else dateSel++; }
   });
+  const tc=$("topicCount"), dc=$("dateCount");
+  if(tc) tc.textContent=topicSel?`已选 ${topicSel}/${topicN}`:`${topicN} 组`;
+  if(dc) dc.textContent=dateSel?`已选 ${dateSel}/${dateN}`:`${dateN} 组`;
   const wbox=$("wordChips"); if(wbox){ wbox.innerHTML="";
     WORDS.forEach(g=>{
       const div=document.createElement("div");
