@@ -129,6 +129,19 @@ title: 尖峰刷题系统
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
   .btn-row .btn{height:42px}
+  /* v0.9.89 主 CTA 放大独占首行，辅助模式按钮降一级 */
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 12px}
+  #quizView .btn-hero{height:52px;padding:0 36px;font-size:16.5px;letter-spacing:.5px;border-radius:16px;
+    box-shadow:0 18px 32px -14px color-mix(in srgb,var(--accent) 85%,rgba(20,24,31,.35))}
+  #quizView .btn-hero:hover{transform:translateY(-2px);
+    box-shadow:0 22px 38px -14px color-mix(in srgb,var(--accent) 90%,rgba(20,24,31,.4))}
+  .btn-sub{margin-top:11px}
+  .btn-sub .btn{height:39px;font-size:13.5px}
+  @media(max-width:640px){
+    .cta-row{gap:10px}
+    .cta-row .btn-hero{flex:1 1 100%;width:100%}
+    .cta-row #reshuffleBtn{flex:1 1 100%}
+  }
   .stat-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
   .stat-row .linkbtn{margin-left:auto}
   .controls .row label{white-space:nowrap}
@@ -490,7 +503,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.88</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.89</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -590,9 +603,11 @@ title: 尖峰刷题系统
     <div class="zone-flow" aria-hidden="true"><span class="route-line"></span><span class="node"></span><span class="route-arrow"></span></div>
     <section class="zone zone-3" id="actionZone">
       <div class="zone-head"><span class="zone-badge">3</span><h3>生成题目</h3></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" id="startBtn">开始出题</button>
-        <button type="button" class="btn btn-ghost" id="reshuffleBtn" style="display:none">换一批新题</button>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary btn-hero" id="startBtn">🚀 开始出题</button>
+        <button type="button" class="btn btn-ghost" id="reshuffleBtn" style="display:none">🔄 换一批新题</button>
+      </div>
+      <div class="btn-row btn-sub">
         <button type="button" class="btn btn-ghost" id="wrongOnlyBtn" style="display:none">只刷未掌握（0）</button>
         <button type="button" class="btn btn-ghost" id="favOnlyBtn" style="display:none">⭐ 只看收藏</button>
         <button type="button" class="btn btn-exam" id="examBtn">🎯 综合大考（全范围 20 题）</button>
