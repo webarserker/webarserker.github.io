@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-24 22:35",
-  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源），pv_total=5848、今日 PV 288/UV 215；CSDN 公开文章列表真实读取 11 篇合计 3032（粉丝数未登录脱敏，未获取）；博客园公开列表为 JS 挑战壳、无人值守未登后台，本轮未读取，计数沿用上次 0 且 ok=false 不计入；掘金风控 HTTP444 不可读；小红书按用户要求停止自动抓取、沿用上次快照不计入。注意：本站 pv_total 较昨日 6248 回落系日志轮转/保留窗口变化，非真实掉量，当日增量以今日 PV 为准。所有数字真实抓取，未估算注水。",
-  "total": 8880,
+  "updated": "2026-12-25 22:35",
+  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源），pv_total=5634、今日 PV 447/UV 211；pv_total 较昨日 5848 回落系日志保留窗口滚动（当前仅保留 12-12 起），非真实掉量，当日表现以今日 PV 447 为准。CSDN 公开文章列表真实读取 12 篇合计 3332；其中含 CSDN 独有旧文《渗透DVWA靶场安装教程》295（无对应本站文章），与昨日同口径 11 篇合计 3037、较上轮 3032 真实日增 +5（MySQL 全记录 +4、DNAT +1）；粉丝数未登录被脱敏为 0，未获取。博客园后台需登录、定时任务无人值守，本轮未读取，计数沿用上次 0 且 ok=false 不计入；掘金返回反爬 JS 挑战壳，标记风控不可读；小红书按用户要求停止自动抓取、沿用上次快照不计入。所有数字真实抓取，未估算注水。",
+  "total": 8966,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 3032,
+      "views": 3332,
       "ok": true,
-      "note": "公开文章列表真实读取 11 篇；粉丝数未登录脱敏为0不可信，未获取到真实粉丝"
+      "note": "公开列表真实读取 12 篇合计 3332（含未映射本站的 CSDN 旧文 295）；同口径 11 篇较昨日 +5；粉丝未登录脱敏，未获取真实粉丝数"
     },
     {
       "key": "xhs",
@@ -22,21 +22,21 @@
       "name": "博客园",
       "views": 0,
       "ok": false,
-      "note": "公开列表为JS挑战壳、定时任务未登录后台，本轮未读取；0 为 2026-12-23 快照沿用，不计入 total"
+      "note": "i.cnblogs.com 跳转登录页，定时任务无人值守未读取；0 为历史快照沿用，不计入 total"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "站点风控 HTTP 444，暂无法读取，不计入 total"
+      "note": "返回反爬 JS 挑战壳（风控），暂无法读取，不计入 total"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5848,
+      "views": 5634,
       "ok": true,
-      "note": "nginx 日志 pv_total；今日 PV 288、UV 215；累计回落为日志轮转口径，非掉量"
+      "note": "nginx 日志 pv_total；今日 PV 447、UV 211；累计回落为日志窗口滚动口径，非掉量"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-18",
       "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
       "views": {
-        "csdn": 297,
+        "csdn": 301,
         "cnblogs": 0,
-        "site": 249
+        "site": 251
       }
     },
     {
@@ -57,7 +57,7 @@
       "views": {
         "csdn": 382,
         "cnblogs": 0,
-        "site": 130
+        "site": 125
       }
     },
     {
@@ -67,7 +67,7 @@
       "views": {
         "csdn": 183,
         "cnblogs": 0,
-        "site": 129
+        "site": 131
       }
     },
     {
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 323,
         "cnblogs": 0,
-        "site": 73
+        "site": 57
       }
     },
     {
@@ -87,7 +87,7 @@
       "views": {
         "csdn": 273,
         "cnblogs": 0,
-        "site": 72
+        "site": 68
       }
     },
     {
@@ -95,9 +95,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
       "views": {
-        "csdn": 328,
+        "csdn": 329,
         "cnblogs": 0,
-        "site": 69
+        "site": 62
       }
     },
     {
@@ -107,7 +107,7 @@
       "views": {
         "csdn": 333,
         "cnblogs": 0,
-        "site": 81
+        "site": 84
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 374,
         "cnblogs": 0,
-        "site": 78
+        "site": 82
       }
     },
     {
@@ -127,7 +127,7 @@
       "views": {
         "csdn": 173,
         "cnblogs": 0,
-        "site": 71
+        "site": 53
       }
     },
     {
@@ -137,7 +137,7 @@
       "views": {
         "csdn": 175,
         "cnblogs": 0,
-        "site": 100
+        "site": 102
       }
     },
     {
@@ -147,7 +147,7 @@
       "views": {
         "csdn": 191,
         "cnblogs": 0,
-        "site": 42
+        "site": 32
       }
     }
   ],
