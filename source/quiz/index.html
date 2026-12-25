@@ -3,7 +3,7 @@ layout: false
 title: 尖峰刷题系统
 ---
 <!DOCTYPE html>
-<html lang="zh-CN" data-uimode="soft">
+<html lang="zh-CN" data-uimode="soft" data-motion="reduced">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -13,16 +13,28 @@ title: 尖峰刷题系统
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
   :root{
-    --bg:#fff5fa; --panel:rgba(255,255,255,.86); --panel2:rgba(255,255,255,.6); --line:#e6dcef;
-    --txt:#33273f; --sub:#806f90; --accent:#7c9cff; --accent2:#c084fc;
-    --ok:#34d399; --bad:#fb7185; --warn:#fbbf24; --word:#f472b6; --radius:18px;
-    --shadow:0 12px 28px rgba(110,95,140,.13);
-    --shadow-soft:0 4px 12px rgba(110,95,140,.10);
-    --glow:0 8px 24px rgba(192,132,252,.3);
+    /* 表面 / 文本 / 描边 */
+    --bg:#f4f7fc; --panel:rgba(255,255,255,.92); --panel2:#f4f6fa; --line:#e6e9f0;
+    --txt:#2b2f38; --sub:#6b7280;
+    /* 强调色：--accent 白字对比≥4.5:1，--accent-strong 用于渐变深端/按压；三皮肤在下方覆盖 */
+    --accent:#2563eb; --accent2:#3b82f6; --accent-strong:#1d4ed8; --on-accent:#ffffff;
+    /* 反馈色（加深，保证图标/文字对比；淡底与边框由 color-mix 派生） */
+    --ok:#047857; --bad:#be123c; --warn:#b45309; --word:var(--accent);
+    --ok-bg:color-mix(in srgb,var(--ok) 9%,#fff); --ok-line:color-mix(in srgb,var(--ok) 38%,#fff);
+    --bad-bg:color-mix(in srgb,var(--bad) 8%,#fff); --bad-line:color-mix(in srgb,var(--bad) 38%,#fff);
+    --warn-bg:color-mix(in srgb,var(--warn) 10%,#fff); --warn-line:color-mix(in srgb,var(--warn) 42%,#fff);
+    /* 形状 / 阴影 */
+    --radius:16px; --radius-sm:10px;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 14px 32px -22px rgba(30,41,59,.28);
+    --shadow-soft:0 2px 10px rgba(16,24,40,.06);
+    --glow:0 8px 24px color-mix(in srgb,var(--accent) 26%,transparent);
+    /* 字体：离线系统字体栈，不引外部 CDN */
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Code",Consolas,"Liberation Mono","Courier New",monospace;
   }
-  html[data-skin="blue"]{--accent:#3b82f6;--accent2:#60a5fa}
-  html[data-skin="purple"]{--accent:#8b5cf6;--accent2:#c084fc}
-  html[data-skin="red"]{--accent:#ef4444;--accent2:#fb7185}
+  html[data-skin="blue"]{--accent:#2563eb;--accent2:#3b82f6;--accent-strong:#1d4ed8}
+  html[data-skin="purple"]{--accent:#7c3aed;--accent2:#8b5cf6;--accent-strong:#6d28d9}
+  html[data-skin="red"]{--accent:#dc2626;--accent2:#ef4444;--accent-strong:#b91c1c}
   .skin-picker{display:flex;align-items:center;gap:8px}
   .mode-picker{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:2px;margin-left:auto}
   .mode-btn{border:none;background:transparent;color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s}
@@ -35,24 +47,24 @@ title: 尖峰刷题系统
   .skin-dot[data-skin="purple"]{background:linear-gradient(135deg,#8b5cf6,#c084fc)}
   .skin-dot[data-skin="red"]{background:linear-gradient(135deg,#ef4444,#fb7185)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{position:relative;background:linear-gradient(180deg,#f5f9ff 0%,#eaf2fb 52%,#eef4fa 100%);background-attachment:fixed;color:var(--txt);font-family:"Baloo 2","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;padding:0 0 130px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:100vh}
+  body{position:relative;background:linear-gradient(180deg,#f6f8fc 0%,#eef1f7 52%,#f3f5f9 100%);background-attachment:fixed;color:var(--txt);font-family:var(--font-sans);font-variant-numeric:tabular-nums;line-height:1.6;padding:0 0 130px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:100vh}
   body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-    radial-gradient(640px 440px at 10% 8%,rgba(147,180,255,.16),transparent 62%),
-    radial-gradient(600px 460px at 92% 16%,rgba(196,181,253,.14),transparent 62%);
+    radial-gradient(640px 440px at 10% 8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%),
+    radial-gradient(600px 460px at 92% 16%,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 62%);
     animation:bgFloat 18s ease-in-out infinite alternate}
   body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(245,249,255,.34),rgba(238,244,250,.52)),url('/img/bg-ring-cloud.jpg') center 30%/cover no-repeat;opacity:.82;mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 70%,transparent 96%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 70%,transparent 96%)}
   @keyframes bgFloat{0%{background-position:0 0}100%{background-position:6% 4%}}
   #bgCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
   header{padding:32px 0 18px;border-bottom:1px solid var(--line)}
-  header h1{font-size:27px;font-weight:800;letter-spacing:.5px;background:linear-gradient(120deg,#f472b6,#8b5cf6 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header h1{font-size:27px;font-weight:800;letter-spacing:.5px;color:#14181f}
   header p{color:var(--sub);margin-top:6px;font-size:14px}
-  .badge{display:inline-block;background:linear-gradient(120deg,rgba(244,114,182,.12),rgba(192,132,252,.12));color:#a855f7;border:1px solid rgba(244,114,182,.3);border-radius:999px;padding:3px 12px;font-size:12px;margin-left:6px;font-weight:700}
+  .badge{display:inline-block;background:color-mix(in srgb,var(--accent) 9%,#fff);color:var(--accent-strong);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:999px;padding:3px 12px;font-size:12px;margin-left:6px;font-weight:700}
 
   .tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
   .tab{border:1.5px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);color:var(--sub);border-radius:15px;padding:10px 17px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-soft);transition:.18s}
   .tab:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--txt)}
-  .tab.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(192,132,252,.32)}
+  .tab.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-strong));box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
 
   .controls{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;box-shadow:var(--shadow)}
   .controls h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:12px}
@@ -76,7 +88,7 @@ title: 尖峰刷题系统
   .chip .cnt{font-style:normal;color:var(--accent2);font-weight:700;margin-left:4px}
   .chip--date{border-color:var(--line);background:#fff}
   .chip--topic{border-color:var(--line);background:#fff}
-  .chip.on{border-color:var(--accent2);border-width:2px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.38)}
+  .chip.on{border-color:var(--accent);border-width:2px;background:linear-gradient(120deg,var(--accent),var(--accent-strong));color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 34%,transparent)}
   .chip.on span{color:rgba(255,255,255,.92)}
   .chip.on .chip-date{color:rgba(255,255,255,.8)}
   .chip.on .cnt{color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 8px}
@@ -156,7 +168,7 @@ title: 尖峰刷题系统
   .metrics{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .metric{display:inline-flex;flex-direction:column;gap:2px;line-height:1.25}
   .metric b{font-size:19px;font-weight:800;color:#14181f;letter-spacing:.2px}
-  .metric .m-label{font-size:11.5px;color:#98a2b3;font-weight:600}
+  .metric .m-label{font-size:11.5px;color:#6b7280;font-weight:600}
   .metric-sep{width:1px;height:26px;background:#e6e9f0}
   .head-actions{margin-left:auto;display:flex;align-items:center;gap:14px}
   #actionZone .head-actions .linkbtn{margin-left:0;color:#98a2b3;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -173,7 +185,7 @@ title: 尖峰刷题系统
   .controls .row select{flex:0 1 auto;min-width:0;max-width:100%}
   select,button{font-family:inherit;font-size:14px}
   select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:var(--shadow-soft);height:38px}
-  select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,156,255,.15)}
+  select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
   select option{background:#ffffff;color:var(--txt)}
   /* v0.9.85 筛选下拉：填充式控件 + 中性小标题；Chromium135+ 用 base-select 连展开面板一起美化，旧内核回退系统面板 */
   #quizView .field{gap:7px;font-size:12px;font-weight:700;color:#6b7280;letter-spacing:.3px}
@@ -214,12 +226,12 @@ title: 尖峰刷题系统
     #quizView .field select option::checkmark{color:var(--accent)}
   }
   .btn{border:none;border-radius:15px;padding:11px 20px;cursor:pointer;font-weight:700;transition:.16s}
-  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 16px rgba(192,132,252,.32)}
-  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 8px 22px rgba(192,132,252,.42)}
-  .btn-ghost{background:var(--panel2);backdrop-filter:blur(8px);color:var(--txt);border:1.5px solid rgba(168,85,247,.28);box-shadow:var(--shadow-soft)}
+  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent-strong));color:#fff;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .btn-primary:hover{filter:brightness(1.05);transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 38%,transparent)}
+  .btn-ghost{background:var(--panel2);color:var(--txt);border:1.5px solid var(--line);box-shadow:var(--shadow-soft)}
   .btn-ghost:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .btn-warn{background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.4)}
-  .btn-exam{background:linear-gradient(120deg,#fb7185,#a855f7);color:#fff;box-shadow:0 5px 16px rgba(168,85,247,.3)}
+  .btn-warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+  .btn-exam{background:color-mix(in srgb,var(--accent) 8%,#fff);color:var(--accent-strong);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);box-shadow:none}
   .stat-pill{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
   .stat-pill b{color:var(--accent)}
   .stat-pill.search-hit{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:6px 14px;margin-bottom:14px}
@@ -230,7 +242,7 @@ title: 尖峰刷题系统
   .meta-sticky{position:sticky;top:0;z-index:30;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 12px;box-shadow:0 4px 14px rgba(192,132,252,.12)}
   .meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin:0 0 10px;gap:10px;flex-wrap:wrap}
   .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(120deg,var(--accent),var(--accent2));width:0;transition:.3s;border-radius:999px}
+  .bar i{display:block;height:100%;background:linear-gradient(120deg,var(--accent),var(--accent-strong));width:0;transition:.3s;border-radius:999px}
 
   .card{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
   .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
@@ -238,8 +250,8 @@ title: 尖峰刷题系统
   .tag{color:var(--sub);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}
   .ans-tag{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#065f46;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:10px;padding:7px 13px}
   .ans-tag.bad{color:#9f1239;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.35)}
-  .type-word{color:var(--word);border-color:rgba(192,132,252,.4)}
-  .qtype{color:#7c3aed;border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.08);font-weight:600}
+  .type-word{color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 35%,#fff)}
+  .qtype{color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 32%,#fff);background:color-mix(in srgb,var(--accent) 8%,#fff);font-weight:600}
   .head-l{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
   .qtext{font-size:15.5px;font-weight:500;margin-bottom:14px}
   .term{position:relative;color:var(--accent);border-bottom:1px dashed var(--accent);cursor:help;font-weight:600}
@@ -249,11 +261,20 @@ title: 尖峰刷题系统
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--panel2);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.14s}
   .opt:hover{border-color:var(--accent);background:var(--panel);transform:translateY(-1px);box-shadow:var(--shadow-soft)}
-  .opt .k{font-weight:800;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-  .opt.correct{border-color:var(--ok);background:rgba(16,185,129,.1)}
-  .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.08)}
-  .opt.miss{border-color:#f59e0b;background:rgba(245,158,11,.1);border-style:dashed}
-  .opt.on{border-color:var(--accent);background:rgba(91,91,240,.12)}
+  .opt .k{font-weight:800;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-strong));width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .opt.correct{border-color:var(--ok-line);background:var(--ok-bg)}
+  .opt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+  .opt.miss{border-color:var(--warn-line);background:var(--warn-bg);border-style:dashed}
+  .opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,#fff)}
+  /* 正误不只靠颜色：右侧 ✓ / ✗ / ! 图形标记（纯 CSS，不改选项渲染 JS） */
+  .opt.correct::after,.opt.wrong::after,.opt.miss::after{
+    content:"";flex:0 0 auto;margin-left:auto;width:22px;height:22px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+    color:#fff;font-size:13px;font-weight:900;line-height:1;
+  }
+  .opt.correct::after{content:"\2713";background:var(--ok)}
+  .opt.wrong::after{content:"\2717";background:var(--bad)}
+  .opt.miss::after{content:"!";background:var(--warn)}
   .opt.disabled{cursor:default}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
   .linkbtn{background:none;border:none;color:var(--sub);cursor:pointer;font-size:13px;text-decoration:underline;padding:0}
@@ -355,14 +376,14 @@ title: 尖峰刷题系统
   .err-code .speak-btn{margin-left:6px}
   .scene{margin-top:12px;font-size:14px;line-height:1.7;color:var(--sub);text-align:left;background:var(--panel2);border-radius:10px;padding:10px 12px}
   .flash-actions{display:flex;gap:12px;justify-content:center;margin-top:18px}
-  .flash-mode.on{border-color:var(--accent2);color:var(--accent2);background:rgba(192,132,252,.12)}
+  .flash-mode.on{border-color:var(--accent);color:var(--accent-strong);background:color-mix(in srgb,var(--accent) 11%,#fff)}
   .btn,.chip,.opt,.linkbtn,.flash-mode{cursor:pointer}
   .flash-progress{color:var(--sub);font-size:13px;text-align:center;margin-bottom:12px}
 
   /* ===== 背单词 ===== */
   .word-modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .word-mode{border:1px solid var(--line);background:var(--panel2);backdrop-filter:blur(8px);color:var(--sub);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;transition:.15s}
-  .word-mode.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--word),var(--accent));box-shadow:0 4px 12px rgba(139,92,246,.28)}
+  .word-mode.on{border-color:transparent;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-strong));box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 28%,transparent)}
   .word-stage{max-width:620px;margin:8px auto}
   .word-question{font-size:23px;font-weight:700;text-align:center;margin:18px 0;color:var(--txt);word-break:break-word}
   .word-question .en{color:var(--word)}
@@ -391,9 +412,9 @@ title: 尖峰刷题系统
   .search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:var(--line);color:var(--sub);font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
   .search-clear.show{display:flex}
   .search-clear:hover{background:var(--accent);color:#fff}
-  .search-box{width:100%;background:var(--panel);border:1.5px solid rgba(168,85,247,.34);border-radius:14px;padding:12px 16px;font-size:14px;font-family:inherit;transition:.15s;box-shadow:var(--shadow-soft);color:var(--txt)}
+  .search-box{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;font-family:inherit;transition:.15s;box-shadow:var(--shadow-soft);color:var(--txt)}
   .search-box::placeholder{color:var(--sub)}
-  .search-box:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,156,255,.18);background:var(--panel)}
+  .search-box:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent);background:var(--panel)}
   .all-group{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
   .all-group h3{padding:14px 16px;font-size:14.5px;color:var(--accent)}
   .all-group .all-row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px dashed var(--line);font-size:13.5px;flex-wrap:wrap}
@@ -407,12 +428,12 @@ title: 尖峰刷题系统
   .cloud-tag:hover{opacity:1;transform:translateY(-1px)}
   .cloud-tag.on{outline:2px solid var(--txt);opacity:1}
   .cloud-tag.all{background:var(--panel2);color:var(--txt);border:1px solid var(--line);opacity:1}
-  .cloud-tag.all.on{border-color:var(--accent2);color:var(--accent2);background:rgba(192,132,252,.1)}
+  .cloud-tag.all.on{border-color:var(--accent);color:var(--accent-strong);background:color-mix(in srgb,var(--accent) 10%,#fff)}
   .word-detail{margin-top:12px;text-align:left}
   .word-detail .lab{font-weight:700;margin-bottom:4px}
   .word-detail .mem{margin-top:6px;color:#065f46;font-size:13px;line-height:1.6}
   .word-detail .note{margin-top:6px;color:#1d4ed8;font-size:13px;line-height:1.6;padding-left:8px;border-left:3px solid #bfdbfe}
-  .auto-mem{margin-top:6px;color:#7c3aed;font-size:13px;line-height:1.6;padding-left:8px;border-left:3px solid #ddd6fe}
+  .auto-mem{margin-top:6px;color:var(--accent-strong);font-size:13px;line-height:1.6;padding-left:8px;border-left:3px solid color-mix(in srgb,var(--accent) 30%,#fff)}
   .auto-mem .am-sub{color:var(--sub);font-size:12px;margin-top:3px}
   .am-cmp{margin-top:4px;color:var(--sub);font-size:12px}
   /* 单词分段 / 朗读 / 例句 / 命令跳转 */
@@ -432,8 +453,8 @@ title: 尖峰刷题系统
   .toast.show{opacity:1}
   .empty{color:var(--sub);text-align:center;padding:40px 0}
   .note-tip{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7}
-  mark{background:linear-gradient(120deg,rgba(192,132,252,.28),rgba(244,114,182,.28));color:#7c3aed;border-radius:3px;padding:0 2px}
-  .exam-banner{background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(139,92,246,.1));border:1px solid rgba(139,92,246,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:#6d28d9;margin-bottom:14px}
+  mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-strong);border-radius:3px;padding:0 2px}
+  .exam-banner{background:color-mix(in srgb,var(--accent) 7%,#fff);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--accent-strong);margin-bottom:14px}
   .file-hidden{display:none}
 
   /* ===== 移动端适配 ===== */
@@ -458,7 +479,7 @@ title: 尖峰刷题系统
     .flash-card .front{font-size:19px}
     .opt{padding:10px 11px}
   }
-  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(192,132,252,.22);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
+  .to-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow-soft);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:99}
   .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   @media(max-width:640px){.to-top{right:14px;bottom:18px;width:40px;height:40px}}
@@ -479,9 +500,9 @@ title: 尖峰刷题系统
   .jp{display:block;font-size:12px;font-weight:600;letter-spacing:3px;color:var(--sub);margin-top:4px}
   .h-deco{margin-right:8px;opacity:.9}
 
-  /* ===== 萌系强化 ===== */
-  .controls,.card,.cmp-group,.cmd-group,.group-card,.all-group,.flash-card{border:1.5px solid #f6d3ea;border-radius:24px;box-shadow:0 14px 34px rgba(196,132,247,.15),inset 0 1px 0 rgba(255,255,255,.65)}
-  header h1{filter:drop-shadow(0 3px 10px rgba(244,114,182,.25))}
+  /* ===== 卡片表面（v0.9.92 起描边/阴影走统一 token，不再写死粉边） ===== */
+  .controls,.card,.cmp-group,.cmd-group,.group-card,.all-group,.flash-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  header h1{filter:none}
   .btn-primary,.btn-exam,.tab.on,.word-mode.on{position:relative;overflow:hidden}
   .btn-primary::after,.btn-exam::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.38),transparent);border-radius:inherit;pointer-events:none}
   .mascot{position:fixed;left:18px;bottom:22px;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -587,6 +608,47 @@ title: 尖峰刷题系统
   @keyframes ringBreath{0%,100%{opacity:.32}50%{opacity:.6}}
   @keyframes ringCore{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
   @media(max-width:640px){.eye-ring{width:72px;height:72px;right:12px;top:70px}}
+
+  /* ============================================================
+     v0.9.92 长时间专注：代码等宽 / 去模糊叠加 / 动效开关 / 答题态挂件
+     ============================================================ */
+  code,kbd,pre,samp,.err-code,.word-example,td code{font-family:var(--font-mono)}
+  /* 表面已近实色，去掉多层 backdrop-filter，降低滚动合成开销 */
+  .tab,.controls,.chip,.btn-ghost,.meta-sticky,.card,.opt,.result,.cmp-group,.cmd-group,.flash-card,.word-mode,.group-card,.all-group{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+  /* 动效开关按钮（与“实用/专业”分段控件同高） */
+  .motion-picker{display:inline-flex}
+  .motion-btn{border:1px solid var(--line);background:var(--panel2);color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .motion-btn:hover{color:var(--txt);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+  .motion-btn[aria-pressed="true"]{color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 40%,#fff);background:color-mix(in srgb,var(--accent) 9%,#fff)}
+
+  /* 默认精简 data-motion="reduced"：停掉无限循环装饰与悬浮位移，保留颜色反馈与瞬时答题反馈 */
+  html[data-motion="reduced"] body::before,
+  html[data-motion="reduced"] .deco-item,
+  html[data-motion="reduced"] .petal,
+  html[data-motion="reduced"] .eye-ring,
+  html[data-motion="reduced"] .eye-ring *,
+  html[data-motion="reduced"] .mascot .avatar-wrap{animation:none !important}
+  html[data-motion="reduced"] .eye-ring,
+  html[data-motion="reduced"] .petal,
+  html[data-motion="reduced"] .deco-item,
+  html[data-motion="reduced"] #bgCanvas{display:none}
+  html[data-motion="reduced"] .chip:hover,
+  html[data-motion="reduced"] .opt:hover,
+  html[data-motion="reduced"] .tab:hover,
+  html[data-motion="reduced"] .btn-primary:hover,
+  html[data-motion="reduced"] .cloud-tag:hover,
+  html[data-motion="reduced"] .flash-card:hover{transform:none}
+
+  /* 答题/看解析时隐藏飞行挂件与光环，避免遮挡选项（独立观察脚本挂 data-answering，不改答题逻辑） */
+  html[data-answering="on"] .mascot,
+  html[data-answering="on"] .eye-ring{display:none !important}
+
+  /* 系统级“减弱动态效果”：动画/过渡归零，隐藏飞行飘落、粒子与撒花层 */
+  @media (prefers-reduced-motion: reduce){
+    html *,html *::before,html *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+    #bgCanvas,#bgDeco,.petal,.deco-item,.mascot,.eye-ring,#fxLayer{display:none !important}
+  }
 </style>
 </head>
 <body>
@@ -595,7 +657,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.91</span> <span class="badge" style="color:#a855f7;border-color:rgba(244,114,182,.3);background:linear-gradient(120deg,rgba(192,132,252,.12),rgba(244,114,182,.12))">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.92</span> <span class="badge">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
     <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
     <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
     <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
@@ -618,6 +680,9 @@ title: 尖峰刷题系统
       <button type="button" class="skin-dot" data-skin="blue" aria-label="蓝色皮肤"></button>
       <button type="button" class="skin-dot" data-skin="purple" aria-label="紫色皮肤"></button>
       <button type="button" class="skin-dot" data-skin="red" aria-label="红色皮肤"></button>
+    </div>
+    <div class="motion-picker">
+      <button type="button" class="motion-btn" id="motionToggle" aria-pressed="false" title="开关背景与挂件动效">动效：精简</button>
     </div>
   </div>
 
@@ -1018,6 +1083,13 @@ title: 尖峰刷题系统
     }));
   }
   function step(){
+    // 精简动效或系统“减弱动态”时跳过粒子计算与绘制（保留轻量调度，切回全开即时恢复）
+    const sysReduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(sysReduce || document.documentElement.getAttribute('data-motion')!=='full'){
+      ctx.clearRect(0,0,W,H);
+      requestAnimationFrame(step);
+      return;
+    }
     ctx.clearRect(0,0,W,H);
     const link=120*DPR;
     const R=mouse.r*DPR;
@@ -4075,6 +4147,47 @@ function applyUIMode(m){
 }
 applyUIMode(uimode);
 document.querySelectorAll(".mode-btn").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem(UIMODE_KEY,b.dataset.mode);applyUIMode(b.dataset.mode);}));
+
+/* ---------- 动效开关：reduced 精简（默认）/ full 全开；独立键，不碰答题记录 ---------- */
+const MOTION_KEY="sn_motion_v1";
+function applyMotion(m){
+  document.documentElement.setAttribute("data-motion",m);
+  const b=document.getElementById("motionToggle");
+  if(b){
+    const full=m==="full";
+    b.textContent=full?"动效：全开":"动效：精简";
+    b.setAttribute("aria-pressed",full?"true":"false");
+  }
+}
+let motionMode="reduced";
+try{ motionMode=localStorage.getItem(MOTION_KEY)==="full"?"full":"reduced"; }catch(e){}
+applyMotion(motionMode);
+const motionBtn=document.getElementById("motionToggle");
+if(motionBtn) motionBtn.addEventListener("click",()=>{
+  motionMode=motionMode==="full"?"reduced":"full";
+  try{ localStorage.setItem(MOTION_KEY,motionMode); }catch(e){}
+  applyMotion(motionMode);
+});
+
+/* ---------- 答题态自动收起挂件/光环：只观察 #quizArea 显隐并挂属性，不改答题业务函数 ---------- */
+(function(){
+  const qa=document.getElementById("quizArea");
+  if(!qa) return;
+  const root=document.documentElement;
+  const sync=()=>{
+    const shown=qa.style.display!=="none" && qa.offsetParent!==null;
+    root.setAttribute("data-answering",shown?"on":"off");
+  };
+  if(window.MutationObserver){
+    new MutationObserver(sync).observe(qa,{attributes:true,attributeFilter:["style","class"]});
+  }
+  document.addEventListener("click",(e)=>{
+    if(e.target.closest && e.target.closest("#startBtn,#submitBtn,#reshuffleBtn,[data-act='multiSubmit']")){
+      setTimeout(sync,150);
+    }
+  },true);
+  sync();
+})();
 
 /* ---------- 手动收藏（重点标记，独立于错题） ---------- */
 const FAV_KEY="sn_fav_v1";
