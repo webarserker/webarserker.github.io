@@ -649,6 +649,106 @@ title: 尖峰刷题系统
     html *,html *::before,html *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
     #bgCanvas,#bgDeco,.petal,.deco-item,.mascot,.eye-ring,#fxLayer{display:none !important}
   }
+
+  /* ============================================================
+     v0.9.93 首屏减负层：精简 header / tab 横滚 / 外观弹层 /
+     继续学习卡 / 批量选择 / 分组收纳 / 步骤吸顶。仅表现层。
+     ============================================================ */
+  .site-header{padding:22px 0 14px}
+  .site-header h1{margin:0;font-size:24px;line-height:1.25}
+  .site-header .tagline{margin:7px 0 0;font-size:13.5px;color:var(--sub)}
+
+  /* tab 行：左侧可横滚分段控件 + 右侧固定外观入口 */
+  .tabbar{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+  .tabbar .tabs{flex:1 1 auto;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;gap:8px}
+  .tabbar .tabs::-webkit-scrollbar{display:none}
+  .tabbar .tab{flex:0 0 auto;white-space:nowrap;padding:9px 15px}
+
+  /* 外观弹出层 */
+  .appearance{position:relative;flex:0 0 auto}
+  .appearance-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;
+    border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:var(--radius-sm);
+    font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-soft);white-space:nowrap}
+  .appearance-btn:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent)}
+  .appearance-btn[aria-expanded="true"]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,#fff)}
+  .appearance-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:238px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:14px;display:flex;flex-direction:column;gap:13px}
+  .appearance-panel[hidden]{display:none}
+  .ap-group{display:flex;flex-direction:column;gap:7px}
+  .ap-label{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--sub)}
+  .appearance-panel .mode-picker{margin-left:0;display:flex}
+  .appearance-panel .mode-picker .mode-btn{flex:1}
+  .appearance-panel .skin-picker{gap:10px}
+  .appearance-panel .motion-picker{display:flex}
+  .appearance-panel .motion-btn{width:100%}
+
+  /* 继续学习卡 */
+  .resume-card{display:flex;align-items:center;justify-content:space-between;gap:18px;
+    margin:14px 0 6px;padding:16px 20px;border-radius:var(--radius);
+    border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));
+    background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 7%,#fff) 0%,#fff 62%);
+    box-shadow:var(--shadow-soft)}
+  .rc-title{font-size:16px;font-weight:800;color:var(--txt)}
+  .rc-sub{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.5}
+  .rc-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:11px}
+  .rc-stats span{font-size:12px;color:var(--sub);display:inline-flex;align-items:baseline;gap:4px}
+  .rc-stats b{font-size:17px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums}
+  .rc-stats .rc-warn b{color:var(--bad)}
+  .rc-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+  .rc-actions .btn{white-space:nowrap}
+  .rc-time{font-variant-numeric:tabular-nums}
+
+  /* 题库区批量操作：与“全部折叠”同处标题行右侧 */
+  #quizControls .head-actions{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  #quizControls .head-actions .linkbtn{margin-left:0;font-size:12.5px}
+
+  /* 近期分组默认只露 3 组，其余折叠 */
+  #recentMoreBtn{margin:2px 0 0;font-size:12.5px}
+  #recentMoreBtn[hidden]{display:none !important}
+  #rcWrong[hidden]{display:none !important}
+  #rcWarnWrap[hidden]{display:none !important}
+  #recentGroup:not(.expanded) .chip-extra{display:none !important}
+  .chips-group.collapsed #recentMoreBtn{display:none}
+
+  /* 步骤轨道吸顶 + 当前/完成态 */
+  .step-track{position:sticky;top:10px;z-index:30;background:var(--panel);
+    backdrop-filter:none;margin-top:14px}
+  .st-item{cursor:pointer}
+  .st-item.active .st-num{background:linear-gradient(120deg,var(--accent),var(--accent-strong));
+    border-color:transparent;color:#fff;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 34%,transparent)}
+  .st-item.active .st-label{color:var(--accent);font-weight:800}
+  .st-item.done .st-num{background:var(--ok);border-color:transparent;color:#fff}
+  .st-item.done .st-label{color:var(--ok)}
+
+  /* 页脚收纳次要信息 */
+  .site-footer{margin:34px 0 40px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--sub);font-size:12.5px;line-height:1.7}
+  .site-footer p{margin:5px 0}
+  .site-footer .sf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:8px}
+  .site-footer .jp{margin:0;letter-spacing:2px}
+  .site-footer a{color:var(--accent);text-decoration:none;font-weight:700}
+  .site-footer a:hover{text-decoration:underline}
+
+  @media (max-width:640px){
+    .site-header{padding:18px 0 12px}
+    .site-header h1{font-size:20px}
+    .tabbar{gap:8px}
+    .appearance-btn{padding:0 11px}
+    .appearance-btn .ap-txt{display:none}
+    .appearance-panel{width:220px}
+    .resume-card{flex-direction:column;align-items:stretch;gap:14px;padding:15px}
+    .rc-actions{flex-direction:row}
+    .rc-actions .btn{flex:1 1 auto}
+    .step-track{top:6px;padding:10px 12px}
+    .st-label{font-size:12px}
+  }
+  html[data-uimode="pro"] .resume-card{border-radius:10px;padding:14px 16px;
+    background:#fff;border-color:#e5e7eb;box-shadow:none}
+  html[data-uimode="pro"] .appearance-panel{border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.12)}
+  html[data-uimode="pro"] .step-track{border-radius:10px}
 </style>
 </head>
 <body>
@@ -656,34 +756,47 @@ title: 尖峰刷题系统
 <div id="bgDeco"></div>
 <div id="fxLayer"></div>
 <div class="wrap">
-  <header>
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.92</span> <span class="badge">刷题 + 背词 + 命令表 + 网络基础 + HTML + SCSA-S 专题分组</span></h1>
-    <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
-    <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
-    <p style="margin-top:10px;"><a href="https://www.webarserker.com/" style="color:#8b5cf6;text-decoration:none;font-size:14px;">← 返回博客首页</a></p>
+  <header class="site-header">
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.93</span></h1>
+    <p class="tagline">刷题 · 背词 · 命令速查 · 网络基础，作答轨迹与掌握度只存本机浏览器。</p>
   </header>
 
-  <div class="tabs">
-    <button type="button" class="tab on" id="tabQuiz">📝 刷题</button>
-    <button type="button" class="tab" id="tabCard">📖 背单词</button>
-    <button type="button" class="tab" id="tabErr">🐞 常见报错</button>
-    <button type="button" class="tab" id="tabAll">📚 总词表</button>
-    <button type="button" class="tab" id="tabCmd">⌨️ 命令速查</button>
-    <button type="button" class="tab" id="tabTable">⚖️ 易混对比</button>
-    <button type="button" class="tab" id="tabNet">🌐 网络基础</button>
-    <div class="mode-picker" role="group" aria-label="界面风格">
-      <button type="button" class="mode-btn" data-mode="soft">实用</button>
-      <button type="button" class="mode-btn" data-mode="pro">专业</button>
+  <div class="tabbar">
+   <div class="tabs" role="tablist" aria-label="功能模块">
+    <button type="button" class="tab on" id="tabQuiz" role="tab">📝 刷题</button>
+    <button type="button" class="tab" id="tabCard" role="tab">📖 背单词</button>
+    <button type="button" class="tab" id="tabErr" role="tab">🐞 常见报错</button>
+    <button type="button" class="tab" id="tabAll" role="tab">📚 总词表</button>
+    <button type="button" class="tab" id="tabCmd" role="tab">⌨️ 命令速查</button>
+    <button type="button" class="tab" id="tabTable" role="tab">⚖️ 易混对比</button>
+    <button type="button" class="tab" id="tabNet" role="tab">🌐 网络基础</button>
+   </div>
+   <div class="appearance">
+    <button type="button" class="appearance-btn" id="appearanceBtn" aria-haspopup="true" aria-expanded="false" aria-controls="appearancePanel">🎨 <span class="ap-txt">外观</span></button>
+    <div class="appearance-panel" id="appearancePanel" hidden>
+      <div class="ap-group">
+        <span class="ap-label">界面风格</span>
+        <div class="mode-picker" role="group" aria-label="界面风格">
+          <button type="button" class="mode-btn" data-mode="soft">实用</button>
+          <button type="button" class="mode-btn" data-mode="pro">专业</button>
+        </div>
+      </div>
+      <div class="ap-group">
+        <span class="ap-label">配色皮肤</span>
+        <div class="skin-picker">
+          <button type="button" class="skin-dot" data-skin="blue" aria-label="蓝色皮肤"></button>
+          <button type="button" class="skin-dot" data-skin="purple" aria-label="紫色皮肤"></button>
+          <button type="button" class="skin-dot" data-skin="red" aria-label="红色皮肤"></button>
+        </div>
+      </div>
+      <div class="ap-group">
+        <span class="ap-label">背景动效</span>
+        <div class="motion-picker">
+          <button type="button" class="motion-btn" id="motionToggle" aria-pressed="false" title="开关背景与挂件动效">动效：精简</button>
+        </div>
+      </div>
     </div>
-    <div class="skin-picker">
-      <span class="skin-label">皮肤</span>
-      <button type="button" class="skin-dot" data-skin="blue" aria-label="蓝色皮肤"></button>
-      <button type="button" class="skin-dot" data-skin="purple" aria-label="紫色皮肤"></button>
-      <button type="button" class="skin-dot" data-skin="red" aria-label="红色皮肤"></button>
-    </div>
-    <div class="motion-picker">
-      <button type="button" class="motion-btn" id="motionToggle" aria-pressed="false" title="开关背景与挂件动效">动效：精简</button>
-    </div>
+   </div>
   </div>
 
   <section id="quizView">
@@ -694,11 +807,34 @@ title: 尖峰刷题系统
       <span class="st-line" aria-hidden="true"></span>
       <a class="st-item" href="#actionZone"><span class="st-num">3</span><span class="st-label">生成题目</span></a>
     </nav>
+
+    <section class="resume-card" id="resumeCard" aria-live="polite">
+      <div class="rc-info">
+        <div class="rc-title" id="rcTitle">开始第一组练习</div>
+        <div class="rc-sub" id="rcSub">默认已选近期专题，直接点右侧开始；范围可在下方分组调整。</div>
+        <div class="rc-stats" id="rcStats">
+          <span><b id="rcAnswered">0</b>累计作答</span>
+          <span><b id="rcMastered">0</b>已掌握</span>
+          <span class="rc-warn" id="rcWarnWrap" hidden><b id="rcUnmastered">0</b>待复习</span>
+          <span class="rc-time" id="rcLastTime"></span>
+        </div>
+      </div>
+      <div class="rc-actions">
+        <button type="button" class="btn btn-primary" id="rcStart">🚀 开始刷题</button>
+        <button type="button" class="btn btn-ghost" id="rcWrong" hidden>只刷未掌握</button>
+      </div>
+    </section>
+
     <section class="zone zone-1" id="quizControls">
       <div class="zone-head">
         <span class="zone-badge">1</span>
         <h3>选择题库范围（可多选）</h3>
-        <button type="button" class="linkbtn" id="collapseAllBtn">📂 全部折叠</button>
+        <div class="head-actions">
+          <button type="button" class="linkbtn" id="selAllBtn">全选</button>
+          <button type="button" class="linkbtn" id="selInvertBtn">反选</button>
+          <button type="button" class="linkbtn" id="selClearBtn">清空</button>
+          <button type="button" class="linkbtn" id="collapseAllBtn">📂 全部折叠</button>
+        </div>
       </div>
       <div class="timeline">
         <div class="chips-group collapsed" id="historyGroup">
@@ -716,6 +852,7 @@ title: 尖峰刷题系统
             <span class="cg-arrow">▾</span>
           </div>
           <div class="chips" id="recentChips"></div>
+          <button type="button" class="linkbtn" id="recentMoreBtn" hidden></button>
         </div>
       </div>
     </section>
@@ -1050,6 +1187,15 @@ title: 尖峰刷题系统
       <div class="word-nav" id="errNav"></div>
     </section>
   </section>
+
+  <footer class="site-footer">
+    <p>题目来自本周笔记，词汇表共 12 组 229 个词。刷题与背词各自独立勾选范围；作答轨迹与掌握度只存本机浏览器，不上传后台。</p>
+    <p>模块：刷题 · 背单词 · 常见报错 · 总词表 · 命令速查 · 易混对比 · 网络基础。</p>
+    <div class="sf-row">
+      <a href="https://www.webarserker.com/">← 返回博客首页</a>
+      <span class="jp">かくしん・トレーニング ｜ 桜舞う勉強部屋</span>
+    </div>
+  </footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -4462,6 +4608,19 @@ $("collapseAllBtn").onclick=()=>{
   groups.forEach(g=>g.classList.toggle("collapsed",anyOpen));
   syncCollapseBtn();
 };
+// 近期分组“展开其余 N 组 / 收起”：只切换预览，不改变勾选与出题范围
+$("recentMoreBtn").onclick=(e)=>{
+  e.stopPropagation();
+  $("recentGroup").classList.toggle("expanded");
+  renderChips();
+};
+// 题库分组批量选择：只改 quiz 的 selected 集合，不影响背词 wSelected
+function selectAllQuizGroups(){ Object.keys(NOTES).forEach(k=>selected.add(k)); renderChips(); syncQWrongBtn(); }
+function invertQuizGroups(){ Object.keys(NOTES).forEach(k=>{ selected.has(k)?selected.delete(k):selected.add(k); }); renderChips(); syncQWrongBtn(); }
+function clearQuizGroups(){ selected.clear(); renderChips(); syncQWrongBtn(); }
+$("selAllBtn").onclick=selectAllQuizGroups;
+$("selInvertBtn").onclick=invertQuizGroups;
+$("selClearBtn").onclick=clearQuizGroups;
 
 function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); syncQWrongBtn(); }
 
@@ -4485,13 +4644,26 @@ function renderChips(){
     div.onclick=()=>toggleSel(key);
     return {div,on};
   };
+  const PREVIEW=3;                          // 近期分组默认只露最新 3 组
   historyKeys.forEach(key=>{ const {div,on}=makeChip(key); hBox.appendChild(div); if(on) hSel++; });
-  recentKeys.forEach(key=>{ const {div,on}=makeChip(key); rBox.appendChild(div); if(on) rSel++; });
+  recentKeys.forEach((key,i)=>{
+    const {div,on}=makeChip(key);
+    if(i < recentKeys.length-PREVIEW) div.classList.add("chip-extra");
+    rBox.appendChild(div); if(on) rSel++;
+  });
   const hc=$("historyCount"), rc=$("recentCount");
   if(hc) hc.textContent=hSel?`已选 ${hSel}/${historyKeys.length}`:`${historyKeys.length} 组`;
   if(rc) rc.textContent=rSel?`已选 ${rSel}/${recentKeys.length}`:`${recentKeys.length} 组`;
-  const hg=$("historyGroup");
-  if(hg) hg.classList.toggle("collapsed", hSel===0);
+  // 历史分组默认折叠；不再按“是否有选中”自动展开，避免默认全选时铺开几十张卡。
+  // 用户手动展开/收起的状态保留在 group 容器上，renderChips 只重建内部 chips。
+  const moreBtn=$("recentMoreBtn"), rg=$("recentGroup");
+  if(moreBtn && rg){
+    const hidden=Math.max(0,recentKeys.length-PREVIEW);
+    if(hidden>0){
+      moreBtn.hidden=false;
+      moreBtn.textContent=rg.classList.contains("expanded") ? "收起近期较早分组 ▴" : `展开其余 ${hidden} 组 ▾`;
+    }else moreBtn.hidden=true;
+  }
   const wbox=$("wordChips"); if(wbox){ wbox.innerHTML="";
     WORDS.forEach(g=>{
       const div=document.createElement("div");
@@ -4501,6 +4673,7 @@ function renderChips(){
       wbox.appendChild(div);
     });
   }
+  if(typeof syncCollapseBtn==="function") syncCollapseBtn();
 }
 function toggleWordSel(key){ wSelected.has(key)?wSelected.delete(key):wSelected.add(key); renderChips(); startWordTrain(true); }
 
@@ -5741,6 +5914,131 @@ toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 bindSearchClear("quizSearch","quizSearchClear",renderQuizSearch);
 renderChips(); refreshStatPill(); syncFavOnlyBtn();
 switchView(store.get(VIEW_KEY,"quiz"));
+
+/* ===================== v0.9.93 首屏减负增强（独立，不改判分/存储） ===================== */
+(function(){
+  "use strict";
+
+  /* ---- 外观弹出层：风格 / 皮肤 / 动效 ---- */
+  const ab=$("appearanceBtn"), ap=$("appearancePanel");
+  if(ab && ap){
+    ab.addEventListener("click",e=>{
+      e.stopPropagation();
+      const open=ap.hidden;
+      ap.hidden=!open;
+      ab.setAttribute("aria-expanded",String(open));
+    });
+    document.addEventListener("click",e=>{
+      if(ap.hidden) return;
+      if(!ap.contains(e.target) && e.target!==ab){
+        ap.hidden=true; ab.setAttribute("aria-expanded","false");
+      }
+    });
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && !ap.hidden){ ap.hidden=true; ab.setAttribute("aria-expanded","false"); }
+    });
+  }
+
+  /* ---- 继续学习卡：数字只读已有统计 DOM，最近时间只读记录，不新造存储 ---- */
+  const rcTitle=$("rcTitle"), rcSub=$("rcSub"), rcWrong=$("rcWrong"),
+        rcWarnWrap=$("rcWarnWrap"), rcLastTime=$("rcLastTime");
+  function lastAnswerTs(){
+    try{
+      const raw=localStorage.getItem("sn_record_v1"); if(!raw) return null;
+      let data=JSON.parse(raw);
+      const recs=(data && data.records && typeof data.records==="object") ? data.records : data;
+      let max=0;
+      if(recs && typeof recs==="object"){
+        for(const k in recs){
+          const h=recs[k] && recs[k].history;
+          if(Array.isArray(h)) for(const x of h){
+            const t=Date.parse(x && x.t);
+            if(!isNaN(t) && t>max) max=t;
+          }
+        }
+      }
+      return max||null;
+    }catch(err){ return null; }
+  }
+  function timeAgo(ts){
+    const s=Math.max(0,(Date.now()-ts)/1000);
+    if(s<60) return "刚刚";
+    if(s<3600) return Math.floor(s/60)+" 分钟前";
+    if(s<86400) return Math.floor(s/3600)+" 小时前";
+    return Math.floor(s/86400)+" 天前";
+  }
+  function syncResume(){
+    const answered=parseInt(($("statAnswered")||{}).textContent||"0",10)||0;
+    const mastered=parseInt(($("statCorrect")||{}).textContent||"0",10)||0;
+    const unmastered=parseInt(($("statWrong")||{}).textContent||"0",10)||0;
+    const set=(id,v)=>{ const el=$(id); if(el) el.textContent=v; };
+    set("rcAnswered",answered); set("rcMastered",mastered); set("rcUnmastered",unmastered);
+    if(rcWarnWrap) rcWarnWrap.hidden=!(unmastered>0);
+    const ts=lastAnswerTs();
+    if(rcLastTime) rcLastTime.textContent=(answered>0 && ts)?("最近作答 "+timeAgo(ts)):"";
+    if(answered===0){
+      if(rcTitle) rcTitle.textContent="开始第一组练习";
+      if(rcSub) rcSub.textContent="默认已选近期专题，直接点右侧开始；范围可在下方分组调整。";
+      if(rcWrong) rcWrong.hidden=true;
+    }else if(unmastered>0){
+      if(rcTitle) rcTitle.textContent="继续上次学习";
+      if(rcSub) rcSub.textContent="当前有 "+unmastered+" 道待复习题，建议先清错题，再开新一批。";
+      if(rcWrong) rcWrong.hidden=false;
+    }else{
+      if(rcTitle) rcTitle.textContent="状态不错，继续保持";
+      if(rcSub) rcSub.textContent="暂无最近答错的题，可以开始新一批或综合大考。";
+      if(rcWrong) rcWrong.hidden=true;
+    }
+  }
+  ["statAnswered","statCorrect","statWrong"].forEach(id=>{
+    const el=$(id);
+    if(el) new MutationObserver(syncResume).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  const wrongBtn=$("wrongOnlyBtn");
+  if(wrongBtn) new MutationObserver(syncResume).observe(wrongBtn,{attributes:true,attributeFilter:["style","class"]});
+  const rcStartBtn=$("rcStart");
+  if(rcStartBtn) rcStartBtn.addEventListener("click",()=>{ const b=$("startBtn"); if(b) b.click(); });
+  if(rcWrong) rcWrong.addEventListener("click",()=>{ const b=$("wrongOnlyBtn"); if(b) b.click(); });
+  syncResume();
+
+  /* ---- 步骤轨道：滚动高亮当前步，出题后标记完成；纯展示，不拦截锚点 ---- */
+  const stepItems=[].slice.call(document.querySelectorAll(".step-track .st-item"));
+  const zones=[["quizControls",0],["filterZone",1],["actionZone",2]];
+  function setStep(i){
+    stepItems.forEach((el,k)=>{
+      el.classList.toggle("active",k===i);
+      el.classList.toggle("done",k<i);
+    });
+  }
+  let stepTicking=false;
+  function quizActive(){
+    const qa=$("quizArea");
+    return !!qa && qa.style.display!=="none" && qa.offsetParent!==null;
+  }
+  function calcStep(){
+    stepTicking=false;
+    if(quizActive()){ setStep(2); return; }   // 答题/看解析期间锁定第 3 步，避免滚动竞争
+    let cur=-1,best=-Infinity;
+    zones.forEach(([id,i])=>{
+      const z=$(id); if(!z) return;
+      const r=z.getBoundingClientRect();
+      if(r.top < window.innerHeight*0.55 && r.bottom > 140 && r.top>best){ best=r.top; cur=i; }
+    });
+    if(cur>=0) setStep(cur);
+  }
+  window.addEventListener("scroll",()=>{
+    if(!stepTicking){ requestAnimationFrame(calcStep); stepTicking=true; }
+  },{passive:true});
+  calcStep();
+  const qa=$("quizArea");
+  if(qa){
+    new MutationObserver(()=>{
+      const visible=qa.style.display!=="none" && qa.offsetParent!==null;
+      if(visible) setStep(2);
+      else requestAnimationFrame(calcStep);
+    }).observe(qa,{attributes:true,attributeFilter:["style","class"]});
+  }
+})();
 </script>
 </body>
 </html>
