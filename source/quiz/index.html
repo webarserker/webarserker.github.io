@@ -749,6 +749,15 @@ title: 尖峰刷题系统
     background:#fff;border-color:#e5e7eb;box-shadow:none}
   html[data-uimode="pro"] .appearance-panel{border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.12)}
   html[data-uimode="pro"] .step-track{border-radius:10px}
+
+  /* ===== v0.9.94 头部/页脚文字跟随三套皮肤（soft/pro 一致；实色而非渐变，避免裁剪掉版本徽章文字） ===== */
+  html[data-uimode] .site-header h1{
+    color:var(--accent-strong);background:none;-webkit-text-fill-color:currentColor;
+    -webkit-background-clip:initial;background-clip:initial;
+  }
+  .site-header .tagline{color:color-mix(in srgb,var(--accent-strong) 48%,var(--txt))}
+  .site-footer{color:color-mix(in srgb,var(--accent-strong) 26%,var(--sub))}
+  .site-footer .jp{color:color-mix(in srgb,var(--accent) 58%,var(--sub))}
 </style>
 </head>
 <body>
@@ -757,7 +766,7 @@ title: 尖峰刷题系统
 <div id="fxLayer"></div>
 <div class="wrap">
   <header class="site-header">
-    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.93</span></h1>
+    <h1><span class="h-deco">⚔️</span>尖峰刷题系统 <span class="badge">v0.9.94</span></h1>
     <p class="tagline">刷题 · 背词 · 命令速查 · 网络基础，作答轨迹与掌握度只存本机浏览器。</p>
   </header>
 
