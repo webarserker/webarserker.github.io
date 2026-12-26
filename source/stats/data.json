@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-25 22:35",
-  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源），pv_total=5634、今日 PV 447/UV 211；pv_total 较昨日 5848 回落系日志保留窗口滚动（当前仅保留 12-12 起），非真实掉量，当日表现以今日 PV 447 为准。CSDN 公开文章列表真实读取 12 篇合计 3332；其中含 CSDN 独有旧文《渗透DVWA靶场安装教程》295（无对应本站文章），与昨日同口径 11 篇合计 3037、较上轮 3032 真实日增 +5（MySQL 全记录 +4、DNAT +1）；粉丝数未登录被脱敏为 0，未获取。博客园后台需登录、定时任务无人值守，本轮未读取，计数沿用上次 0 且 ok=false 不计入；掘金返回反爬 JS 挑战壳，标记风控不可读；小红书按用户要求停止自动抓取、沿用上次快照不计入。所有数字真实抓取，未估算注水。",
-  "total": 8966,
+  "updated": "2026-12-26 22:37",
+  "note": "本站取自 nginx 访问日志（已过滤爬虫与静态资源），pv_total=5605、今日 PV 213/UV 111；pv_total 环比回落仍为日志保留窗口滚动（最早统计日移至 12-13），非掉量。CSDN 登录真实读取：11 篇已发布合计 3040，加回同口径回收站旧文 DVWA 295 后 3335，较上轮 3332 真实日增 +3，粉丝 9。博客园登录真实读取 11 篇阅读/评论均为 0、粉丝 0（ok=true，新号无自然流量）。掘金创作者数据页 404，ok=false 不计入。小红书按要求停止抓取、沿用快照不计入。所有数字真实抓取，未估算注水。",
+  "total": 8940,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 3332,
+      "views": 3335,
       "ok": true,
-      "note": "公开列表真实读取 12 篇合计 3332（含未映射本站的 CSDN 旧文 295）；同口径 11 篇较昨日 +5；粉丝未登录脱敏，未获取真实粉丝数"
+      "note": "登录创作中心真实读取：11 篇已发布(status=1)合计 3040；另 CSDN 独有旧文《渗透DVWA靶场安装教程》295 现处回收站(status=32)，为与昨日 3332 同口径保留计入，合计 3335，同口径日增 +3（MySQL全记录+1、HTTPS+1、DVWA教程+1）；回收站重复 Burp 稿 14 与 0 阅读草稿不计。粉丝 9（个人主页真实读取，上轮未获取）。"
     },
     {
       "key": "xhs",
@@ -21,22 +21,22 @@
       "key": "cnblogs",
       "name": "博客园",
       "views": 0,
-      "ok": false,
-      "note": "i.cnblogs.com 跳转登录页，定时任务无人值守未读取；0 为历史快照沿用，不计入 total"
+      "ok": true,
+      "note": "已登录后台(账号 webarserker/成仙了道)真实读取全部 11 篇，viewCount 与前台一致均为 0、评论 0；粉丝 0。新号文章未进站点首页、暂无自然流量，非读取失败。"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "返回反爬 JS 挑战壳（风控），暂无法读取，不计入 total"
+      "note": "指定创作者数据页 /creator/data/content/article 今日返回 404「找不到页面」（路由可能调整），未取得文章数据，不计入 total；未反复重试。"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5634,
+      "views": 5605,
       "ok": true,
-      "note": "nginx 日志 pv_total；今日 PV 447、UV 211；累计回落为日志窗口滚动口径，非掉量"
+      "note": "nginx 日志 pv_total=5605；今日 PV 213、UV 111。pv_total 较上轮 5634 继续小幅回落系日志保留窗口滚动（最早可统计日由 12-12 移至 12-13，删除早期日志），非真实掉量；当日表现以今日 PV 213/UV 111 为准。"
     }
   ],
   "articles": [
@@ -45,9 +45,9 @@
       "date": "2026-12-18",
       "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
       "views": {
-        "csdn": 301,
+        "csdn": 302,
         "cnblogs": 0,
-        "site": 251
+        "site": 259
       }
     },
     {
@@ -67,7 +67,7 @@
       "views": {
         "csdn": 183,
         "cnblogs": 0,
-        "site": 131
+        "site": 152
       }
     },
     {
@@ -75,9 +75,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 323,
+        "csdn": 324,
         "cnblogs": 0,
-        "site": 57
+        "site": 54
       }
     },
     {
@@ -87,7 +87,7 @@
       "views": {
         "csdn": 273,
         "cnblogs": 0,
-        "site": 68
+        "site": 64
       }
     },
     {
@@ -107,7 +107,7 @@
       "views": {
         "csdn": 333,
         "cnblogs": 0,
-        "site": 84
+        "site": 83
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 374,
         "cnblogs": 0,
-        "site": 82
+        "site": 64
       }
     },
     {
@@ -127,7 +127,7 @@
       "views": {
         "csdn": 173,
         "cnblogs": 0,
-        "site": 53
+        "site": 54
       }
     },
     {
@@ -137,7 +137,7 @@
       "views": {
         "csdn": 175,
         "cnblogs": 0,
-        "site": 102
+        "site": 105
       }
     },
     {
@@ -145,9 +145,9 @@
       "date": "2026-12-03",
       "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
       "views": {
-        "csdn": 191,
+        "csdn": 192,
         "cnblogs": 0,
-        "site": 32
+        "site": 30
       }
     }
   ],
