@@ -1,0 +1,23 @@
+{
+  "slug": "sqli-hidden-injection-points-less17-20",
+  "title": "注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）",
+  "site": "https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/",
+  "csdn": {
+    "ok": true,
+    "id": "173205419",
+    "url": "https://blog.csdn.net/webimmortal/article/details/173205419",
+    "note": "审核中"
+  },
+  "juejin": {
+    "ok": false,
+    "url": null,
+    "block": "编辑器输入通道未打通：CodeMirror 隐藏 textarea 离屏、React 受控 setter 不生效、paste 合成事件被忽略、driver.call 报 PAGE_NOT_OWNED；草稿标题已填、正文待人工粘贴"
+  },
+  "cnblogs": {
+    "ok": true,
+    "postId": "24103493",
+    "slug": "sqli-hidden-injection-points-less17-20",
+    "url": "https://www.cnblogs.com/webarserker/p/24103493/sqli-hidden-injection-points-less17-20.html",
+    "note": "已发布"
+  }
+}

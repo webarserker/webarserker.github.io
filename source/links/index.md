@@ -36,9 +36,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">CSDN</span>
-      <span class="stage-meta">11 篇</span>
+      <span class="stage-meta">12 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/173205419" target="_blank" rel="noopener"><span class="stage-no">12</span><span class="stage-title">注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172696997" target="_blank" rel="noopener"><span class="stage-no">11</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172570703" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172318505" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
@@ -75,9 +76,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">11 篇</span>
+      <span class="stage-meta">12 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">12</span><span class="stage-title">注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">11</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">MySQL 单表基础复盘：学生表 DDL / DML / DQL 全语句练习</span></a></li>
@@ -124,6 +126,8 @@ comments: false
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 本站 | [阅读](https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/) |
+| 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/173205419) |
+| 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/24103493/sqli-hidden-injection-points-less17-20.html) |
 | 2026-12-18 | 从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角） | 本站 | [阅读](https://www.webarserker.com/2026/12/18/mysql-learning-full-record/) |
 | 2026-12-18 | 从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/172696997) |
 | 2026-12-18 | 从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角） | 掘金 | [阅读](https://juejin.cn/post/7720484966560661513) |
