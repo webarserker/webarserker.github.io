@@ -14,9 +14,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">本站 · 上山打靶，下班写码</span>
-      <span class="stage-meta">12 篇</span>
+      <span class="stage-meta">13 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/" target="_blank" rel="noopener"><span class="stage-no">13</span><span class="stage-title">一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/" target="_blank" rel="noopener"><span class="stage-no">12</span><span class="stage-title">注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/18/mysql-learning-full-record/" target="_blank" rel="noopener"><span class="stage-no">11</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
@@ -36,9 +37,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">CSDN</span>
-      <span class="stage-meta">12 篇</span>
+      <span class="stage-meta">13 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://blog.csdn.net/webimmortal/article/details/173252939" target="_blank" rel="noopener"><span class="stage-no">13</span><span class="stage-title">一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/173205419" target="_blank" rel="noopener"><span class="stage-no">12</span><span class="stage-title">注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172696997" target="_blank" rel="noopener"><span class="stage-no">11</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://blog.csdn.net/webimmortal/article/details/172570703" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
@@ -76,9 +78,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">博客园</span>
-      <span class="stage-meta">12 篇</span>
+      <span class="stage-meta">13 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">13</span><span class="stage-title">一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">12</span><span class="stage-title">注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">11</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://www.cnblogs.com/webarserker/collections/45877" target="_blank" rel="noopener"><span class="stage-no">10</span><span class="stage-title">MySQL 聚合查询报 1140 / 1055？把 ONLY_FULL_GROUP_BY 这个“错答案”守护者讲透</span></a></li>
@@ -125,6 +128,9 @@ comments: false
 
 | 日期 | 标题 | 平台 | 链接 |
 | --- | --- | --- | --- |
+| 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | 本站 | [阅读](https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/) |
+| 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/173252939) |
+| 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/24114211/sort-no-stable-order-xss-bypass) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 本站 | [阅读](https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/173205419) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/24103493/sqli-hidden-injection-points-less17-20.html) |
