@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-28 22:37",
-  "note": "2026-12-28 22:37 日报：本站窗口累计 PV 5366（日志保留窗口滚动、早期日志删除，非掉量），今日 PV 209 / UV 91；CSDN 3340（在架11篇 3045 + 回收站独有DVWA旧文 295，粉丝 9）；博客园 0（10 篇新号暂无阅读，粉丝 0）；掘金风控(HTTP 444)未取到；小红书按用户要求停止自动抓取、沿用快照 293 且不计入。total=8706 仅合计 ok=true 平台（本站+CSDN+博客园）。",
-  "total": 8706,
+  "updated": "2026-12-29 22:42",
+  "note": "2026-12-29 22:42 日报：本站窗口累计 PV 5448（日志窗口滚动），今日 PV 186/UV 121；CSDN 3582（在架12篇3287+回收站DVWA旧文295；新文Less17-20首日242；粉丝本次未取到，昨9）；博客园 0（12篇全0，粉丝0）；掘金数据路由404未取到；小红书停止抓取沿用293不计入。total=9030 仅合计 ok=true（本站+CSDN+博客园）。",
+  "total": 9030,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 3340,
+      "views": 3582,
       "ok": true,
-      "note": "登录创作中心真实读取：已发布 11 篇(status=1)合计 3045；另回收站(status=32) CSDN 独有旧文《渗透DVWA靶场安装教程》295 按历史同口径计入，合计 3340。回收站重复 Burp 稿 14 与 0 阅读无标题草稿不计。粉丝 9（个人主页公开读取）。"
+      "note": "已登录创作中心真实读取：已发布 12 篇合计 3287（含 12-28 新文 Less17-20 242，其余 11 篇后台显示与昨日持平）；另回收站独有旧文《渗透DVWA靶场安装教程》295 按历史同口径计入，合计 3582。重复 Burp 稿 14、无标题 0 草稿不计。粉丝数本次页面异步未取到，昨日快照 9，不臆造。"
     },
     {
       "key": "xhs",
@@ -22,24 +22,34 @@
       "name": "博客园",
       "views": 0,
       "ok": true,
-      "note": "已登录后台(webarserker)读取全部 10 篇已发布文章，viewCount 合计 0、评论 0；粉丝 0。新号内容尚未被站点首页/搜索分发，暂无自然流量，非读取失败。"
+      "note": "已登录后台(webarserker/成仙了道)读取全部 12 篇已发布文章（含 12-28 新文），评论/阅读均为 0；公开主页粉丝 0、关注 0。新号暂无自然分发，非读取失败。"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "创作者数据页 /creator/data/content/article 今日返回 HTTP 444「访问异常，请稍后再试」，属站点风控/拦截，按熔断未反复重试，未取得真实数据，不计入 total；views 沿用上次值。"
+      "note": "创作者数据页 /creator/data/content/article 本次返回 HTTP 404（路由不可用/站点异常），两次尝试均无数据，按熔断未再重试，未取得真实数据，不计入 total；views 沿用 0。"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5366,
+      "views": 5448,
       "ok": true,
-      "note": "nginx 日志 pv_total=5366；今日 PV 209、UV 91。pv_total 随日志保留窗口滚动变化（当前最早可统计日 2026-12-15，更早日志已删除），mysql-student 等早期文章累计回落同为窗口删除所致，非真实掉量；当日表现以今日 PV/UV 与 articles_today 为准。"
+      "note": "nginx 日志 pv_total=5448；今日 PV 186、UV 121。pv_total 随日志保留窗口滚动（更早日志删除），iptables-snat 等早期篇目累计小幅回落同为窗口删除所致，非真实掉量；当日表现以今日 PV/UV 与 articles_today 为准。"
     }
   ],
   "articles": [
+    {
+      "title": "注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）",
+      "date": "2026-12-28",
+      "url": "https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/",
+      "views": {
+        "csdn": 242,
+        "cnblogs": 0,
+        "site": 10
+      }
+    },
     {
       "title": "从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）",
       "date": "2026-12-18",
@@ -57,7 +67,7 @@
       "views": {
         "csdn": 382,
         "cnblogs": 0,
-        "site": 126
+        "site": 127
       }
     },
     {
@@ -77,7 +87,7 @@
       "views": {
         "csdn": 324,
         "cnblogs": 0,
-        "site": 56
+        "site": 57
       }
     },
     {
@@ -87,7 +97,7 @@
       "views": {
         "csdn": 274,
         "cnblogs": 0,
-        "site": 65
+        "site": 64
       }
     },
     {
@@ -97,7 +107,7 @@
       "views": {
         "csdn": 330,
         "cnblogs": 0,
-        "site": 62
+        "site": 63
       }
     },
     {
@@ -127,7 +137,7 @@
       "views": {
         "csdn": 173,
         "cnblogs": 0,
-        "site": 54
+        "site": 55
       }
     },
     {
