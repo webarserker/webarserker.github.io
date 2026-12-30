@@ -853,6 +853,38 @@ title: 尖峰刷题系统
   html[data-motion="full"] #quizArea .ans-tag,
   html[data-motion="full"] #quizArea .box.why{animation:v1LiftIn .2s ease-out}
 
+  /* ===== V1-4：主 CTA 窄扫光 + 按压下沉；tab/chip 选中态顶部 1px 内高光（仅完整动效档） ===== */
+  @keyframes v1Sheen{from{transform:translateX(-170%) skewX(-18deg)}to{transform:translateX(280%) skewX(-18deg)}}
+  html[data-motion="full"] #quizView .btn-hero{
+    transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .2s ease;
+  }
+  html[data-motion="full"] #quizView .btn-hero:active{transform:translateY(1px)}
+  html[data-motion="full"] #quizView .btn-hero::before{
+    content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+    transform:translateX(-170%) skewX(-18deg);
+  }
+  html[data-motion="full"] #quizView .btn-hero:hover::before{animation:v1Sheen .26s ease-out}
+  html[data-motion="full"] .tab.on::before,
+  html[data-motion="full"] .chip.on::before{
+    content:"";position:absolute;left:1px;right:1px;top:1px;height:1px;border-radius:inherit;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    pointer-events:none;
+  }
+  /* 刷题区选中 chip 为淡底深字，白色高光线不可见，改用主色低透明线 */
+  html[data-motion="full"] #quizView .chip.on::before{
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 30%,#fff),transparent);
+  }
+
+  /* ===== V1-5：成绩环 320ms 描边 + 柱体按 25ms 交错生长（终值仍由内联属性/高度决定） ===== */
+  @keyframes v1DonutDraw{from{stroke-dashoffset:var(--rc,326.7)}to{stroke-dashoffset:var(--off,0)}}
+  @keyframes v1BarGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  html[data-motion="full"] .donut-fg{animation:v1DonutDraw .32s cubic-bezier(.2,.8,.2,1) both}
+  html[data-motion="full"] .bars .bar{
+    transform-origin:bottom center;
+    animation:v1BarGrow .42s cubic-bezier(.2,.8,.2,1) both;
+  }
+
   @media (prefers-reduced-motion:reduce){
     #scrollProgress{box-shadow:none}
     .step-track,.meta-sticky,#barFill{transition:none}
@@ -861,7 +893,11 @@ title: 尖峰刷题系统
     #quizArea .opt.wrong::after,
     #quizArea .opt.miss::after,
     #quizArea .ans-tag,
-    #quizArea .box.why{animation:none !important}
+    #quizArea .box.why,
+    #quizView .btn-hero::before,
+    .donut-fg,
+    .bars .bar{animation:none !important}
+    html[data-motion="full"] #quizView .btn-hero:active{transform:none}
   }
 </style>
 </head>
@@ -1044,7 +1080,7 @@ title: 尖峰刷题系统
       <div class="search-block">
         <div class="search-block-title">🔍 检索题目 · 直接搜原题答案</div>
         <div class="search-wrap">
-          <input class="search-box" id="quizSearch" placeholder="多个关键词用「、」隔开，检索全部题目…">
+          <input class="search-box" id="quizSearch" placeholder="多个关键词用「、」隔开，在当前勾选分组内检索…">
           <button type="button" class="search-clear" id="quizSearchClear" aria-label="清空搜索">×</button>
         </div>
       </div>
@@ -4859,7 +4895,8 @@ function unmasteredInView(){
     .filter(q=>isUnmastered(q._id)).length;
 }
 
-function poolQuestions(){
+/* 当前勾选分组 + 题型/错题/收藏筛选口径（元素带原始 _id）；出题与站内搜题共用，保证搜索范围与出题一致（P2-8） */
+function filteredQuestions(){
   const type=$("typeSelect").value;
   const qv=$("qtypeSelect").value;
   let pool=QUESTIONS.map((q,i)=>({...q,_id:i})).filter(q=>selected.has(q.date));
@@ -4870,6 +4907,10 @@ function poolQuestions(){
   }
   if(mode==="wrong") pool=pool.filter(q=>isUnmastered(q._id));
   if(qFavOnly) pool=pool.filter(q=>isFav("q_"+q._id));
+  return pool;
+}
+function poolQuestions(){
+  let pool=filteredQuestions();
   if($("orderSelect").value==="order"){
     // 顺序模式：保持题库原始索引顺序，逐题推进，不做掌握度优先排序
     pool.sort((a,b)=>a._id-b._id);
@@ -5103,15 +5144,24 @@ function renderQuizSearch(){
     return;
   }
   const tokens=searchTokens(raw);
-  const scored=QUESTIONS.map((q,i)=>({q:{...q,_id:i},s:searchScore(q,tokens)}))
+  // P2-8：只在当前勾选分组与题型/错题/收藏筛选范围内检索，口径与 poolQuestions 一致
+  const candidates=filteredQuestions();
+  const scored=candidates.map(q=>({q,s:searchScore(q,tokens)}))
     .filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
   $("quizArea").style.display="block";
   setQuizChromeForSearch(true);
   box.style.display="block";
-  if(!scored.length){ box.innerHTML=`<div class="empty">没搜到包含「${esc(raw)}」的题目。</div>`; maybeScrollToSearch(); return; }
+  if(!scored.length){
+    let tip;
+    if(selected.size===0) tip=`请先在上方勾选至少一个笔记分组，再在所选范围内搜索。`;
+    else if(candidates.length===0) tip=`当前勾选分组叠加题型/错题/收藏筛选后没有题目，可扩大分组或取消部分筛选再搜。`;
+    else tip=`当前所选范围（${candidates.length} 题）内没搜到包含「${esc(raw)}」的题目，可换个关键词，或扩大勾选分组后再试。`;
+    box.innerHTML=`<div class="empty">${tip}</div>`;
+    maybeScrollToSearch(); return;
+  }
   const LIMIT=30;
   const shown=scored.slice(0,LIMIT);
-  let head=`<div class="stat-pill search-hit"><span class="hit-label">命中</span>&nbsp;<b>${scored.length}</b>&nbsp;题${scored.length>LIMIT?`<span class="hit-sub">（按相关度展示前 ${LIMIT}）</span>`:''}</div>`;
+  let head=`<div class="stat-pill search-hit"><span class="hit-label">命中</span>&nbsp;<b>${scored.length}</b>&nbsp;题<span class="hit-sub">／当前范围 ${candidates.length} 题</span>${scored.length>LIMIT?`<span class="hit-sub">（按相关度展示前 ${LIMIT}）</span>`:''}</div>`;
   if(scored.length>LIMIT) head+=`<p class="note-tip">结果较多，已优先展示题干、选项命中最相关的题目；再补一两个关键词可缩小范围。</p>`;
   box.innerHTML=head+shown.map((x,i)=>searchCardHtml(x.q,i,tokens)).join("");
   maybeScrollToSearch();
@@ -5266,11 +5316,12 @@ function submit(){
   const histRows=exams.slice(-5).reverse().map((e,i)=>`<tr><td>${new Date(e.t).toLocaleString()}</td><td>${e.mode==="exam"?"大考":"练习"}</td><td>${e.correct}/${e.total}</td><td>${e.rate}%</td></tr>`).join("");
   const ringColor=rate>=80?"#10b981":(rate>=60?"#6366f1":"#f43f5e");
   const RC=2*Math.PI*52;
-  const donutHtml=`<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="#e9edf4" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="${ringColor}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${(RC*(1-rate/100)).toFixed(1)}"/></svg><div class="d-center"><span class="d-pct">${rate}%</span><span class="d-lab">正确率</span></div></div>`;
+  const donutOff=(RC*(1-rate/100)).toFixed(1);
+  const donutHtml=`<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="#e9edf4" stroke-width="12"/><circle class="donut-fg" cx="64" cy="64" r="52" fill="none" stroke="${ringColor}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RC.toFixed(1)}" stroke-dashoffset="${donutOff}" style="--rc:${RC.toFixed(1)};--off:${donutOff}"/></svg><div class="d-center"><span class="d-pct">${rate}%</span><span class="d-lab">正确率</span></div></div>`;
   const recent=exams.slice(-10);
-  const barsHtml=recent.length?`<div class="bars">${recent.map(e=>{
+  const barsHtml=recent.length?`<div class="bars">${recent.map((e,i)=>{
       const d=new Date(e.t), x=`${d.getMonth()+1}/${d.getDate()}`;
-      return `<div class="bar-col" title="${d.toLocaleString()} ${e.correct}/${e.total} ${e.rate}%"><span class="bar-val">${e.rate}</span><div class="bar-track"><div class="bar${e.mode==="exam"?" exam":""}" style="height:${Math.max(4,e.rate)}%"></div></div><span class="bar-x">${x}</span></div>`;
+      return `<div class="bar-col" title="${d.toLocaleString()} ${e.correct}/${e.total} ${e.rate}%"><span class="bar-val">${e.rate}</span><div class="bar-track"><div class="bar${e.mode==="exam"?" exam":""}" style="height:${Math.max(4,e.rate)}%;animation-delay:${i*25}ms"></div></div><span class="bar-x">${x}</span></div>`;
     }).join("")}</div>`:`<div class="bars-empty">还没有历史成绩</div>`;
   const typeRows=Object.values(typeStat).filter(t=>t.n>0);
   const typeHtml=typeRows.length?`<div class="chart-card"><h4>📊 题型表现</h4><div class="type-rows">${typeRows.map(t=>{
