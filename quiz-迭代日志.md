@@ -19,7 +19,7 @@
 - WorkBuddy R2 复判：P0-A ✅、P0-B ✅、P1-B ✅（主路径）、P2-A ✅；结论**闭环**，无 P0 阻塞。
 - R2 新定位问题（转入 R3）：P1-N1 答题中切模块往返丢本批界面；P1-N2 顶栏「网络基础」三档裁切点不到；P2-N1 重复 id 合并绕过 history≤500 上限。
 
-## R3（2026-12-30，待部署 commit）
+## R3（2026-12-30，commit 935f9c7 + hotfix d15a06c）
 - 已修：
   - P1-N1 答题态切模块保留本批：新增 batchActive 标记；startBatch 置 true、submit/exitToConfig 置 false；restoreConfig 只恢复配置区不再强隐答题区/成绩区；switchView("quiz") 答题态保留 quizArea、否则 exitToConfig；结果页「返回配置」走 exitToConfig；顶栏搜题在答题态不重新展开配置区。
   - P1-N2 顶栏适配：.tab 横向 padding 15→10、字号 14→13.5、tabs gap 8→6；三档宽度 scrollW=clientW，网络基础完整可见可点。
@@ -28,3 +28,12 @@
 - WorkBuddy R3 复判：P1-N1 ✅、P1-N2 ✅、P2-N1 ✅；结论**闭环**，无 P0/P1 阻塞。
 - R3 新定位：R3-P2-1（P2，界面状态回归）——答题态切回/点搜题会把已折叠的三区重新展开，顶掉 P2-A。hotfix：switchView 答题态分支不再调 restoreConfig，仅非活跃态 exitToConfig；本地复测三区保持 none、批次保留，冒烟 errors=[]。
 - 结论：闭环（R3 为本阶段第 3 轮，后续遗留项进 Backlog 待下一阶段排期）。
+
+## V1 视觉质感阶段（2026-12-30，待复评）
+- WorkBuddy 提案：三级表面微光边、选项三态微交互、吸顶景深 + 阅读进度线为首批 P0；主 CTA 扫光、成绩图表入场为可选 P1（转入 Backlog：V1-4/V1-5）。
+- 已施工：
+  - V1-1 柔和主题新增 elev/hairline 阴影 token，卡片/容器/选中 chip 增加轻微厚度与内高光；pro 紧凑主题保持原扁平口径。
+  - V1-2 答题选项增加焦点光环、选中左侧指示条、判分标记/解析淡入与进度条缓动；动画仅在 data-motion="full" 下播放，reduced-motion 直接呈现终态。
+  - V1-3 顶部 2px 阅读进度线（rAF + passive scroll），`.step-track/.meta-sticky` 吸顶后增加景深阴影；进度线 pointer-events:none，不新增可点击元素。
+- 本地验证：node --check OK；hexo generate 成功（626,597 字节）；桌面/移动冒烟 errors=[]，390 宽无横向溢出；滚动 650px 后进度线 scaleX≈0.1398、meta-sticky 带 is-stuck；截图检查无遮挡、无浮夸光污染。
+- 待 WorkBuddy 复评：仅 V1-1/V1-2/V1-3 的视觉效果、性能、可达性与是否引入回归。

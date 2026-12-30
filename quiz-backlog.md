@@ -18,6 +18,8 @@
 - **P2-3** store.set 静默 catch；导入无备份、无二次确认；写入失败应 toast 引导导出。
 - **P2-5** ✅ R3 已处理：收紧 tab 内边距/间距/字号，7 个模块在 1360/1440/1920 三档 scrollW=clientW 无裁切，网络基础完整可见可点。（若窄屏仍需横滚再补渐隐/「更多」下拉）。
 - **R3-P2-1** ✅ R3 hotfix 已处理：答题态切回刷题/点顶栏搜题不再把已折叠的 quizControls/filterZone/actionZone 重新展开；switchView 答题态分支不再调 restoreConfig。
+- **V1-4** 主 CTA 扫光与选中态内高光：主按钮 hover 窄高光 260ms、按下 1px 下沉，`.tab.on/.chip.on` 顶部 1px 内高光；需在 full motion 下启用并尊重 reduced-motion。
+- **V1-5** 成绩图表入场描绘：环形进度 320ms 描边、柱体按 25ms 交错生长；实现时避免与 submit() 内联 stroke-dashoffset 冲突，reduced-motion 直接显示终值。
 - **P2-6** 顺序模式切换类别/题型/题量后 orderOffset 不重置，会跳过前若干题。
 - **P2-7** ARIA 不全：tabs 缺 aria-selected/controls 与方向键导航；选项用 div role=radio/checkbox。
 - **P3-1** 每答一题全量重建整批卡片并重跑术语正则；吉祥物气泡 4.2s 常驻轮换。

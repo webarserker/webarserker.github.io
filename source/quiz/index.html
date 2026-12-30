@@ -790,9 +790,82 @@ title: 尖峰刷题系统
     .cmd-group table,.cmp-group table,.all-group table,.group-card table{min-width:520px}
     .kbd-hint{font-size:11.5px}
   }
+
+  /* ===== V1 视觉质感：克制的层次、答题反馈与滚动位置感（不改信息架构） ===== */
+  html[data-uimode="soft"]{
+    --elev-1:0 1px 2px rgba(16,24,40,.04),0 10px 24px -18px rgba(30,41,59,.20);
+    --elev-2:0 1px 2px rgba(16,24,40,.05),0 22px 44px -28px color-mix(in srgb,var(--accent) 18%,rgba(30,41,59,.24));
+    --hairline:inset 0 1px 0 rgba(255,255,255,.86);
+  }
+  html[data-uimode="soft"] .zone,
+  html[data-uimode="soft"] .step-track,
+  html[data-uimode="soft"] .resume-card,
+  html[data-uimode="soft"] .result,
+  html[data-uimode="soft"] .cmp-group,
+  html[data-uimode="soft"] .cmd-group,
+  html[data-uimode="soft"] .group-card,
+  html[data-uimode="soft"] .all-group{
+    box-shadow:var(--elev-1),var(--hairline);
+    transition:box-shadow .22s ease,border-color .22s ease;
+  }
+  html[data-uimode="soft"] #quizArea .card{
+    box-shadow:var(--elev-2),var(--hairline);
+  }
+  html[data-uimode="soft"] .chip.on{
+    box-shadow:0 10px 22px -16px color-mix(in srgb,var(--accent) 62%,transparent),
+               inset 0 1px 0 rgba(255,255,255,.30);
+  }
+  html[data-uimode="soft"] #quizView .chip.on{
+    box-shadow:0 10px 22px -16px color-mix(in srgb,var(--accent) 48%,transparent),
+               inset 0 1px 0 rgba(255,255,255,.72);
+  }
+
+  #quizArea .opt{position:relative}
+  #quizArea .opt:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+  #quizArea .opt.on::before{
+    content:"";position:absolute;left:0;top:14%;bottom:14%;width:3px;border-radius:0 3px 3px 0;
+    background:linear-gradient(180deg,var(--accent2),var(--accent));pointer-events:none;
+  }
+  #barFill{transition:width .28s cubic-bezier(.2,.8,.2,1)}
+  .step-track,.meta-sticky{transition:box-shadow .2s ease,border-color .2s ease}
+  .step-track.is-stuck,
+  .meta-sticky.is-stuck{
+    border-color:color-mix(in srgb,var(--accent) 16%,var(--line));
+    box-shadow:0 12px 28px -22px rgba(15,23,42,.42);
+  }
+  #scrollProgress{
+    position:fixed;left:0;top:0;width:100%;height:2px;z-index:120;pointer-events:none;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    box-shadow:0 0 12px color-mix(in srgb,var(--accent) 34%,transparent);
+    transform:scaleX(0);transform-origin:left;
+  }
+
+  @keyframes v1MarkIn{from{opacity:0;transform:scale(.62)}to{opacity:1;transform:scale(1)}}
+  @keyframes v1LiftIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes v1BarIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  html[data-motion="full"] #quizArea .opt{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .15s ease}
+  html[data-motion="full"] #quizArea .opt:active{transform:translateY(1px)}
+  html[data-motion="full"] #quizArea .opt.on::before{animation:v1BarIn .18s ease-out}
+  html[data-motion="full"] #quizArea .opt.correct::after,
+  html[data-motion="full"] #quizArea .opt.wrong::after,
+  html[data-motion="full"] #quizArea .opt.miss::after{animation:v1MarkIn .22s cubic-bezier(.2,.8,.2,1)}
+  html[data-motion="full"] #quizArea .ans-tag,
+  html[data-motion="full"] #quizArea .box.why{animation:v1LiftIn .2s ease-out}
+
+  @media (prefers-reduced-motion:reduce){
+    #scrollProgress{box-shadow:none}
+    .step-track,.meta-sticky,#barFill{transition:none}
+    #quizArea .opt.on::before,
+    #quizArea .opt.correct::after,
+    #quizArea .opt.wrong::after,
+    #quizArea .opt.miss::after,
+    #quizArea .ans-tag,
+    #quizArea .box.why{animation:none !important}
+  }
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <canvas id="bgCanvas"></canvas>
 <div id="bgDeco"></div>
 <div id="fxLayer"></div>
@@ -6192,6 +6265,29 @@ switchView(store.get(VIEW_KEY,"quiz"));
       setTimeout(()=>s.focus({preventScroll:true}),380);
     },60);
   });
+
+  /* V1：顶部阅读进度线 + 吸顶条景深。只做视觉状态同步，不参与业务逻辑 */
+  (function initVisualPolish(){
+    const progress=document.getElementById("scrollProgress");
+    let rafId=0;
+    function update(){
+      rafId=0;
+      const doc=document.documentElement;
+      const max=doc.scrollHeight-window.innerHeight;
+      const ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+      if(progress) progress.style.transform="scaleX("+ratio.toFixed(4)+")";
+      document.querySelectorAll(".step-track,.meta-sticky").forEach(el=>{
+        if(!el.offsetParent){ el.classList.remove("is-stuck"); return; }
+        const stickyTop=parseFloat(getComputedStyle(el).top)||0;
+        el.classList.toggle("is-stuck",el.getBoundingClientRect().top<=stickyTop+1);
+      });
+    }
+    function schedule(){ if(!rafId) rafId=requestAnimationFrame(update); }
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule,{passive:true});
+    document.addEventListener("click",()=>setTimeout(schedule,90),true);
+    schedule();
+  })();
 })();
 </script>
 </body>
