@@ -662,9 +662,9 @@ title: 尖峰刷题系统
   /* tab 行：左侧可横滚分段控件 + 右侧固定外观入口 */
   .tabbar{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
   .tabbar .tabs{flex:1 1 auto;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;gap:8px}
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;gap:6px}
   .tabbar .tabs::-webkit-scrollbar{display:none}
-  .tabbar .tab{flex:0 0 auto;white-space:nowrap;padding:9px 15px}
+  .tabbar .tab{flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:13.5px}
 
   /* 外观弹出层 */
   .appearance{position:relative;flex:0 0 auto}
@@ -4405,6 +4405,7 @@ let answers = {};
 let submitted = {};   // 多选：勾选中 vs 已提交（单选 answers 存在即已提交）
 let dictSelf = {};
 let recordedIds = new Set();  // 本批已写过作答轨迹的题 id，防交卷重复计分（P0-2）
+let batchActive = false;      // 刷题批次是否进行中（答题态）：切模块往返时保留本批界面（P1-N1）
 const openWhyIds=new Set();   // 已展开解析的题 id，重建卡片时保留展开态
 const openHintIds=new Set();  // 已展开提示的题 id
 let mode = "all";
@@ -4622,7 +4623,7 @@ function switchView(v){
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
-  if(v==="quiz") restoreConfig();
+  if(v==="quiz"){ if(batchActive) restoreConfig(); else exitToConfig(); }
   $("cardView").style.display = v==="card"?"block":"none";
   $("allView").style.display = v==="all"?"block":"none";
   $("cmdView").style.display = v==="cmd"?"block":"none";
@@ -4814,8 +4815,6 @@ function pickBatch(sizeOverride){
 }
 
 function restoreConfig(){
-  $("resultArea").style.display="none";
-  $("quizArea").style.display="none";
   $("quizControls").style.display="";
   $("filterZone").style.display="";
   $("actionZone").style.display="";
@@ -4823,6 +4822,13 @@ function restoreConfig(){
   const _si=$("quizSearch"); if(_si){ _si.value=""; $("quizSearchClear").classList.remove("show"); }
   const _sr=$("quizSearchResult"); if(_sr){ _sr.innerHTML=""; _sr.style.display="none"; }
   window.scrollTo({top:0,behavior:"smooth"});
+}
+// 从结果态/答题态完全退回配置区：收起成绩卡与答题区（P0-B、P1-N1）
+function exitToConfig(){
+  batchActive=false;
+  $("resultArea").style.display="none";
+  $("quizArea").style.display="none";
+  restoreConfig();
 }
 
 function startBatch(isExam){
@@ -4835,6 +4841,7 @@ function startBatch(isExam){
   $("emptyTip").style.display="none";
   $("resultArea").style.display="none";
   $("quizArea").style.display="block";
+  batchActive=true;   // 进入答题态：切模块往返时保留本批（P1-N1）
   // 答题态：折叠题库范围区/筛选区/生成题区，只留题目与顶部进度条（P1-1、P2-A）
   $("quizControls").style.display="none";
   $("filterZone").style.display="none";
@@ -5202,6 +5209,7 @@ function submit(){
       }).join("")}</div>`:""}
     <div class="history"><h3>📈 最近成绩</h3><table><thead><tr><th>时间</th><th>类型</th><th>得分</th><th>正确率</th></tr></thead><tbody>${histRows}</tbody></table></div>`;
   $("quizArea").style.display="none";
+  batchActive=false;
   $("quizControls").style.display="none";
   $("filterZone").style.display="none";
   $("actionZone").style.display="none";
@@ -5213,7 +5221,7 @@ function submit(){
   window.scrollTo(0,Math.max(0,resultY));
   $("againBtn2").onclick=()=>{ mode="all"; startBatch(false); };
   const wb=$("wrongBtn2"); if(wb) wb.onclick=()=>{ mode="wrong"; startBatch(false); };
-  const bc=$("backConfigBtn"); if(bc) bc.onclick=()=>restoreConfig();
+  const bc=$("backConfigBtn"); if(bc) bc.onclick=()=>exitToConfig();
 }
 
 /* ===================== 背单词（默写 / 英→汉 / 汉→英 / 翻面卡） ===================== */
@@ -5967,6 +5975,7 @@ $("fileInput").onchange=e=>{
           const nh=normHistory(h);
           if(nh&&!r.history.some(x=>x.t===nh.t)) r.history.push(nh);
         });
+        r.history=r.history.slice(-500);   // 跨条目合并后总量封顶，避免重复 id 绕过上限（P2-N1）
         r.wrong=r.history.filter(x=>!x.ok).length;
         r.right=r.history.filter(x=>x.ok).length;
         let s=0; for(let i=r.history.length-1;i>=0;i--){ if(r.history[i].ok) s++; else break; }
@@ -6176,7 +6185,7 @@ switchView(store.get(VIEW_KEY,"quiz"));
   const qs=$("quickSearchBtn");
   if(qs) qs.addEventListener("click",()=>{
     const tab=$("tabQuiz"); if(tab) tab.click();
-    restoreConfig();
+    if(!batchActive) restoreConfig();
     setTimeout(()=>{
       const s=$("quizSearch"); if(!s) return;
       s.scrollIntoView({behavior:"smooth",block:"center"});
