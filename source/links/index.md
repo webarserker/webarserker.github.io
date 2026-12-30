@@ -60,9 +60,10 @@ comments: false
   <div class="stage-card">
     <div class="stage-head">
       <span class="stage-name">稀土掘金</span>
-      <span class="stage-meta">8 篇</span>
+      <span class="stage-meta">9 篇</span>
     </div>
     <ul class="stage-list">
+      <li><a href="https://juejin.cn/post/7724614148995629107" target="_blank" rel="noopener"><span class="stage-no">09</span><span class="stage-title">一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破</span></a></li>
       <li><a href="https://juejin.cn/post/7720484966560661513" target="_blank" rel="noopener"><span class="stage-no">08</span><span class="stage-title">从 0 到实战：MySQL 学习全记录（查询 · 索引 · 事务 · 锁 · 备份 · 权限 · 安全视角）</span></a></li>
       <li><a href="https://juejin.cn/post/7717494417729830962" target="_blank" rel="noopener"><span class="stage-no">07</span><span class="stage-title">裸 IP 访问报「不安全」？不是站点坏了——一次 Nginx 静默加固实录</span></a></li>
       <li><a href="https://juejin.cn/post/7717116313576128550" target="_blank" rel="noopener"><span class="stage-no">06</span><span class="stage-title">博客上线 HTTPS 实录：从「443 连接被拒」到绿锁，顺手排掉三个坑</span></a></li>
@@ -131,6 +132,7 @@ comments: false
 | 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | 本站 | [阅读](https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/) |
 | 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/173252939) |
 | 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/24114211/sort-no-stable-order-xss-bypass) |
+| 2026-12-29 | 一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破 | 掘金 | [阅读](https://juejin.cn/post/7724614148995629107) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 本站 | [阅读](https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | CSDN | [阅读](https://blog.csdn.net/webimmortal/article/details/173205419) |
 | 2026-12-28 | 注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20） | 博客园 | [阅读](https://www.cnblogs.com/webarserker/p/24103493/sqli-hidden-injection-points-less17-20.html) |
