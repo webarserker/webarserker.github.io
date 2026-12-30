@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-29 22:42",
-  "note": "2026-12-29 22:42 日报：本站窗口累计 PV 5448（日志窗口滚动），今日 PV 186/UV 121；CSDN 3582（在架12篇3287+回收站DVWA旧文295；新文Less17-20首日242；粉丝本次未取到，昨9）；博客园 0（12篇全0，粉丝0）；掘金数据路由404未取到；小红书停止抓取沿用293不计入。total=9030 仅合计 ok=true（本站+CSDN+博客园）。",
-  "total": 9030,
+  "updated": "2026-12-30 22:35",
+  "note": "2026-12-30 22:35 日报：本站窗口累计 PV 5606（日志窗口滚动），今日 PV 373/UV 170；CSDN 公开列表接口+后台核对 14 篇合计 3944（含 DVWA 旧文295、12-30新文270；粉丝异步未取到，昨9）；博客园后台最新列表阅读/评论0（粉丝未取到）；掘金风控未取得；小红书停止抓取沿用293不计入。total=9550 仅合计 ok=true（本站+CSDN+博客园）。",
+  "total": 9550,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 3582,
+      "views": 3944,
       "ok": true,
-      "note": "已登录创作中心真实读取：已发布 12 篇合计 3287（含 12-28 新文 Less17-20 242，其余 11 篇后台显示与昨日持平）；另回收站独有旧文《渗透DVWA靶场安装教程》295 按历史同口径计入，合计 3582。重复 Burp 稿 14、无标题 0 草稿不计。粉丝数本次页面异步未取到，昨日快照 9，不臆造。"
+      "note": "公开文章列表接口 14 篇真实 viewCount 合计 3944，并经创作中心后台首屏核对一致；含 12-30 新文《一天踩了十个坑…》270、DVWA 旧文 295。后台显示 全部17/已发布13/回收站4/草稿2，接口为公开列表 14 篇口径，与昨日“已发布12+回收站”统计范围不同，日增仅供参考。粉丝模块异步显示 --、公开页字段不可靠，本次未取得，昨日快照 9，不臆造。"
     },
     {
       "key": "xhs",
@@ -22,32 +22,52 @@
       "name": "博客园",
       "views": 0,
       "ok": true,
-      "note": "已登录后台(webarserker/成仙了道)读取全部 12 篇已发布文章（含 12-28 新文），评论/阅读均为 0；公开主页粉丝 0、关注 0。新号暂无自然分发，非读取失败。"
+      "note": "已登录博客园后台(webarserker/成仙了道)读取最新文章列表，阅读数/评论数均为 0；新号暂无自然分发。本次未逐页翻取、粉丝数未取到，历史 12 篇均为 0，沿用 0。"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "创作者数据页 /creator/data/content/article 本次返回 HTTP 404（路由不可用/站点异常），两次尝试均无数据，按熔断未再重试，未取得真实数据，不计入 total；views 沿用 0。"
+      "note": "创作者数据页本次仍受站点风控/路由异常影响，未取得真实数据，按熔断未反复重试，ok=false 且不计入 total；views 沿用 0。"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5448,
+      "views": 5606,
       "ok": true,
-      "note": "nginx 日志 pv_total=5448；今日 PV 186、UV 121。pv_total 随日志保留窗口滚动（更早日志删除），iptables-snat 等早期篇目累计小幅回落同为窗口删除所致，非真实掉量；当日表现以今日 PV/UV 与 articles_today 为准。"
+      "note": "nginx 日志 pv_total=5606；今日 PV 373、UV 170。pv_total 随日志保留窗口滚动（更早日志删除），早期篇目累计小幅回落同为窗口删除所致，非真实掉量；当日表现以今日 PV/UV 与 articles_today 为准。"
     }
   ],
   "articles": [
+    {
+      "title": "从直接插脚本到把关键字藏进实体编码：本地 XSS 靶场 level1–8 八关通关笔记",
+      "date": "2026-12-30",
+      "url": "https://www.webarserker.com/2026/12/30/xss-level1-8/",
+      "views": {
+        "csdn": 0,
+        "cnblogs": 0,
+        "site": 15
+      }
+    },
+    {
+      "title": "一天踩了十个坑：刷题站后端排序改造 + XSS 靶场七连破",
+      "date": "2026-12-29",
+      "url": "https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/",
+      "views": {
+        "csdn": 270,
+        "cnblogs": 0,
+        "site": 16
+      }
+    },
     {
       "title": "注入点不一定在输入框：密码框、UA、Referer、Cookie 四个隐藏注入点实战（sqli-labs Less17–20）",
       "date": "2026-12-28",
       "url": "https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/",
       "views": {
-        "csdn": 242,
+        "csdn": 322,
         "cnblogs": 0,
-        "site": 10
+        "site": 14
       }
     },
     {
@@ -55,9 +75,9 @@
       "date": "2026-12-18",
       "url": "https://www.webarserker.com/2026/12/18/mysql-learning-full-record/",
       "views": {
-        "csdn": 302,
+        "csdn": 304,
         "cnblogs": 0,
-        "site": 260
+        "site": 262
       }
     },
     {
@@ -65,7 +85,7 @@
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 382,
+        "csdn": 383,
         "cnblogs": 0,
         "site": 127
       }
@@ -75,9 +95,9 @@
       "date": "2026-12-12",
       "url": "https://www.webarserker.com/2026/12/12/mysql-student-table-dml-dql-practice/",
       "views": {
-        "csdn": 183,
+        "csdn": 184,
         "cnblogs": 0,
-        "site": 123
+        "site": 124
       }
     },
     {
@@ -85,9 +105,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 324,
+        "csdn": 325,
         "cnblogs": 0,
-        "site": 57
+        "site": 61
       }
     },
     {
@@ -95,9 +115,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-snat-source-nat/",
       "views": {
-        "csdn": 274,
+        "csdn": 275,
         "cnblogs": 0,
-        "site": 64
+        "site": 78
       }
     },
     {
@@ -105,9 +125,9 @@
       "date": "2026-12-08",
       "url": "https://www.webarserker.com/2026/12/08/iptables-dnat-port-mapping/",
       "views": {
-        "csdn": 330,
+        "csdn": 331,
         "cnblogs": 0,
-        "site": 63
+        "site": 64
       }
     },
     {
@@ -115,9 +135,9 @@
       "date": "2026-12-04",
       "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
       "views": {
-        "csdn": 333,
+        "csdn": 334,
         "cnblogs": 0,
-        "site": 83
+        "site": 84
       }
     },
     {
@@ -125,9 +145,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/docker-deploy-woniusales/",
       "views": {
-        "csdn": 375,
+        "csdn": 376,
         "cnblogs": 0,
-        "site": 63
+        "site": 64
       }
     },
     {
@@ -135,9 +155,9 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
       "views": {
-        "csdn": 173,
+        "csdn": 174,
         "cnblogs": 0,
-        "site": 55
+        "site": 56
       }
     },
     {
@@ -145,9 +165,9 @@
       "date": "2026-12-16",
       "url": "https://www.webarserker.com/2026/12/16/mysql-group-by-only-full-group-by/",
       "views": {
-        "csdn": 175,
+        "csdn": 176,
         "cnblogs": 0,
-        "site": 106
+        "site": 108
       }
     },
     {
@@ -155,9 +175,9 @@
       "date": "2026-12-03",
       "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
       "views": {
-        "csdn": 194,
+        "csdn": 195,
         "cnblogs": 0,
-        "site": 30
+        "site": 33
       }
     }
   ],
