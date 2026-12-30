@@ -9,6 +9,7 @@ title: 尖峰刷题系统
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://dict.youdao.com; connect-src 'self' https://dict.youdao.com; object-src 'none'; base-uri 'none'">
 <title>尖峰刷题系统 · 背词 / 命令 / 易混</title>
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
@@ -4402,6 +4403,7 @@ let batch = [];
 let answers = {};
 let submitted = {};   // 多选：勾选中 vs 已提交（单选 answers 存在即已提交）
 let dictSelf = {};
+let recordedIds = new Set();  // 本批已写过作答轨迹的题 id，防交卷重复计分（P0-2）
 const openWhyIds=new Set();   // 已展开解析的题 id，重建卡片时保留展开态
 const openHintIds=new Set();  // 已展开提示的题 id
 let mode = "all";
@@ -4559,7 +4561,7 @@ const TERMS = {
 };
 const TERM_KEYS=Object.keys(TERMS).sort((a,b)=>b.length-a.length);
 const TERM_LOW=Object.fromEntries(TERM_KEYS.map(k=>[k.toLowerCase(),k]));
-const TERM_RE=new RegExp("(?:"+TERM_KEYS.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+const TERM_RE=new RegExp("(?<![A-Za-z0-9_])(?:"+TERM_KEYS.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-z0-9_])","gi");
 /* 把术语包成悬停可看解释的元素；单次合并正则扫描，插入的标签不会被二次包裹 */
 function termTip(s){
   const t=esc(String(s==null?"":s));
@@ -4806,7 +4808,7 @@ function pickBatch(sizeOverride){
     orderOffset=0; orderDone=0;
     batch=shuffle(pool).slice(0,size).map(q=>{shuffleQOpts(q);return q;});
   }
-  answers={}; submitted={}; dictSelf={};
+  answers={}; submitted={}; dictSelf={}; recordedIds=new Set();
 }
 
 function startBatch(isExam){
@@ -4819,7 +4821,10 @@ function startBatch(isExam){
   $("emptyTip").style.display="none";
   $("resultArea").style.display="none";
   $("quizArea").style.display="block";
+  // 答题态：展开题库范围区，折叠筛选/生成题两块配置区，只留题目与顶部进度条
   $("quizControls").style.display="block";
+  $("filterZone").style.display="none";
+  $("actionZone").style.display="none";
   $("examBanner").style.display=examMode?"block":"none";
   // 重新出题时退出搜题态，避免搜索结果与新批次卡片同屏
   const _si=$("quizSearch");
@@ -4834,7 +4839,8 @@ function startBatch(isExam){
   syncFavOnlyBtn();
   openWhyIds.clear(); openHintIds.clear();
   renderCards();
-  // 出题后保持当前滚动位置，不自动滚到顶部
+  // 出题后平滑滚到第一张题卡，避免停留在配置区以为没出题（P1-1）
+  const _cards=$("cards"); if(_cards) _cards.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 // 重建卡片 DOM 后保持原滚动位置，避免提交/打分后页面上跳
@@ -4988,7 +4994,6 @@ function renderQuizSearch(){
   }
   const tokens=searchTokens(raw);
   const scored=QUESTIONS.map((q,i)=>({q:{...q,_id:i},s:searchScore(q,tokens)}))
-    .filter(x=>selected.has(x.q.date))
     .filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
   $("quizArea").style.display="block";
   setQuizChromeForSearch(true);
@@ -5020,7 +5025,7 @@ function bindCardEvents(){
       if(answers[id]!==undefined) return;
       answers[id]=k;
       const ok=ansEq(q,k);
-      if(!examMode){ recordAnswer(id, ok, "choice"); if(ok) burst(e.clientX,e.clientY); keepScroll(()=>renderCards(), id); openWhy(id); }
+      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(id); if(ok) burst(e.clientX,e.clientY); keepScroll(()=>renderCards(), id); openWhy(id); }
       else updateMeta();
     };
     // 键盘可达：选项聚焦时 Enter/空格等同点击（div 不会原生触发 click）
@@ -5036,7 +5041,7 @@ function bindCardEvents(){
       if(!pick.length){ toast("请至少选择一个选项"); return; }
       const ok=ansEq(q,pick);
       answers[id]=pick; submitted[id]=true;
-      if(!examMode) recordAnswer(id, ok, "choice");
+      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(id); }
       btn.disabled=true;
       if(!examMode){ keepScroll(()=>renderCards(), id); openWhy(id); } else updateMeta();
     };
@@ -5061,7 +5066,7 @@ function bindCardEvents(){
       const id=el.dataset.id, val=el.dataset.eval;
       dictSelf[id]=val;
       const ok=val==="ok";
-      recordAnswer(id, ok, "dictation");
+      recordAnswer(id, ok, "dictation"); recordedIds.add(id);
       if(ok) burst(e.clientX,e.clientY);
       const ta=$("ta-"+id); if(ta) ta.disabled=true;
       keepScroll(()=>renderCards(), id);
@@ -5132,9 +5137,9 @@ function submit(){
     if(isOk) correct++; else wrongList.push(q);
     const tk=q.qtype==="multi"?"multi":(q.qtype==="judge"?"judge":"single");
     typeStat[tk].n++; if(isOk) typeStat[tk].ok++;
-    // 大考也记录轨迹
-    if(!examMode){ recordAnswer(q._id, isOk, curMode); }
-    else { recordAnswer(q._id, isOk, "exam"); }
+    // 作答瞬间已写过轨迹的题不重复计分；大考在交卷统一记录（P0-2）
+    if(examMode){ recordAnswer(q._id, isOk, "exam"); }
+    else if(!recordedIds.has(q._id)){ recordAnswer(q._id, isOk, curMode); }
   });
   const answeredCount=batch.length-unanswered;
   const rate=answeredCount?Math.round(correct/answeredCount*100):0;
@@ -5145,7 +5150,7 @@ function submit(){
   const area=$("resultArea"); area.style.display="block";
   const msg=examMode?(rate>=90?"大考成绩优秀！":rate>=60?"大考及格，错题再巩固。":"大考没过，把错题看完再来一轮。")
                     :(rate>=90?"很棒，掌握得很扎实！":rate>=60?"还不错，错题再巩固一下。":"别灰心，看完解析再来一批。");
-  const whyHtml=q=>Array.isArray(q.why)?q.why.map(p=>`<p>${p}</p>`).join(""):q.why;
+  const whyHtml=q=>Array.isArray(q.why)?q.why.map(p=>`<p>${esc(p)}</p>`).join(""):esc(q.why);
   const histRows=exams.slice(-5).reverse().map((e,i)=>`<tr><td>${new Date(e.t).toLocaleString()}</td><td>${e.mode==="exam"?"大考":"练习"}</td><td>${e.correct}/${e.total}</td><td>${e.rate}%</td></tr>`).join("");
   const ringColor=rate>=80?"#10b981":(rate>=60?"#6366f1":"#f43f5e");
   const RC=2*Math.PI*52;
@@ -5178,11 +5183,13 @@ function submit(){
     ${wrongList.length?`<div class="wrong-list"><h3>❌ 错题回顾</h3>${
       wrongList.map(q=>{
         const yourPick=curMode==="choice"&&answers[q._id]!==undefined?(Array.isArray(answers[q._id])?answers[q._id].map(i=>"ABCDE"[i]).join(""):"ABCDE"[answers[q._id]]):"未作答";
-        return `<div class="wrong-item"><b>第 ${batch.indexOf(q)+1} 题：</b>${q.q}<br>你的情况：${yourPick} ｜ 正确答案：${ansLetters(q)}. ${esc(ansText(q))}<br><span style="color:#059669">${whyHtml(q)}</span></div>`;
+        return `<div class="wrong-item"><b>第 ${batch.indexOf(q)+1} 题：</b>${esc(q.q)}<br>你的情况：${yourPick} ｜ 正确答案：${ansLetters(q)}. ${esc(ansText(q))}<br><span style="color:#059669">${whyHtml(q)}</span></div>`;
       }).join("")}</div>`:""}
     <div class="history"><h3>📈 最近成绩</h3><table><thead><tr><th>时间</th><th>类型</th><th>得分</th><th>正确率</th></tr></thead><tbody>${histRows}</tbody></table></div>`;
   $("quizArea").style.display="none";
   $("quizControls").style.display="none";
+  $("filterZone").style.display="none";
+  $("actionZone").style.display="none";
   $("againBtn").style.display="none";
   syncQWrongBtn();
   void document.body.offsetHeight;
@@ -5919,24 +5926,40 @@ $("exportBtn").onclick=exportJSON;
 $("importBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
+  if(f.size>2*1024*1024){ toast("导入失败：文件超过 2MB，请导出记录后再导入"); e.target.value=""; return; }
   const reader=new FileReader();
   reader.onload=()=>{
     try{
       const data=JSON.parse(reader.result);
       if(!data||!Array.isArray(data.questions)) throw new Error("格式不对");
+      const OK_MODES=["choice","dictation","exam","multi","judge","single"];
+      const normHistory=h=>{
+        if(!h||typeof h!=="object") return null;
+        if(typeof h.t!=="string"||!h.t) return null;
+        return { t:h.t, ok:Boolean(h.ok), mode:OK_MODES.includes(h.mode)?h.mode:"choice" };
+      };
       data.questions.forEach(item=>{
-        const id=item.id; if(typeof id!=="number") return;
+        const id=item.id; if(typeof id!=="number"||!Number.isFinite(id)) return;
         if(!record[id]) record[id]={wrong:0,right:0,streak:0,history:[]};
         const r=record[id];
-        (item.record&&item.record.history||[]).forEach(h=>{
-          if(h&&h.t&&!r.history.some(x=>x.t===h.t)) r.history.push(h);
+        (item.record&&Array.isArray(item.record.history)?item.record.history:[]).forEach(h=>{
+          const nh=normHistory(h);
+          if(nh&&!r.history.some(x=>x.t===nh.t)) r.history.push(nh);
         });
         r.wrong=r.history.filter(x=>!x.ok).length;
         r.right=r.history.filter(x=>x.ok).length;
         let s=0; for(let i=r.history.length-1;i>=0;i--){ if(r.history[i].ok) s++; else break; }
         r.streak=s;
       });
-      if(Array.isArray(data.exams)) exams=data.exams;
+      if(Array.isArray(data.exams)){
+        exams=data.exams.map(x=>{
+          if(!x||typeof x!=="object") return null;
+          const num=v=>Number.isFinite(+v)?+v:0;
+          return { t:typeof x.t==="string"&&x.t?x.t:new Date().toISOString(),
+                   total:num(x.total), correct:num(x.correct), rate:Math.min(100,Math.max(0,num(x.rate))),
+                   mode:x.mode==="exam"?"exam":"practice" };
+        }).filter(Boolean);
+      }
       store.set(REC_KEY,record); store.set(EXAM_KEY,exams);
       refreshStatPill(); toast("记录导入成功");
     }catch(err){ toast("导入失败："+err.message); }
