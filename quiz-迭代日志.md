@@ -25,5 +25,6 @@
   - P1-N2 顶栏适配：.tab 横向 padding 15→10、字号 14→13.5、tabs gap 8→6；三档宽度 scrollW=clientW，网络基础完整可见可点。
   - P2-N1 导入合并封顶：跨条目合并后 r.history.slice(-500)，重复 id 不再绕过上限制。
 - 本地验证：node --check OK；冒烟桌面/移动 errors=[]、无横向溢出；P1-N1 答题后切背单词再切回，quizArea=block、batch=10、已答 1 题保留；P1-N2 三档 net 标签 right≤tabs right、netVisible=true；P2-N1 真实导入 30×500 重复 id，record[0].history=500。
-- 待 R3 复评：仅上述三项是否成立，及本轮是否引入新问题。
-- 结论：待复评。
+- WorkBuddy R3 复判：P1-N1 ✅、P1-N2 ✅、P2-N1 ✅；结论**闭环**，无 P0/P1 阻塞。
+- R3 新定位：R3-P2-1（P2，界面状态回归）——答题态切回/点搜题会把已折叠的三区重新展开，顶掉 P2-A。hotfix：switchView 答题态分支不再调 restoreConfig，仅非活跃态 exitToConfig；本地复测三区保持 none、批次保留，冒烟 errors=[]。
+- 结论：闭环（R3 为本阶段第 3 轮，后续遗留项进 Backlog 待下一阶段排期）。

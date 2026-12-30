@@ -4623,7 +4623,7 @@ function switchView(v){
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
-  if(v==="quiz"){ if(batchActive) restoreConfig(); else exitToConfig(); }
+  if(v==="quiz"){ if(!batchActive) exitToConfig(); }
   $("cardView").style.display = v==="card"?"block":"none";
   $("allView").style.display = v==="all"?"block":"none";
   $("cmdView").style.display = v==="cmd"?"block":"none";
