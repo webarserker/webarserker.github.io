@@ -60,4 +60,5 @@
 - R4-N1 根因：答题态 `.step-track` 与 `.meta-sticky` 同为 sticky、z-index 30，DOM 在后的 meta-sticky 盖住步骤条，步骤项 elementFromPoint 命中 meta-sticky。
 - 已施工：步骤条 z-index 30→31；meta-sticky 吸顶 top 偏移到步骤条下方（桌面 70px、移动 60px），两条栏上下错开不重叠。
 - 本地验证：桌面步骤条 10–64 / meta 70–131、步骤项 onTop=st-label；移动步骤条 6–54 / meta 60–152、无横向溢出；R4 专项回归 issues=[]、errors=[]；既有冒烟桌面/移动 errors=[]；截图两条栏无遮挡。
-- 待 WorkBuddy 复评 R4-N1 是否闭环。
+- WorkBuddy R4-N1 复判：**闭环**。桌面/移动步骤条三入口 elementFromPoint 均命中 st-label、点击退出到配置；全档位 overlap=False 无遮挡；搜题退出批次、切模块定位未答题、返回配置二次生成链路正常，console/pageerror 为空、390px 无横向溢出，无新引入回归。
+- 提交：commit 740ecb4；线上 627,388 字节。
