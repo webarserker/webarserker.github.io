@@ -4294,13 +4294,14 @@ function isUnmastered(id){
   return !r.history[r.history.length-1].ok; // 最近一次答错才算错题，答对即出队
 }
 function recordAnswer(id, ok, mode){
-  let r = record[id] || {wrong:0,right:0,streak:0,history:[]};
+  const nid=Number(id);
+  let r = record[nid] || {wrong:0,right:0,streak:0,history:[]};
   r.history.push({t:new Date().toISOString(), ok, mode});
   if(ok){ r.right++; r.streak++; } else { r.wrong++; r.streak=0; }
-  record[id]=r; store.set(REC_KEY,record);
+  record[nid]=r; store.set(REC_KEY,record);
   // 刷题选择题/默写/大考答错的题自动收入收藏，方便回头复习；背词/报错/命令/网络等模块不参与
   if(!ok && (mode==="choice"||mode==="dictation"||mode==="exam")){
-    const k="q_"+id;
+    const k="q_"+nid;
     if(!fav[k]){ fav[k]=true; store.set(FAV_KEY,fav); syncFavOnlyBtn(); }
   }
   refreshStatPill();
@@ -4621,6 +4622,7 @@ function switchView(v){
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
+  if(v==="quiz") restoreConfig();
   $("cardView").style.display = v==="card"?"block":"none";
   $("allView").style.display = v==="all"?"block":"none";
   $("cmdView").style.display = v==="cmd"?"block":"none";
@@ -4811,6 +4813,18 @@ function pickBatch(sizeOverride){
   answers={}; submitted={}; dictSelf={}; recordedIds=new Set();
 }
 
+function restoreConfig(){
+  $("resultArea").style.display="none";
+  $("quizArea").style.display="none";
+  $("quizControls").style.display="";
+  $("filterZone").style.display="";
+  $("actionZone").style.display="";
+  $("againBtn").style.display="";
+  const _si=$("quizSearch"); if(_si){ _si.value=""; $("quizSearchClear").classList.remove("show"); }
+  const _sr=$("quizSearchResult"); if(_sr){ _sr.innerHTML=""; _sr.style.display="none"; }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 function startBatch(isExam){
   examMode=!!isExam;
   curMode=examMode?"choice":$("modeSelect").value;
@@ -4821,8 +4835,8 @@ function startBatch(isExam){
   $("emptyTip").style.display="none";
   $("resultArea").style.display="none";
   $("quizArea").style.display="block";
-  // 答题态：展开题库范围区，折叠筛选/生成题两块配置区，只留题目与顶部进度条
-  $("quizControls").style.display="block";
+  // 答题态：折叠题库范围区/筛选区/生成题区，只留题目与顶部进度条（P1-1、P2-A）
+  $("quizControls").style.display="none";
   $("filterZone").style.display="none";
   $("actionZone").style.display="none";
   $("examBanner").style.display=examMode?"block":"none";
@@ -5025,7 +5039,7 @@ function bindCardEvents(){
       if(answers[id]!==undefined) return;
       answers[id]=k;
       const ok=ansEq(q,k);
-      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(id); if(ok) burst(e.clientX,e.clientY); keepScroll(()=>renderCards(), id); openWhy(id); }
+      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(Number(id)); if(ok) burst(e.clientX,e.clientY); keepScroll(()=>renderCards(), id); openWhy(id); }
       else updateMeta();
     };
     // 键盘可达：选项聚焦时 Enter/空格等同点击（div 不会原生触发 click）
@@ -5041,7 +5055,7 @@ function bindCardEvents(){
       if(!pick.length){ toast("请至少选择一个选项"); return; }
       const ok=ansEq(q,pick);
       answers[id]=pick; submitted[id]=true;
-      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(id); }
+      if(!examMode){ recordAnswer(id, ok, "choice"); recordedIds.add(Number(id)); }
       btn.disabled=true;
       if(!examMode){ keepScroll(()=>renderCards(), id); openWhy(id); } else updateMeta();
     };
@@ -5066,7 +5080,7 @@ function bindCardEvents(){
       const id=el.dataset.id, val=el.dataset.eval;
       dictSelf[id]=val;
       const ok=val==="ok";
-      recordAnswer(id, ok, "dictation"); recordedIds.add(id);
+      recordAnswer(id, ok, "dictation"); recordedIds.add(Number(id));
       if(ok) burst(e.clientX,e.clientY);
       const ta=$("ta-"+id); if(ta) ta.disabled=true;
       keepScroll(()=>renderCards(), id);
@@ -5178,6 +5192,7 @@ function submit(){
     <div class="btns">
       <button type="button" class="btn btn-primary" id="againBtn2">重新生成一批</button>
       ${wrongList.length?`<button type="button" class="btn btn-warn" id="wrongBtn2">只刷未掌握（${wrongList.length}）</button>`:""}
+      <button type="button" class="btn btn-ghost" id="backConfigBtn">返回配置 / 调整范围</button>
     </div>
     ${chartsHtml}
     ${wrongList.length?`<div class="wrong-list"><h3>❌ 错题回顾</h3>${
@@ -5198,6 +5213,7 @@ function submit(){
   window.scrollTo(0,Math.max(0,resultY));
   $("againBtn2").onclick=()=>{ mode="all"; startBatch(false); };
   const wb=$("wrongBtn2"); if(wb) wb.onclick=()=>{ mode="wrong"; startBatch(false); };
+  const bc=$("backConfigBtn"); if(bc) bc.onclick=()=>restoreConfig();
 }
 
 /* ===================== 背单词（默写 / 英→汉 / 汉→英 / 翻面卡） ===================== */
@@ -5933,16 +5949,21 @@ $("fileInput").onchange=e=>{
       const data=JSON.parse(reader.result);
       if(!data||!Array.isArray(data.questions)) throw new Error("格式不对");
       const OK_MODES=["choice","dictation","exam","multi","judge","single"];
+      const isValidT=t=>typeof t==="string"&&t.length>0&&t.length<=40&&!isNaN(Date.parse(t));
+      const truthyOk=v=>v===true||v===1||v==="true";
       const normHistory=h=>{
         if(!h||typeof h!=="object") return null;
-        if(typeof h.t!=="string"||!h.t) return null;
-        return { t:h.t, ok:Boolean(h.ok), mode:OK_MODES.includes(h.mode)?h.mode:"choice" };
+        if(!isValidT(h.t)) return null;
+        return { t:h.t, ok:truthyOk(h.ok), mode:OK_MODES.includes(h.mode)?h.mode:"choice" };
       };
-      data.questions.forEach(item=>{
-        const id=item.id; if(typeof id!=="number"||!Number.isFinite(id)) return;
+      const items=Array.isArray(data.questions)?data.questions.slice(0,728):[];
+      items.forEach(item=>{
+        const id=item.id;
+        if(!Number.isInteger(id)||id<0||id>=QUESTIONS.length) return;
         if(!record[id]) record[id]={wrong:0,right:0,streak:0,history:[]};
         const r=record[id];
-        (item.record&&Array.isArray(item.record.history)?item.record.history:[]).forEach(h=>{
+        const hist=(item.record&&Array.isArray(item.record.history)?item.record.history:[]).slice(0,500);
+        hist.forEach(h=>{
           const nh=normHistory(h);
           if(nh&&!r.history.some(x=>x.t===nh.t)) r.history.push(nh);
         });
@@ -5952,10 +5973,10 @@ $("fileInput").onchange=e=>{
         r.streak=s;
       });
       if(Array.isArray(data.exams)){
-        exams=data.exams.map(x=>{
+        exams=data.exams.slice(-30).map(x=>{
           if(!x||typeof x!=="object") return null;
           const num=v=>Number.isFinite(+v)?+v:0;
-          return { t:typeof x.t==="string"&&x.t?x.t:new Date().toISOString(),
+          return { t:isValidT(x.t)?x.t:new Date().toISOString(),
                    total:num(x.total), correct:num(x.correct), rate:Math.min(100,Math.max(0,num(x.rate))),
                    mode:x.mode==="exam"?"exam":"practice" };
         }).filter(Boolean);
@@ -6079,6 +6100,14 @@ switchView(store.get(VIEW_KEY,"quiz"));
   /* ---- 步骤轨道：滚动高亮当前步，出题后标记完成；纯展示，不拦截锚点 ---- */
   const stepItems=[].slice.call(document.querySelectorAll(".step-track .st-item"));
   const zones=[["quizControls",0],["filterZone",1],["actionZone",2]];
+  // 目标区被隐藏时拦截锚点跳转，避免点到死链（P2-A）
+  stepItems.forEach(a=>{
+    a.addEventListener("click",ev=>{
+      const id=a.getAttribute("href"); if(!id||id[0]!=="#") return;
+      const z=$(id.slice(1));
+      if(!z||z.style.display==="none") ev.preventDefault();
+    });
+  });
   function setStep(i){
     stepItems.forEach((el,k)=>{
       el.classList.toggle("active",k===i);
@@ -6147,6 +6176,7 @@ switchView(store.get(VIEW_KEY,"quiz"));
   const qs=$("quickSearchBtn");
   if(qs) qs.addEventListener("click",()=>{
     const tab=$("tabQuiz"); if(tab) tab.click();
+    restoreConfig();
     setTimeout(()=>{
       const s=$("quizSearch"); if(!s) return;
       s.scrollIntoView({behavior:"smooth",block:"center"});
