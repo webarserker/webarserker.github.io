@@ -40,7 +40,7 @@
 - WorkBuddy V1-R1 复判：三项均通过。实测三套皮肤 color-mix 联动、pro 保持扁平；full/reduced 动效切换与键盘焦点正常；连续答 10 题 0.54s 无阻塞；滚动 60 帧平均 16.55ms；390px 无横向溢出，控制台 errors=[]；无 V1 新增 P0/P1/P2 问题。
 - 非阻塞观察转入 Backlog：V1-OBS-1 pro 顶栏覆盖待核实、V1-OBS-2 step-track 半透明透字、V1-OBS-3 单选 .on 瞬时态、V1-OBS-4 pro 进度线渐变可改纯色。V1-4/V1-5 仍为后续可选增强。
 
-## R4-UX 点击回归（2026-12-30，待 WorkBuddy 复评）
+## R4-UX 点击回归（2026-12-30，R4-R1/R4-N1 均已复评闭环）
 - 并行探测：本地隔离浏览器跑多轮真人路径；WorkBuddy 桌面 1360px 连跑 3 轮 + 390px 移动端 1 轮，console 0 报错。
 - 探测结论：交卷后「返回配置 → 改范围 → 重新生成」主链路正常；判分方向、记录归属、移动端无溢出稳定。问题集中在答题中途：
   - R4-1：答题态无返回配置入口，步骤条点击是死链，未交卷无法重新选题库/筛选。
@@ -63,11 +63,12 @@
 - WorkBuddy R4-N1 复判：**闭环**。桌面/移动步骤条三入口 elementFromPoint 均命中 st-label、点击退出到配置；全档位 overlap=False 无遮挡；搜题退出批次、切模块定位未答题、返回配置二次生成链路正常，console/pageerror 为空、390px 无横向溢出，无新引入回归。
 - 提交：commit 740ecb4；线上 627,388 字节。
 
-## R5 配置区按钮失效根因修复（2026-12-30，待 WorkBuddy 复评）
+## R5 配置区按钮失效根因修复（2026-12-30，WorkBuddy 复评闭环）
 - 用户实测：配置区「展开其余 2 组 ▾」点不开；要求与 WorkBuddy 并行回归并把上一轮遗留一并收尾。
 - 探测：桌面/移动、线上初始态点击 `#recentMoreBtn` 均正常；一旦「开始出题」触发 `renderCards()` 后，答题中途/交卷返回配置，`recentMoreBtn` 点击不再加 `expanded`。诊断发现 `btn.onclick` 已被替换成题卡 `data-act` 处理函数（hint/why/ask/fav），`btn.click()` 后 class 无变化。
 - 根因：`renderCards()` 末尾用全局 `document.querySelectorAll(".linkbtn")`（以及 `.opt`、`[data-act="multiSubmit"]`、`[data-eval]`）批量绑定；`.linkbtn` 是通用 class，配置区 `selAllBtn/selInvertBtn/selClearBtn/collapseAllBtn/recentMoreBtn/exportBtn/importBtn` 全部命中。它们用 `onclick=` 赋值的原始处理在首次出题渲染后被题卡 handler 覆盖；题卡 handler 只读 `dataset.act`，配置按钮无该属性，于是变成空点击。addEventListener 绑定的按钮不受覆盖，但会被额外挂一次空 handler。
 - 影响：这是 R4「开始出题后没法回去改范围」在按钮事件层的真正根因——R4 修好了返回入口、显隐和步骤条，但返回后批量操作/分组展开/导出导入仍是哑按钮。
 - 已施工：四个题卡批量选择器统一收窄为 `#cards ...`（`#cards .opt`、`#cards [data-act="multiSubmit"]`、`#cards .linkbtn`、`#cards [data-eval]`），只绑定题卡，不碰配置区。
 - 本地验证（桌面 1440 + 移动 390，答题并作答后返回配置）：展开其余组 expanded+2 个 chip 可见；清空=0 选中、全选=19/19、反选正确；全部折叠/展开切换正常；导出仍是 exportJSON、导入仍触发 fileInput；题卡「提示/解析」仍能展开；两视口无横向溢出、pageerror=[]。既有冒烟与 R4 专项回归 errors/issues 均为空。
-- 待 WorkBuddy 复评：重点为答题中/交卷返回后配置区全部按钮、题卡操作、以及多轮「出题→返回→改范围→再出题」循环。
+- WorkBuddy R5-1 复判（2026-12-30 10:18）：**通过、闭环、无新回归**。桌面 1360 与 390 移动，分别走答题页底部返回、点吸顶步骤条、交卷结果页返回三条路径，7 个配置按钮（展开其余组/全选/反选/清空/全部折叠展开/导出/导入）均 `onclick` 有效且点击生效；桌面+移动各连跑 3 轮「出题→返回→改分组/题型/题量→再出题」，筛选与勾选保留、单次点击只翻转一次；题卡提示/解析/收藏/多选提交/默写自评均正常；console/pageerror 为空、390px 无横向溢出。
+- 提交：commit 8886300；线上 627,582 字节。
