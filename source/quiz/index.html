@@ -1067,6 +1067,7 @@ title: 尖峰刷题系统
       <div id="quizSearchResult"></div>
       <p class="kbd-hint">⌨️ 键盘作答：先用 <kbd>Tab</kbd> 移到选项，再按 <kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd> 选择，<kbd>Enter</kbd>/<kbd>空格</kbd> 确认；默写框内按 <kbd>Enter</kbd> 提交。</p>
       <div class="actions">
+        <button type="button" class="btn btn-ghost" id="backConfigBtnQuiz">↩ 返回配置 / 调整范围</button>
         <button type="button" class="btn btn-primary" id="submitBtn">交卷查看结果</button>
         <button type="button" class="btn btn-ghost" id="againBtn" style="display:none">重新生成一批</button>
       </div>
@@ -4696,7 +4697,19 @@ function switchView(v){
     const t=$("tab"+x[0].toUpperCase()+x.slice(1)); if(t) t.classList.toggle("on", v===x);
   });
   $("quizView").style.display = v==="quiz"?"block":"none";
-  if(v==="quiz"){ if(!batchActive) exitToConfig(); }
+  if(v==="quiz"){
+    if(batchActive){
+      setTimeout(()=>{
+        const cards=Array.from(document.querySelectorAll("#cards .card"));
+        const target=cards.find(c=>c.querySelector(".opt:not(.disabled)")
+          || c.querySelector('[data-act="multiSubmit"]:not([disabled])')
+          || c.querySelector("textarea:not([disabled])")) || cards[0];
+        if(target) target.scrollIntoView({behavior:"smooth",block:"center"});
+      },180);
+    } else {
+      exitToConfig();
+    }
+  }
   $("cardView").style.display = v==="card"?"block":"none";
   $("allView").style.display = v==="all"?"block":"none";
   $("cmdView").style.display = v==="cmd"?"block":"none";
@@ -4891,6 +4904,7 @@ function restoreConfig(){
   $("quizControls").style.display="";
   $("filterZone").style.display="";
   $("actionZone").style.display="";
+  $("resumeCard").style.display="";
   $("againBtn").style.display="";
   const _si=$("quizSearch"); if(_si){ _si.value=""; $("quizSearchClear").classList.remove("show"); }
   const _sr=$("quizSearchResult"); if(_sr){ _sr.innerHTML=""; _sr.style.display="none"; }
@@ -4919,6 +4933,7 @@ function startBatch(isExam){
   $("quizControls").style.display="none";
   $("filterZone").style.display="none";
   $("actionZone").style.display="none";
+  $("resumeCard").style.display="none";
   $("examBanner").style.display=examMode?"block":"none";
   // 重新出题时退出搜题态，避免搜索结果与新批次卡片同屏
   const _si=$("quizSearch");
@@ -5286,6 +5301,7 @@ function submit(){
   $("quizControls").style.display="none";
   $("filterZone").style.display="none";
   $("actionZone").style.display="none";
+  $("resumeCard").style.display="none";
   $("againBtn").style.display="none";
   syncQWrongBtn();
   void document.body.offsetHeight;
@@ -6075,6 +6091,7 @@ $("fileInput").onchange=e=>{
 $("startBtn").onclick=()=>{ mode="all"; startBatch(false); };
 $("reshuffleBtn").onclick=()=>{ mode="all"; startBatch(false); };
 $("againBtn").onclick=()=>{ mode="all"; startBatch(false); };
+$("backConfigBtnQuiz").onclick=()=>exitToConfig();
 $("wrongOnlyBtn").onclick=()=>{ mode=(mode==="wrong")?"all":"wrong"; startBatch(false); };
 $("favOnlyBtn").onclick=()=>{
   if(!qFavOnly && favCount("q_")===0){ toast("还没有收藏的题目，点题卡里的 ☆ 先标记重点～"); return; }
@@ -6187,7 +6204,7 @@ switchView(store.get(VIEW_KEY,"quiz"));
     a.addEventListener("click",ev=>{
       const id=a.getAttribute("href"); if(!id||id[0]!=="#") return;
       const z=$(id.slice(1));
-      if(!z||z.style.display==="none") ev.preventDefault();
+      if(!z||z.style.display==="none"){ ev.preventDefault(); exitToConfig(); }
     });
   });
   function setStep(i){
@@ -6258,7 +6275,7 @@ switchView(store.get(VIEW_KEY,"quiz"));
   const qs=$("quickSearchBtn");
   if(qs) qs.addEventListener("click",()=>{
     const tab=$("tabQuiz"); if(tab) tab.click();
-    if(!batchActive) restoreConfig();
+    if(batchActive) exitToConfig(); else restoreConfig();
     setTimeout(()=>{
       const s=$("quizSearch"); if(!s) return;
       s.scrollIntoView({behavior:"smooth",block:"center"});
