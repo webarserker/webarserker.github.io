@@ -62,3 +62,12 @@
 - 本地验证：桌面步骤条 10–64 / meta 70–131、步骤项 onTop=st-label；移动步骤条 6–54 / meta 60–152、无横向溢出；R4 专项回归 issues=[]、errors=[]；既有冒烟桌面/移动 errors=[]；截图两条栏无遮挡。
 - WorkBuddy R4-N1 复判：**闭环**。桌面/移动步骤条三入口 elementFromPoint 均命中 st-label、点击退出到配置；全档位 overlap=False 无遮挡；搜题退出批次、切模块定位未答题、返回配置二次生成链路正常，console/pageerror 为空、390px 无横向溢出，无新引入回归。
 - 提交：commit 740ecb4；线上 627,388 字节。
+
+## R5 配置区按钮失效根因修复（2026-12-30，待 WorkBuddy 复评）
+- 用户实测：配置区「展开其余 2 组 ▾」点不开；要求与 WorkBuddy 并行回归并把上一轮遗留一并收尾。
+- 探测：桌面/移动、线上初始态点击 `#recentMoreBtn` 均正常；一旦「开始出题」触发 `renderCards()` 后，答题中途/交卷返回配置，`recentMoreBtn` 点击不再加 `expanded`。诊断发现 `btn.onclick` 已被替换成题卡 `data-act` 处理函数（hint/why/ask/fav），`btn.click()` 后 class 无变化。
+- 根因：`renderCards()` 末尾用全局 `document.querySelectorAll(".linkbtn")`（以及 `.opt`、`[data-act="multiSubmit"]`、`[data-eval]`）批量绑定；`.linkbtn` 是通用 class，配置区 `selAllBtn/selInvertBtn/selClearBtn/collapseAllBtn/recentMoreBtn/exportBtn/importBtn` 全部命中。它们用 `onclick=` 赋值的原始处理在首次出题渲染后被题卡 handler 覆盖；题卡 handler 只读 `dataset.act`，配置按钮无该属性，于是变成空点击。addEventListener 绑定的按钮不受覆盖，但会被额外挂一次空 handler。
+- 影响：这是 R4「开始出题后没法回去改范围」在按钮事件层的真正根因——R4 修好了返回入口、显隐和步骤条，但返回后批量操作/分组展开/导出导入仍是哑按钮。
+- 已施工：四个题卡批量选择器统一收窄为 `#cards ...`（`#cards .opt`、`#cards [data-act="multiSubmit"]`、`#cards .linkbtn`、`#cards [data-eval]`），只绑定题卡，不碰配置区。
+- 本地验证（桌面 1440 + 移动 390，答题并作答后返回配置）：展开其余组 expanded+2 个 chip 可见；清空=0 选中、全选=19/19、反选正确；全部折叠/展开切换正常；导出仍是 exportJSON、导入仍触发 fileInput；题卡「提示/解析」仍能展开；两视口无横向溢出、pageerror=[]。既有冒烟与 R4 专项回归 errors/issues 均为空。
+- 待 WorkBuddy 复评：重点为答题中/交卷返回后配置区全部按钮、题卡操作、以及多轮「出题→返回→改范围→再出题」循环。

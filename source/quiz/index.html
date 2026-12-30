@@ -5118,7 +5118,7 @@ function renderQuizSearch(){
 }
 
 function bindCardEvents(){
-  document.querySelectorAll(".opt").forEach(el=>{
+  document.querySelectorAll("#cards .opt").forEach(el=>{
     el.onclick=(e)=>{
       const id=el.dataset.id, k=parseInt(el.dataset.k);
       const q=QUESTIONS[id];
@@ -5144,7 +5144,7 @@ function bindCardEvents(){
       if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ ev.preventDefault(); el.click(); }
     };
   });
-  document.querySelectorAll('[data-act="multiSubmit"]').forEach(btn=>{
+  document.querySelectorAll('#cards [data-act="multiSubmit"]').forEach(btn=>{
     btn.onclick=()=>{
       const id=btn.dataset.id, q=QUESTIONS[id];
       const pick=Array.isArray(answers[id])?answers[id]:[];
@@ -5156,7 +5156,9 @@ function bindCardEvents(){
       if(!examMode){ keepScroll(()=>renderCards(), id); openWhy(id); } else updateMeta();
     };
   });
-  document.querySelectorAll(".linkbtn").forEach(el=>{
+  // 仅绑定题卡内按钮；切勿用全局 .linkbtn，否则会覆盖配置区
+  // （全选/清空/全部折叠/展开其余分组等）的 onclick（R5-N1）
+  document.querySelectorAll("#cards .linkbtn").forEach(el=>{
     el.onclick=()=>{
       const id=el.dataset.id, act=el.dataset.act;
       if(act==="hint"||act==="why"){ const box=$(act+"-"+id); const show=box.style.display==="none"; box.style.display=show?"block":"none"; (act==="hint"?openHintIds:openWhyIds)[show?"add":"delete"](id); }
@@ -5171,7 +5173,7 @@ function bindCardEvents(){
       }
     };
   });
-  document.querySelectorAll("[data-eval]").forEach(el=>{
+  document.querySelectorAll("#cards [data-eval]").forEach(el=>{
     el.onclick=(e)=>{
       const id=el.dataset.id, val=el.dataset.eval;
       dictSelf[id]=val;

@@ -23,6 +23,7 @@
 - **R4-3** ✅ 已处理：切走其他模块再切回刷题时，自动定位到第一道未作答题卡，不再停在页首；本轮不做精确滚动位置恢复。
 - **R4-4** ✅ 已处理：答题态隐藏首屏继续学习卡，避免未交卷批次被「开始刷题」无提示覆盖。
 - **R4-N1** ✅ 已处理：答题态步骤条吸顶时被 `.meta-sticky.is-stuck` 同层级遮挡、步骤项点击落在 meta 条上；步骤条 z-index 提到 31，meta 吸顶偏移到步骤条下方（桌面 70px / 移动 60px），两条栏上下错开、互不遮挡。
+- **R5-1** ✅ 已处理（R4「返回后无法改范围」的真正根因）：`renderCards()` 末尾用全局 `document.querySelectorAll(".linkbtn"/".opt"/"[data-act=multiSubmit]"/"[data-eval]")` 批量绑题卡事件；其中全局 `.linkbtn` 会在首次出题渲染后覆盖配置区 `selAll/selInvert/selClear/collapseAll/recentMore/export/import` 等按钮用 `onclick` 绑定的处理函数（这些按钮无 `data-act`，被覆盖成空操作），表现为答题/交卷返回配置后「展开其余 N 组、全选、清空、全部折叠、导出导入」点了没反应。已把四个选择器统一收窄到 `#cards` 容器内，题卡事件与配置区互不污染。
 - **P2-8** 题目检索当前在全题库匹配，未严格限定当前勾选分组；后续应按 selected 范围过滤，与 poolQuestions 口径一致。
 - **V1-4** 主 CTA 扫光与选中态内高光：主按钮 hover 窄高光 260ms、按下 1px 下沉，`.tab.on/.chip.on` 顶部 1px 内高光；需在 full motion 下启用并尊重 reduced-motion。
 - **V1-5** 成绩图表入场描绘：环形进度 320ms 描边、柱体按 25ms 交错生长；实现时避免与 submit() 内联 stroke-dashoffset 冲突，reduced-motion 直接显示终值。
