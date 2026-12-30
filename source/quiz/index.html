@@ -5133,7 +5133,8 @@ function maybeScrollToSearch(){
     if(r.top>window.innerHeight*0.55) $("quizArea").scrollIntoView({behavior:"smooth",block:"start"});
   });
 }
-function renderQuizSearch(){
+function renderQuizSearch(opts){
+  const silent=!!(opts && opts.silent);   // 范围变更触发的后台重算不抢滚动
   const raw=$("quizSearch").value.trim();
   const box=$("quizSearchResult");
   $("quizSearchClear").classList.toggle("show", !!raw);
@@ -5157,14 +5158,15 @@ function renderQuizSearch(){
     else if(candidates.length===0) tip=`当前勾选分组叠加题型/错题/收藏筛选后没有题目，可扩大分组或取消部分筛选再搜。`;
     else tip=`当前所选范围（${candidates.length} 题）内没搜到包含「${esc(raw)}」的题目，可换个关键词，或扩大勾选分组后再试。`;
     box.innerHTML=`<div class="empty">${tip}</div>`;
-    maybeScrollToSearch(); return;
+    if(!silent) maybeScrollToSearch();
+    return;
   }
   const LIMIT=30;
   const shown=scored.slice(0,LIMIT);
   let head=`<div class="stat-pill search-hit"><span class="hit-label">命中</span>&nbsp;<b>${scored.length}</b>&nbsp;题<span class="hit-sub">／当前范围 ${candidates.length} 题</span>${scored.length>LIMIT?`<span class="hit-sub">（按相关度展示前 ${LIMIT}）</span>`:''}</div>`;
   if(scored.length>LIMIT) head+=`<p class="note-tip">结果较多，已优先展示题干、选项命中最相关的题目；再补一两个关键词可缩小范围。</p>`;
   box.innerHTML=head+shown.map((x,i)=>searchCardHtml(x.q,i,tokens)).join("");
-  maybeScrollToSearch();
+  if(!silent) maybeScrollToSearch();
 }
 
 function bindCardEvents(){
@@ -6161,6 +6163,22 @@ window.addEventListener("scroll",()=>{ toTopBtn.classList.toggle("show", window.
 toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 
 bindSearchClear("quizSearch","quizSearchClear",renderQuizSearch);
+/* P2-8 收尾（WorkBuddy R6-P3）：搜索结果停留期间改分组/批量选择/题型类别时静默重算，
+   避免「命中 N／当前范围 M」滞后；错题/收藏按钮会直接出题并清空搜索，激活门槛下自动跳过 */
+function refreshQuizSearchIfActive(){
+  const si=$("quizSearch"), box=$("quizSearchResult");
+  if(si && box && si.value.trim() && box.style.display==="block") renderQuizSearch({silent:true});
+}
+document.addEventListener("click",(e)=>{
+  const t=e.target;
+  if(t && t.closest && t.closest("#quizControls .chip,#selAllBtn,#selInvertBtn,#selClearBtn,#wrongOnlyBtn,#favOnlyBtn")){
+    setTimeout(refreshQuizSearchIfActive,0);
+  }
+});
+["typeSelect","qtypeSelect"].forEach(id=>{
+  const el=$(id);
+  if(el) el.addEventListener("change",()=>setTimeout(refreshQuizSearchIfActive,0));
+});
 renderChips(); refreshStatPill(); syncFavOnlyBtn();
 switchView(store.get(VIEW_KEY,"quiz"));
 

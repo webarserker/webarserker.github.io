@@ -24,9 +24,9 @@
 - **R4-4** ✅ 已处理：答题态隐藏首屏继续学习卡，避免未交卷批次被「开始刷题」无提示覆盖。
 - **R4-N1** ✅ 已处理：答题态步骤条吸顶时被 `.meta-sticky.is-stuck` 同层级遮挡、步骤项点击落在 meta 条上；步骤条 z-index 提到 31，meta 吸顶偏移到步骤条下方（桌面 70px / 移动 60px），两条栏上下错开、互不遮挡。
 - **R5-1** ✅ 已处理（R4「返回后无法改范围」的真正根因）：`renderCards()` 末尾用全局 `document.querySelectorAll(".linkbtn"/".opt"/"[data-act=multiSubmit]"/"[data-eval]")` 批量绑题卡事件；其中全局 `.linkbtn` 会在首次出题渲染后覆盖配置区 `selAll/selInvert/selClear/collapseAll/recentMore/export/import` 等按钮用 `onclick` 绑定的处理函数（这些按钮无 `data-act`，被覆盖成空操作），表现为答题/交卷返回配置后「展开其余 N 组、全选、清空、全部折叠、导出导入」点了没反应。已把四个选择器统一收窄到 `#cards` 容器内，题卡事件与配置区互不污染。WorkBuddy R5-1 复评通过、闭环（三条返回路径 × 7 按钮、桌面/移动各 3 轮循环、题卡操作均正常，无新回归），commit 8886300。
-- **P2-8** 题目检索当前在全题库匹配，未严格限定当前勾选分组；后续应按 selected 范围过滤，与 poolQuestions 口径一致。
-- **V1-4** 主 CTA 扫光与选中态内高光：主按钮 hover 窄高光 260ms、按下 1px 下沉，`.tab.on/.chip.on` 顶部 1px 内高光；需在 full motion 下启用并尊重 reduced-motion。
-- **V1-5** 成绩图表入场描绘：环形进度 320ms 描边、柱体按 25ms 交错生长；实现时避免与 submit() 内联 stroke-dashoffset 冲突，reduced-motion 直接显示终值。
+- **P2-8** ✅ 已处理（R6，待 WorkBuddy 复评）：搜题原来直接扫全量 `QUESTIONS`，现抽出 `filteredQuestions()`（selected 分组 + 题型 + 错题/收藏筛选），`poolQuestions()` 与 `renderQuizSearch()` 共用同一口径；结果头显示「命中 N／当前范围 M」，并区分未选分组、筛选为空、范围内无命中三种空态，placeholder 同步改为「在当前勾选分组内检索」。WorkBuddy R6 复评通过；其提出的 P3 残留（有搜索词时改分组/题型不实时重算）也已修复：搜索结果激活期间，分组 chip、全选/反选/清空、类别/题型下拉变更后静默重算（不抢滚动），错题/收藏按钮因会直接出题并清空搜索而自动跳过。
+- **V1-4** ✅ 已处理（R6，待 WorkBuddy 复评）：full 动效档下主 CTA hover 260ms 窄扫光（`::before` + `v1Sheen`）、`:active` 下沉 1px；`.tab.on/.chip.on` 顶部 1px 内高光（刷题区淡底 chip 用主色混合线，实心控件用白色线）；精简档与系统减弱动态下不播放位移/扫光。
+- **V1-5** ✅ 已处理（R6，待 WorkBuddy 复评）：成绩环加 `.donut-fg`，用 `--rc/--off` 变量做 320ms 描边；柱体用 `scaleY` 生长并按 `i*25ms` 交错；终值仍由内联 `stroke-dashoffset`/`height` 决定，系统减弱动态时动画关闭、直接显示终值，不与 submit() 内联值冲突。
 - **V1-OBS-1** 待核实：pro 紧凑模式下顶栏 padding/字号覆盖关系，确认 R3 响应式规则是否被主题样式反向覆盖；仅在实际裁切时升级。
 - **V1-OBS-2** `.step-track` 半透明背景在特定滚动内容下可能透字；若复现，改为不透明/更高底色或加强 backdrop 处理。
 - **V1-OBS-3** 单选点击后立即判分，`.opt.on` 选中指示条停留时间极短；属现有判分流程，不算缺陷，后续可评估 `:active` 按压反馈是否足够。

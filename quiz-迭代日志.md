@@ -72,3 +72,12 @@
 - 本地验证（桌面 1440 + 移动 390，答题并作答后返回配置）：展开其余组 expanded+2 个 chip 可见；清空=0 选中、全选=19/19、反选正确；全部折叠/展开切换正常；导出仍是 exportJSON、导入仍触发 fileInput；题卡「提示/解析」仍能展开；两视口无横向溢出、pageerror=[]。既有冒烟与 R4 专项回归 errors/issues 均为空。
 - WorkBuddy R5-1 复判（2026-12-30 10:18）：**通过、闭环、无新回归**。桌面 1360 与 390 移动，分别走答题页底部返回、点吸顶步骤条、交卷结果页返回三条路径，7 个配置按钮（展开其余组/全选/反选/清空/全部折叠展开/导出/导入）均 `onclick` 有效且点击生效；桌面+移动各连跑 3 轮「出题→返回→改分组/题型/题量→再出题」，筛选与勾选保留、单次点击只翻转一次；题卡提示/解析/收藏/多选提交/默写自评均正常；console/pageerror 为空、390px 无横向溢出。
 - 提交：commit 8886300；线上 627,582 字节。
+
+## R6 搜题范围收口 + 视觉微交互（2026-12-30，WorkBuddy 复评闭环，含 P3 联动重算）
+- P2-8：`renderQuizSearch()` 原来直接 `QUESTIONS.map(...)` 全库打分，与出题范围脱节。抽出 `filteredQuestions()` 承载 selected 分组 + 题型 + 错题模式 + 收藏筛选，`poolQuestions()` 复用后只保留排序；搜题候选、命中数、结果卡全部来自该函数。结果头新增「当前范围 M 题」，空态区分：未选分组（引导勾选）、筛选叠加后为空（扩大/取消筛选）、范围内无命中（换词/扩分组）；搜索框 placeholder 改为「在当前勾选分组内检索」。
+- V1-4：仅 `html[data-motion="full"]` 下，主 CTA `.btn-hero` 用 `::before` 斜向窄高光做 260ms hover 扫光、`:active` 下沉 1px；`.tab.on/.chip.on` 用 `::before` 画顶部 1px 高光线，`#quizView .chip.on` 为淡底深字，改用主色混合线而非白线。精简档不启用，系统 `prefers-reduced-motion:reduce` 媒体块再兜底关闭。
+- V1-5：成绩环进度圆加 `.donut-fg` 与 `--rc/--off`，320ms `v1DonutDraw` 描边；柱状图改 `transform:scaleY` 生长（`v1BarGrow .42s`，`transform-origin:bottom`）并按 `i*25ms` 加 `animation-delay`。内联 `stroke-dashoffset`/`height` 终值保留，减弱动态时 `animation:none` 直接显示终值，避免与 submit() 渲染冲突。
+- 本地与线上验证：R6 专项脚本桌面 1440 + 移动 390 各 13 项全 PASS（SQL 命中 36/36 且无池外卡；取消 g7 候选 534→455、命中 36→34；清空选择出引导文案；扫光/高光/动画名/交错 delay/系统减弱关闭且保留终值；无 pageerror、无横向溢出）；既有 smoke 桌面+移动 errors=[]。
+- 部署：commit 89d75e8 已 push main/fromvm；服务器 GitHub 恢复可达，`git checkout -- .` 清掉上次 scp 临时改动后 `merge --ff-only` 到 89d75e8，`hexo g` 成功；线上 630,647 字节，标记齐全，生产 URL 重跑 R6 全 PASS。
+- WorkBuddy R6 复评（13m01s）：P2-8、V1-4、V1-5、回归 D 四项全部通过，无新回归，R6 闭环。实测 SQL 默认 36/534、取消 g7 后 34/455、三种空态、题型/错题/收藏口径与 poolQuestions 一致；扫光 0.26s 位移、按压 1px、淡底 chip 主色高光线；环 320ms 描边（326.7→终值）、柱体 25ms 交错、连跑 8 批 delay 递增且柱高与历史一致；减弱动态直出终值；R5 按钮排与题卡交互正常、无报错、390 零溢出。
+- WorkBuddy 附带 P3（不阻断）：搜索框已有词时切换分组/题型，结果与计数不自动重算。已修复：新增 `refreshQuizSearchIfActive()`，仅在搜索结果可见且有关键词时，对分组 chip、全选/反选/清空、类别/题型 change 以 `renderQuizSearch({silent:true})` 静默重算（不触发滚动定位）；错题/收藏按钮会直接出题并清空搜索，激活门槛下自然跳过。桌面+移动实测 SQL 36→清空出引导空态→全选恢复 52→切单选 31，计数与 `filteredQuestions()` 完全一致，无 pageerror；smoke 回归 errors=[]。
