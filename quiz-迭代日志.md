@@ -29,7 +29,7 @@
 - R3 新定位：R3-P2-1（P2，界面状态回归）——答题态切回/点搜题会把已折叠的三区重新展开，顶掉 P2-A。hotfix：switchView 答题态分支不再调 restoreConfig，仅非活跃态 exitToConfig；本地复测三区保持 none、批次保留，冒烟 errors=[]。
 - 结论：闭环（R3 为本阶段第 3 轮，后续遗留项进 Backlog 待下一阶段排期）。
 
-## V1 视觉质感阶段（2026-12-30，待复评）
+## V1 视觉质感阶段（2026-12-30，commit da78aa0，WorkBuddy 复判闭环）
 - WorkBuddy 提案：三级表面微光边、选项三态微交互、吸顶景深 + 阅读进度线为首批 P0；主 CTA 扫光、成绩图表入场为可选 P1（转入 Backlog：V1-4/V1-5）。
 - 已施工：
   - V1-1 柔和主题新增 elev/hairline 阴影 token，卡片/容器/选中 chip 增加轻微厚度与内高光；pro 紧凑主题保持原扁平口径。
@@ -37,3 +37,5 @@
   - V1-3 顶部 2px 阅读进度线（rAF + passive scroll），`.step-track/.meta-sticky` 吸顶后增加景深阴影；进度线 pointer-events:none，不新增可点击元素。
 - 本地验证：node --check OK；hexo generate 成功（626,597 字节）；桌面/移动冒烟 errors=[]，390 宽无横向溢出；滚动 650px 后进度线 scaleX≈0.1398、meta-sticky 带 is-stuck；截图检查无遮挡、无浮夸光污染。
 - 待 WorkBuddy 复评：仅 V1-1/V1-2/V1-3 的视觉效果、性能、可达性与是否引入回归。
+- WorkBuddy V1-R1 复判：三项均通过。实测三套皮肤 color-mix 联动、pro 保持扁平；full/reduced 动效切换与键盘焦点正常；连续答 10 题 0.54s 无阻塞；滚动 60 帧平均 16.55ms；390px 无横向溢出，控制台 errors=[]；无 V1 新增 P0/P1/P2 问题。
+- 非阻塞观察转入 Backlog：V1-OBS-1 pro 顶栏覆盖待核实、V1-OBS-2 step-track 半透明透字、V1-OBS-3 单选 .on 瞬时态、V1-OBS-4 pro 进度线渐变可改纯色。V1-4/V1-5 仍为后续可选增强。

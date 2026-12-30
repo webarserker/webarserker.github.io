@@ -20,6 +20,10 @@
 - **R3-P2-1** ✅ R3 hotfix 已处理：答题态切回刷题/点顶栏搜题不再把已折叠的 quizControls/filterZone/actionZone 重新展开；switchView 答题态分支不再调 restoreConfig。
 - **V1-4** 主 CTA 扫光与选中态内高光：主按钮 hover 窄高光 260ms、按下 1px 下沉，`.tab.on/.chip.on` 顶部 1px 内高光；需在 full motion 下启用并尊重 reduced-motion。
 - **V1-5** 成绩图表入场描绘：环形进度 320ms 描边、柱体按 25ms 交错生长；实现时避免与 submit() 内联 stroke-dashoffset 冲突，reduced-motion 直接显示终值。
+- **V1-OBS-1** 待核实：pro 紧凑模式下顶栏 padding/字号覆盖关系，确认 R3 响应式规则是否被主题样式反向覆盖；仅在实际裁切时升级。
+- **V1-OBS-2** `.step-track` 半透明背景在特定滚动内容下可能透字；若复现，改为不透明/更高底色或加强 backdrop 处理。
+- **V1-OBS-3** 单选点击后立即判分，`.opt.on` 选中指示条停留时间极短；属现有判分流程，不算缺陷，后续可评估 `:active` 按压反馈是否足够。
+- **V1-OBS-4** pro 模式仍显示渐变阅读进度线；若要严格贴合扁平主题，可在 `data-uimode="pro"` 下改为纯色 `--accent` 并去除渐变/阴影。
 - **P2-6** 顺序模式切换类别/题型/题量后 orderOffset 不重置，会跳过前若干题。
 - **P2-7** ARIA 不全：tabs 缺 aria-selected/controls 与方向键导航；选项用 div role=radio/checkbox。
 - **P3-1** 每答一题全量重建整批卡片并重跑术语正则；吉祥物气泡 4.2s 常驻轮换。
