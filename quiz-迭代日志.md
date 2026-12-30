@@ -54,3 +54,10 @@
   - 答题态隐藏 resumeCard 继续学习卡，避免覆盖未交卷批次。
 - 本地验证：内联脚本 node --check OK；hexo generate 成功；R4 专项回归 issues=[]、errors=[]；既有冒烟桌面/移动 errors=[]，390px 无横向溢出。
 - 遗留：题目检索目前在全题库匹配，未严格限定当前 selected 分组，记入 P2-8。
+
+### R4-R1 复评 + R4-N1 hotfix（2026-12-30）
+- WorkBuddy R4-R1 复判：R4-2 ✅、R4-3 ✅、R4-4 ✅；R4-1 底部返回按钮 ✅，但步骤条退出路径被吸顶 meta 条遮挡不可达；新增 R4-N1（P1）。
+- R4-N1 根因：答题态 `.step-track` 与 `.meta-sticky` 同为 sticky、z-index 30，DOM 在后的 meta-sticky 盖住步骤条，步骤项 elementFromPoint 命中 meta-sticky。
+- 已施工：步骤条 z-index 30→31；meta-sticky 吸顶 top 偏移到步骤条下方（桌面 70px、移动 60px），两条栏上下错开不重叠。
+- 本地验证：桌面步骤条 10–64 / meta 70–131、步骤项 onTop=st-label；移动步骤条 6–54 / meta 60–152、无横向溢出；R4 专项回归 issues=[]、errors=[]；既有冒烟桌面/移动 errors=[]；截图两条栏无遮挡。
+- 待 WorkBuddy 复评 R4-N1 是否闭环。

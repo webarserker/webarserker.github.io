@@ -240,7 +240,7 @@ title: 尖峰刷题系统
   .stat-pill.search-hit b{font-size:15px;font-weight:700}
   .stat-pill.search-hit .hit-sub{color:var(--sub);font-size:12px;font-weight:400}
 
-  .meta-sticky{position:sticky;top:0;z-index:30;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 12px;box-shadow:0 4px 14px rgba(192,132,252,.12)}
+  .meta-sticky{position:sticky;top:70px;z-index:30;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 12px;box-shadow:0 4px 14px rgba(192,132,252,.12)}
   .meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin:0 0 10px;gap:10px;flex-wrap:wrap}
   .bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
   .bar i{display:block;height:100%;background:linear-gradient(120deg,var(--accent),var(--accent-strong));width:0;transition:.3s;border-radius:999px}
@@ -715,7 +715,7 @@ title: 尖峰刷题系统
   .chips-group.collapsed #recentMoreBtn{display:none}
 
   /* 步骤轨道吸顶 + 当前/完成态 */
-  .step-track{position:sticky;top:10px;z-index:30;background:var(--panel);
+  .step-track{position:sticky;top:10px;z-index:31;background:var(--panel);
     backdrop-filter:none;margin-top:14px}
   .st-item{cursor:pointer}
   .st-item.active .st-num{background:linear-gradient(120deg,var(--accent),var(--accent-strong));
@@ -744,6 +744,7 @@ title: 尖峰刷题系统
     .rc-actions{flex-direction:row}
     .rc-actions .btn{flex:1 1 auto}
     .step-track{top:6px;padding:10px 12px}
+    .meta-sticky{top:60px}
     .st-label{font-size:12px}
   }
   html[data-uimode="pro"] .resume-card{border-radius:10px;padding:14px 16px;
