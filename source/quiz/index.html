@@ -1035,7 +1035,7 @@ title: 尖峰刷题系统
             </select>
           </label>
           <label class="field">出题顺序
-            <select id="orderSelect" onchange="orderOffset=0">
+            <select id="orderSelect" onchange="orderOffset=0;orderDone=0">
               <option value="random">随机</option>
               <option value="order" selected>顺序（按题库逐题不漏）</option>
             </select>
@@ -1102,7 +1102,7 @@ title: 尖峰刷题系统
       </div>
       <div id="cards" style="margin-top:16px"></div>
       <div id="quizSearchResult"></div>
-      <p class="kbd-hint">⌨️ 键盘作答：先用 <kbd>Tab</kbd> 移到选项，再按 <kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd> 选择，<kbd>Enter</kbd>/<kbd>空格</kbd> 确认；默写框内按 <kbd>Enter</kbd> 提交。</p>
+      <p class="kbd-hint">⌨️ 键盘作答：先用 <kbd>Tab</kbd> 移到选项，再按 <kbd>1</kbd>–<kbd>5</kbd> 或 <kbd>A</kbd>–<kbd>E</kbd> 选择，<kbd>Enter</kbd>/<kbd>空格</kbd> 确认；默写框内按 <kbd>Enter</kbd> 提交。</p>
       <div class="actions">
         <button type="button" class="btn btn-ghost" id="backConfigBtnQuiz">↩ 返回配置 / 调整范围</button>
         <button type="button" class="btn btn-primary" id="submitBtn">交卷查看结果</button>
@@ -6175,9 +6175,10 @@ document.addEventListener("click",(e)=>{
     setTimeout(refreshQuizSearchIfActive,0);
   }
 });
-["typeSelect","qtypeSelect"].forEach(id=>{
+function resetOrderPointer(){ orderOffset=0; orderDone=0; }
+["typeSelect","qtypeSelect","batchSize","modeSelect"].forEach(id=>{
   const el=$(id);
-  if(el) el.addEventListener("change",()=>setTimeout(refreshQuizSearchIfActive,0));
+  if(el) el.addEventListener("change",()=>{ resetOrderPointer(); setTimeout(refreshQuizSearchIfActive,0); });
 });
 renderChips(); refreshStatPill(); syncFavOnlyBtn();
 switchView(store.get(VIEW_KEY,"quiz"));
