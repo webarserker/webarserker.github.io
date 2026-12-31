@@ -90,9 +90,11 @@
 - 部署：commit c81c383，push main/fromvm，生产 ff-only merge + hexo g；线上 631,713 字节，/?v=r7p3 真实点击回归通过。
 - WorkBuddy R7-P3 复判（10m02s）：**通过、本轮闭环**。版本核验差异仅为四函数末尾直调；旧路径回归（两组→取消→勾回→全选→反选→清空）、多轮循环无残留、相邻功能（单选/多选判色、收藏、成绩卡、默写、大考）、控制台 pageerror/console error=0 均通过；无 P0–P2 回归。遗留 1 项 P3（既有，非本轮引入）：390 下批量按钮/多选卡操作/底部按钮存在换行，属 flex-wrap 既有行为，不阻断。
 
-## R8 顺序模式跳题指针重置 + 键盘文案对齐（2026-12-31，待 WorkBuddy 复评）
+## R8 顺序模式跳题指针重置 + 键盘文案对齐（2026-12-31，WorkBuddy 复评闭环）
 - 范围：backlog P2-6（顺序模式切换类别/题型/题量/模式后 orderOffset 不重置，会跳过前若干题）+ P2-4（键盘提示文案写 1–4/A–D，实际已支持 1–5/A–E）。
 - P2-6 根因：`orderOffset`/`orderDone` 只在切换「出题顺序」下拉时清零；类别、题型、题量、作答模式下拉变更只触发搜题重算，未重置顺序指针。`poolQuestions()` 随筛选变化后，`pickBatch()` 仍按旧 `orderOffset` 切片，顺序模式下一批会从池中段续接、跳过开头若干题。
 - 已施工：新增 `resetOrderPointer()`（`orderOffset=0; orderDone=0`）；把 `typeSelect/qtypeSelect/batchSize/modeSelect` 的 change 监听统一收口，回调里先重置顺序指针再静默重算搜题；`orderSelect` 的 onchange 补 `orderDone=0`。未触碰判分、存储、批次生成与随机模式逻辑。
 - P2-4 文案：kbd-hint 由 `1–4 / A–D` 改为 `1–5 / A–E`，与 6330–6331 行实际按键 `1–5`、`a–e` 一致。
 - 本地验证：内联 JS `node --check` OK；hexo generate 成功；专项脚本——文案 `1–5/A–E` 且无旧 `1–4/A–D`；顺序模式首批 194–198（池最小起头）、不改设置重抽 199–203 正常推进；切 single / 切 tech / 切题量 20+默写后，重抽首题均回落为当前池最小 `_id`（指针归 0）；过滤口径独立探针 single 176 / multi 160 / judge 198 合计 534 正常。既有 smoke 桌面 1440 + 移动 390 errors=[]，无横向溢出。
+- 部署：commit dc2fc42，push main/fromvm，生产 ff-only merge + hexo g；线上 631,836 字节，`/?v=r8` 线上回归 errors=[]。
+- WorkBuddy R8 复判（6m28s）：**通过、本轮闭环，无 P0–P3 新回归**。版本核验差异仅顺序指针重置 + 键盘文案，未改判分/存储/批次生成。顺序连续出题首批 194–198、二批 199–203 无重叠无回跳（offset 5→10、orderDone 0→5）；切单选/多选/判断/技术题/题量 20/默写后均从新池下标 0 起、orderDone=0；随机模式两批不同、指针保持 0/0，切多选仍只抽多选；键盘文案 1–5/A–E，真实按 5 选中第 5 项（.opt.on=1）；相邻功能（单选/多选判色、收藏、成绩卡、默写自评、大考、搜题计数）正常；pageerror/console error=0，390 横向溢出 0。

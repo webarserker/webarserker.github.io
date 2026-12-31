@@ -10,7 +10,7 @@
 ## 产品 / 口径
 - **P1-4** 掌握度与「只刷未掌握」口径冲突：masteryOf 看连对 2 次，isUnmastered 只看最近一次；答错自动收藏会覆盖手动取消。需统一「待复习 = 未毕业 + 最近答错」，尊重手动收藏。
 - **P1-6** 题库录入错误与自相矛盾答案（session_destory 拼写、过期 meta Set-Cookie 列正确、CSRF 归类争议、g4 `aler t` 拼写等）；建校验脚本 + 人工复核争议题。
-- **P2-4** 部分 ✅ R8 已施工（待 WorkBuddy 复评）：键盘提示已对齐为 1–5/A–E。剩余未处理：复习优先级无时间衰减、默认全选口径文案与实现不符。
+- **P2-4** 部分 ✅ R8 已闭环（WorkBuddy 复评通过）：键盘提示已对齐为 1–5/A–E。剩余未处理：复习优先级无时间衰减、默认全选口径文案与实现不符。
 - **P3-2** 成绩页 0% 柱图几乎不可见；「0/1 题」「另有 9 题未答」「0/10」口径需统一为「答对 X / 已答 Y / 共 Z」。
 
 ## 前端工程 / 体验
@@ -31,7 +31,7 @@
 - **V1-OBS-2** `.step-track` 半透明背景在特定滚动内容下可能透字；若复现，改为不透明/更高底色或加强 backdrop 处理。
 - **V1-OBS-3** 单选点击后立即判分，`.opt.on` 选中指示条停留时间极短；属现有判分流程，不算缺陷，后续可评估 `:active` 按压反馈是否足够。
 - **V1-OBS-4** pro 模式仍显示渐变阅读进度线；若要严格贴合扁平主题，可在 `data-uimode="pro"` 下改为纯色 `--accent` 并去除渐变/阴影。
-- **P2-6** ✅ R8 已施工（待 WorkBuddy 复评）：类别/题型/题量/模式 change 时 `resetOrderPointer()` 清零 `orderOffset/orderDone`，顺序模式不再跳题；`orderSelect` onchange 同步补 `orderDone=0`。
+- **P2-6** ✅ R8 已闭环（WorkBuddy 复评通过）：类别/题型/题量/模式 change 时 `resetOrderPointer()` 清零 `orderOffset/orderDone`，顺序模式不再跳题；`orderSelect` onchange 同步补 `orderDone=0`。
 - **P2-7** ARIA 不全：tabs 缺 aria-selected/controls 与方向键导航；选项用 div role=radio/checkbox。
 - **P3-1** 每答一题全量重建整批卡片并重跑术语正则；吉祥物气泡 4.2s 常驻轮换。
 - **R7-P3** ✅ 已处理并闭环（2026-12-31，WorkBuddy R7-P3 复判通过）：搜索结果停留时勾选/取消分组 chip 不再漏算。根因：`renderChips()` 用 innerHTML 重建整组 chip 后，冒泡到 document 的委托 `closest('#quizControls .chip')` 在脱离文档的旧节点上匹配失败；改为在 `toggleSel/selectAll/invert/clear` 四个改 `selected` 的函数末尾直调 `refreshQuizSearchIfActive()`。commit c81c383。
