@@ -4788,14 +4788,14 @@ $("recentMoreBtn").onclick=(e)=>{
   renderChips();
 };
 // 题库分组批量选择：只改 quiz 的 selected 集合，不影响背词 wSelected
-function selectAllQuizGroups(){ Object.keys(NOTES).forEach(k=>selected.add(k)); renderChips(); syncQWrongBtn(); }
-function invertQuizGroups(){ Object.keys(NOTES).forEach(k=>{ selected.has(k)?selected.delete(k):selected.add(k); }); renderChips(); syncQWrongBtn(); }
-function clearQuizGroups(){ selected.clear(); renderChips(); syncQWrongBtn(); }
+function selectAllQuizGroups(){ Object.keys(NOTES).forEach(k=>selected.add(k)); renderChips(); syncQWrongBtn(); refreshQuizSearchIfActive(); }
+function invertQuizGroups(){ Object.keys(NOTES).forEach(k=>{ selected.has(k)?selected.delete(k):selected.add(k); }); renderChips(); syncQWrongBtn(); refreshQuizSearchIfActive(); }
+function clearQuizGroups(){ selected.clear(); renderChips(); syncQWrongBtn(); refreshQuizSearchIfActive(); }
 $("selAllBtn").onclick=selectAllQuizGroups;
 $("selInvertBtn").onclick=invertQuizGroups;
 $("selClearBtn").onclick=clearQuizGroups;
 
-function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); syncQWrongBtn(); }
+function toggleSel(key){ selected.has(key)?selected.delete(key):selected.add(key); renderChips(); syncQWrongBtn(); refreshQuizSearchIfActive(); }
 
 let _noteCnt=null;
 function renderChips(){
