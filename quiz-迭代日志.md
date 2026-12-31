@@ -81,3 +81,11 @@
 - 部署：commit 89d75e8 已 push main/fromvm；服务器 GitHub 恢复可达，`git checkout -- .` 清掉上次 scp 临时改动后 `merge --ff-only` 到 89d75e8，`hexo g` 成功；线上 630,647 字节，标记齐全，生产 URL 重跑 R6 全 PASS。
 - WorkBuddy R6 复评（13m01s）：P2-8、V1-4、V1-5、回归 D 四项全部通过，无新回归，R6 闭环。实测 SQL 默认 36/534、取消 g7 后 34/455、三种空态、题型/错题/收藏口径与 poolQuestions 一致；扫光 0.26s 位移、按压 1px、淡底 chip 主色高光线；环 320ms 描边（326.7→终值）、柱体 25ms 交错、连跑 8 批 delay 递增且柱高与历史一致；减弱动态直出终值；R5 按钮排与题卡交互正常、无报错、390 零溢出。
 - WorkBuddy 附带 P3（不阻断）：搜索框已有词时切换分组/题型，结果与计数不自动重算。已修复：新增 `refreshQuizSearchIfActive()`，仅在搜索结果可见且有关键词时，对分组 chip、全选/反选/清空、类别/题型 change 以 `renderQuizSearch({silent:true})` 静默重算（不触发滚动定位）；错题/收藏按钮会直接出题并清空搜索，激活门槛下自然跳过。桌面+移动实测 SQL 36→清空出引导空态→全选恢复 52→切单选 31，计数与 `filteredQuestions()` 完全一致，无 pageerror；smoke 回归 errors=[]。
+
+## R7-P3 搜题分组 chip 静默重算 hotfix（2026-12-31，WorkBuddy 复评闭环）
+- 用户实测（R6 遗留 P3 残留）：搜索框已有词、结果停留时，再勾选/取消分组 chip，结果卡片与“命中 N／当前范围 M”不跟随更新，仍是旧分组范围；全选/反选/清空按钮却能刷新。
+- 根因：chip 点击处理 `toggleSel`（及批量选择）末尾 `renderChips()` 用 `innerHTML` 把整组 chip 节点重建移除；事件冒泡到 document 上的统一委托（`refreshQuizSearchIfActive` 入口）时，目标节点已脱离文档，`closest('#quizControls .chip')` 沿断裂父链匹配失败，委托静默漏掉 chip 分支。全选/反选/清空按钮不在被重建容器内、节点未失效，故旧委托对它们仍生效。
+- 已施工：在 `toggleSel`、`selectAllQuizGroups`、`invertQuizGroups`、`clearQuizGroups` 四个改 `selected` 集合的处理函数末尾，直接调用 `refreshQuizSearchIfActive()` 静默重算，不再依赖冒泡到 document 时的节点状态；题型下拉 change、错题/收藏分支维持原逻辑。
+- 本地验证：内联 JS `node --check` OK；hexo generate 成功；本地 8901 与线上 ?v=r7p3 真实点击复现——两组 11/121、取消一组后范围下降、勾回回升、全选 63/728、反选/清空落空态；既有 smoke 桌面 1440 + 移动 390 errors=[]，判分/收藏/成绩/默写/大考正常，390 无横向溢出。
+- 部署：commit c81c383，push main/fromvm，生产 ff-only merge + hexo g；线上 631,713 字节，/?v=r7p3 真实点击回归通过。
+- WorkBuddy R7-P3 复判（10m02s）：**通过、本轮闭环**。版本核验差异仅为四函数末尾直调；旧路径回归（两组→取消→勾回→全选→反选→清空）、多轮循环无残留、相邻功能（单选/多选判色、收藏、成绩卡、默写、大考）、控制台 pageerror/console error=0 均通过；无 P0–P2 回归。遗留 1 项 P3（既有，非本轮引入）：390 下批量按钮/多选卡操作/底部按钮存在换行，属 flex-wrap 既有行为，不阻断。

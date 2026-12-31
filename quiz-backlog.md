@@ -34,3 +34,5 @@
 - **P2-6** 顺序模式切换类别/题型/题量后 orderOffset 不重置，会跳过前若干题。
 - **P2-7** ARIA 不全：tabs 缺 aria-selected/controls 与方向键导航；选项用 div role=radio/checkbox。
 - **P3-1** 每答一题全量重建整批卡片并重跑术语正则；吉祥物气泡 4.2s 常驻轮换。
+- **R7-P3** ✅ 已处理并闭环（2026-12-31，WorkBuddy R7-P3 复判通过）：搜索结果停留时勾选/取消分组 chip 不再漏算。根因：`renderChips()` 用 innerHTML 重建整组 chip 后，冒泡到 document 的委托 `closest('#quizControls .chip')` 在脱离文档的旧节点上匹配失败；改为在 `toggleSel/selectAll/invert/clear` 四个改 `selected` 的函数末尾直调 `refreshQuizSearchIfActive()`。commit c81c383。
+- **P3-3** 390 窄屏下配置区批量按钮、多选题卡操作按钮、答题底部按钮会折成 2–3 行（flex-wrap 既有行为，无横向溢出）；仅当“操作按钮一行排下”被列为硬性验收时再收紧，R7-P3 未改动，记为既有体验项。
