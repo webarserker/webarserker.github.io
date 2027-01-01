@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-30 22:35",
-  "note": "2026-12-30 22:35 日报：本站窗口累计 PV 5606（日志窗口滚动），今日 PV 373/UV 170；CSDN 公开列表接口+后台核对 14 篇合计 3944（含 DVWA 旧文295、12-30新文270；粉丝异步未取到，昨9）；博客园后台最新列表阅读/评论0（粉丝未取到）；掘金风控未取得；小红书停止抓取沿用293不计入。total=9550 仅合计 ok=true（本站+CSDN+博客园）。",
-  "total": 9550,
+  "updated": "2027-01-01 22:33",
+  "note": "2027-01-01 22:35 日报：本站日志窗口累计 PV 5523（窗口滚动，较12-30的5606回落83为旧日志删除非掉量），1-1截至22:30 PV251/UV124，12-31全天PV393；CSDN公开列表14篇真实viewCount合计4044（较12-30快照3944约两天+100，其中12-29排序/XSS文270→361单篇+91）；博客园本次公开页302跳登录、未登录后台未取得，沿用历史0且ok=false不计入；掘金需登录/风控未取得；小红书按用户要求停止抓取沿用293不计入。total=9567 仅合计 ok=true（本站+CSDN）。",
+  "total": 9567,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 3944,
+      "views": 4044,
       "ok": true,
-      "note": "公开文章列表接口 14 篇真实 viewCount 合计 3944，并经创作中心后台首屏核对一致；含 12-30 新文《一天踩了十个坑…》270、DVWA 旧文 295。后台显示 全部17/已发布13/回收站4/草稿2，接口为公开列表 14 篇口径，与昨日“已发布12+回收站”统计范围不同，日增仅供参考。粉丝模块异步显示 --、公开页字段不可靠，本次未取得，昨日快照 9，不臆造。"
+      "note": "公开文章列表接口14篇真实 viewCount 合计4044（2027-01-01 22:31抓取）；较2026-12-30快照3944约两天+100，增量主要来自12-29《一天踩了十个坑…》270→361(+91)。含早期CSDN独占文《渗透DVWA靶场安装教程》295（无本站对应文章，未进articles）。粉丝模块未取得可靠值：未登录SSR字段 fansCount=0 疑似默认值，上次人工口径约9，不臆造变化。"
     },
     {
       "key": "xhs",
@@ -21,22 +21,22 @@
       "key": "cnblogs",
       "name": "博客园",
       "views": 0,
-      "ok": true,
-      "note": "已登录博客园后台(webarserker/成仙了道)读取最新文章列表，阅读数/评论数均为 0；新号暂无自然分发。本次未逐页翻取、粉丝数未取到，历史 12 篇均为 0，沿用 0。"
+      "ok": false,
+      "note": "本次未登录创作后台，公开文章页 302 跳转 account.cnblogs.com 登录页，未取得真实阅读/评论/粉丝；历史快照均为0，沿用0且本次 ok=false、不计入 total。"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "创作者数据页本次仍受站点风控/路由异常影响，未取得真实数据，按熔断未反复重试，ok=false 且不计入 total；views 沿用 0。"
+      "note": "创作者数据需登录，内容接口返回路由不存在/站点风控，按熔断未反复重试，未取得真实数据，ok=false 不计入 total。"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5606,
+      "views": 5523,
       "ok": true,
-      "note": "nginx 日志 pv_total=5606；今日 PV 373、UV 170。pv_total 随日志保留窗口滚动（更早日志删除），早期篇目累计小幅回落同为窗口删除所致，非真实掉量；当日表现以今日 PV/UV 与 articles_today 为准。"
+      "note": "nginx 日志 pv_total=5523；今日(2027-01-01截至22:30) PV 251、UV 124；2026-12-31 全天 PV 393。pv_total 随日志保留窗口滚动，早期累计回落为旧日志删除所致，非真实掉量。"
     }
   ],
   "articles": [
@@ -47,7 +47,7 @@
       "views": {
         "csdn": 0,
         "cnblogs": 0,
-        "site": 15
+        "site": 18
       }
     },
     {
@@ -55,9 +55,9 @@
       "date": "2026-12-29",
       "url": "https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/",
       "views": {
-        "csdn": 270,
+        "csdn": 361,
         "cnblogs": 0,
-        "site": 16
+        "site": 17
       }
     },
     {
@@ -65,9 +65,9 @@
       "date": "2026-12-28",
       "url": "https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/",
       "views": {
-        "csdn": 322,
+        "csdn": 325,
         "cnblogs": 0,
-        "site": 14
+        "site": 15
       }
     },
     {
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 304,
         "cnblogs": 0,
-        "site": 262
+        "site": 265
       }
     },
     {
@@ -85,9 +85,9 @@
       "date": "2026-12-05",
       "url": "https://www.webarserker.com/2026/12/05/blog-deploy-hardening/",
       "views": {
-        "csdn": 383,
+        "csdn": 384,
         "cnblogs": 0,
-        "site": 127
+        "site": 114
       }
     },
     {
@@ -97,7 +97,7 @@
       "views": {
         "csdn": 184,
         "cnblogs": 0,
-        "site": 124
+        "site": 125
       }
     },
     {
@@ -105,9 +105,9 @@
       "date": "2026-12-09",
       "url": "https://www.webarserker.com/2026/12/09/blog-https-acme-nginx/",
       "views": {
-        "csdn": 325,
+        "csdn": 326,
         "cnblogs": 0,
-        "site": 61
+        "site": 66
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 275,
         "cnblogs": 0,
-        "site": 78
+        "site": 75
       }
     },
     {
@@ -127,7 +127,7 @@
       "views": {
         "csdn": 331,
         "cnblogs": 0,
-        "site": 64
+        "site": 74
       }
     },
     {
@@ -135,9 +135,9 @@
       "date": "2026-12-04",
       "url": "https://www.webarserker.com/2026/12/04/burp-intruder-dvwa-brute-force/",
       "views": {
-        "csdn": 334,
+        "csdn": 335,
         "cnblogs": 0,
-        "site": 84
+        "site": 72
       }
     },
     {
@@ -147,7 +147,7 @@
       "views": {
         "csdn": 376,
         "cnblogs": 0,
-        "site": 64
+        "site": 67
       }
     },
     {
@@ -155,7 +155,7 @@
       "date": "2026-12-10",
       "url": "https://www.webarserker.com/2026/12/10/nginx-bare-ip-hardening/",
       "views": {
-        "csdn": 174,
+        "csdn": 175,
         "cnblogs": 0,
         "site": 56
       }
@@ -167,7 +167,7 @@
       "views": {
         "csdn": 176,
         "cnblogs": 0,
-        "site": 108
+        "site": 109
       }
     },
     {
@@ -175,9 +175,9 @@
       "date": "2026-12-03",
       "url": "https://www.webarserker.com/2026/12/03/dvwa-setup-tutorial/",
       "views": {
-        "csdn": 195,
+        "csdn": 197,
         "cnblogs": 0,
-        "site": 33
+        "site": 25
       }
     }
   ],
