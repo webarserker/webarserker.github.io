@@ -1,14 +1,14 @@
 {
-  "updated": "2027-01-01 22:33",
-  "note": "2027-01-01 22:35 日报：本站日志窗口累计 PV 5523（窗口滚动，较12-30的5606回落83为旧日志删除非掉量），1-1截至22:30 PV251/UV124，12-31全天PV393；CSDN公开列表14篇真实viewCount合计4044（较12-30快照3944约两天+100，其中12-29排序/XSS文270→361单篇+91）；博客园本次公开页302跳登录、未登录后台未取得，沿用历史0且ok=false不计入；掘金需登录/风控未取得；小红书按用户要求停止抓取沿用293不计入。total=9567 仅合计 ok=true（本站+CSDN）。",
-  "total": 9567,
+  "updated": "2027-01-02 22:32",
+  "note": "2027-01-02 22:32 日报：本站日志窗口累计 PV 5468（pv_total 随日志保留窗口滚动，较昨日5523回落55为旧日志删除，非真实掉量），当日 PV174/UV116；CSDN公开列表14篇真实 viewCount 合计4055（较昨日4044 +11，隐藏注入点325→335 +10、排序/XSS文361→362 +1）；博客园跳转登录、掘金风控HTML、小红书按用户要求停止抓取沿用293，均 ok=false 且不计入。total=9523 仅合计 ok=true（本站+CSDN），账面较昨日9567 -44 = 日志窗口-55 + CSDN+11。",
+  "total": 9523,
   "platforms": [
     {
       "key": "csdn",
       "name": "CSDN",
-      "views": 4044,
+      "views": 4055,
       "ok": true,
-      "note": "公开文章列表接口14篇真实 viewCount 合计4044（2027-01-01 22:31抓取）；较2026-12-30快照3944约两天+100，增量主要来自12-29《一天踩了十个坑…》270→361(+91)。含早期CSDN独占文《渗透DVWA靶场安装教程》295（无本站对应文章，未进articles）。粉丝模块未取得可靠值：未登录SSR字段 fansCount=0 疑似默认值，上次人工口径约9，不臆造变化。"
+      "note": "公开文章列表接口14篇真实 viewCount 合计4055（2027-01-02 22:32 抓取，标题匹配本站文章13篇（XSS 八关尚未分发到 CSDN）；另含早期CSDN独占文）。粉丝数未取得可靠登录态/公开字段，不臆造变化。"
     },
     {
       "key": "xhs",
@@ -22,21 +22,21 @@
       "name": "博客园",
       "views": 0,
       "ok": false,
-      "note": "本次未登录创作后台，公开文章页 302 跳转 account.cnblogs.com 登录页，未取得真实阅读/评论/粉丝；历史快照均为0，沿用0且本次 ok=false、不计入 total。"
+      "note": "本次未登录创作后台，https://i.cnblogs.com/posts 最终跳转 account.cnblogs.com 登录页，未取得真实阅读/评论/粉丝；沿用历史值且 ok=false、不计入 total。"
     },
     {
       "key": "juejin",
       "name": "掘金",
       "views": 0,
       "ok": false,
-      "note": "创作者数据需登录，内容接口返回路由不存在/站点风控，按熔断未反复重试，未取得真实数据，ok=false 不计入 total。"
+      "note": "创作者数据需登录，内容页仅返回风控/验证 HTML，未取得真实数据；按熔断未反复重试，ok=false、不计入 total。"
     },
     {
       "key": "site",
       "name": "本站",
-      "views": 5523,
+      "views": 5468,
       "ok": true,
-      "note": "nginx 日志 pv_total=5523；今日(2027-01-01截至22:30) PV 251、UV 124；2026-12-31 全天 PV 393。pv_total 随日志保留窗口滚动，早期累计回落为旧日志删除所致，非真实掉量。"
+      "note": "nginx 日志 pv_total=5468；今日(2027-01-02截至2027-01-02 22:32) PV 174、UV 116。pv_total 随日志保留窗口滚动，早期累计回落为旧日志删除所致，非真实掉量。"
     }
   ],
   "articles": [
@@ -47,7 +47,7 @@
       "views": {
         "csdn": 0,
         "cnblogs": 0,
-        "site": 18
+        "site": 21
       }
     },
     {
@@ -55,7 +55,7 @@
       "date": "2026-12-29",
       "url": "https://www.webarserker.com/2026/12/29/sort-no-stable-order-xss-bypass/",
       "views": {
-        "csdn": 361,
+        "csdn": 362,
         "cnblogs": 0,
         "site": 17
       }
@@ -65,7 +65,7 @@
       "date": "2026-12-28",
       "url": "https://www.webarserker.com/2026/12/28/sqli-hidden-injection-points-less17-20/",
       "views": {
-        "csdn": 325,
+        "csdn": 335,
         "cnblogs": 0,
         "site": 15
       }
@@ -77,7 +77,7 @@
       "views": {
         "csdn": 304,
         "cnblogs": 0,
-        "site": 265
+        "site": 264
       }
     },
     {
@@ -97,7 +97,7 @@
       "views": {
         "csdn": 184,
         "cnblogs": 0,
-        "site": 125
+        "site": 126
       }
     },
     {
@@ -117,7 +117,7 @@
       "views": {
         "csdn": 275,
         "cnblogs": 0,
-        "site": 75
+        "site": 74
       }
     },
     {
@@ -137,7 +137,7 @@
       "views": {
         "csdn": 335,
         "cnblogs": 0,
-        "site": 72
+        "site": 73
       }
     },
     {
@@ -147,7 +147,7 @@
       "views": {
         "csdn": 376,
         "cnblogs": 0,
-        "site": 67
+        "site": 63
       }
     },
     {
@@ -167,7 +167,7 @@
       "views": {
         "csdn": 176,
         "cnblogs": 0,
-        "site": 109
+        "site": 108
       }
     },
     {
@@ -177,7 +177,7 @@
       "views": {
         "csdn": 197,
         "cnblogs": 0,
-        "site": 25
+        "site": 35
       }
     }
   ],
